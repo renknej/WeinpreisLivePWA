@@ -1,7 +1,7 @@
-/* WeinpreisLive PWA — inspired by BierpreisLive with Red & White wine themes. */
+/* WeinpreisLive PWA — mobile-first, zero-overlap layout with Red & White wine themes. */
 
 :root {
-  --hpad: clamp(16px, 4vw, 32px);
+  --hpad: clamp(14px, 4vw, 32px);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -14,11 +14,11 @@
   --hero-shadow: 0 10px 20px rgba(0, 0, 0, 0.34);
   --hero-pill-bg: rgba(255, 255, 255, 0.18);
   --hero-pill-text: #ffffff;
-  --card-bg: rgba(255, 251, 252, 0.93);
+  --card-bg: rgba(255, 251, 252, 0.94);
   --card-title: #3b0714;
   --card-price: #7a0c24;
   --card-meta: #6e2838;
-  --control-bg: rgba(24, 2, 7, 0.42);
+  --control-bg: rgba(24, 2, 7, 0.44);
   --control-text: #ffffff;
   --control-active-bg: #ffffff;
   --control-active-text: #6b0b20;
@@ -38,7 +38,7 @@ html[data-wine="white"] {
   --hero-shadow: 0 2px 14px rgba(255, 248, 220, 0.5);
   --hero-pill-bg: rgba(59, 34, 5, 0.14);
   --hero-pill-text: #2d1602;
-  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-bg: rgba(255, 255, 255, 0.94);
   --card-title: #3b2205;
   --card-price: #7c4d06;
   --card-meta: #69410d;
@@ -62,8 +62,10 @@ html,
 body {
   margin: 0;
   padding: 0;
+  min-height: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--bg-fallback);
   font-family: var(--font);
   color: var(--header-primary);
@@ -117,34 +119,37 @@ html[data-wine="white"] button:focus-visible {
   pointer-events: none;
 }
 
-/* ---------- App shell (compact portrait default) ---------- */
+/* ---------- App shell (mobile portrait default — never overlaps) ---------- */
 
 .app {
-  position: fixed;
-  inset: 0;
+  position: relative;
   z-index: 1;
-  padding: calc(env(safe-area-inset-top, 0px) + 10px)
-    env(safe-area-inset-right, 0px)
-    calc(env(safe-area-inset-bottom, 0px) + 10px)
-    env(safe-area-inset-left, 0px);
-  pointer-events: none;
-}
-
-.stage {
-  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   display: flex;
   flex-direction: column;
-  pointer-events: none;
+  overflow-x: hidden;
+  padding: calc(env(safe-area-inset-top, 0px) + 8px)
+    env(safe-area-inset-right, 0px)
+    calc(env(safe-area-inset-bottom, 0px) + 10px)
+    env(safe-area-inset-left, 0px);
 }
 
-.stage > * {
-  pointer-events: auto;
+.stage {
+  flex: 1 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
 }
 
+/* flex-shrink: 0 guarantees hero-col NEVER collapses over deals-col */
 .hero-col {
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 0 auto;
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -152,13 +157,14 @@ html[data-wine="white"] button:focus-visible {
 }
 
 .hero-spacer {
-  flex: 1 1 0;
-  min-height: 6px;
+  flex: 1 1 6px;
+  min-height: 4px;
 }
 
 .deals-col {
   flex: 0 0 auto;
   min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
 }
@@ -167,26 +173,35 @@ html[data-wine="white"] button:focus-visible {
 
 .top-bar {
   width: 100%;
+  max-width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .location-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 13px;
+  gap: 5px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 5px 11px;
   border-radius: 999px;
   background: var(--control-bg);
   color: var(--control-text);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+}
+
+.location-pill-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .location-pill.is-manual {
@@ -198,12 +213,14 @@ html[data-wine="white"] button:focus-visible {
 .location-reset-pill {
   display: inline-flex;
   align-items: center;
-  padding: 6px 11px;
+  flex-shrink: 0;
+  padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(20, 4, 8, 0.55);
+  background: rgba(20, 4, 8, 0.58);
   color: #ffffff;
   font-size: 11px;
   font-weight: 800;
+  white-space: nowrap;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -216,6 +233,7 @@ html[data-wine="white"] button:focus-visible {
 
 .store-header {
   width: 100%;
+  min-width: 0;
   display: flex;
   justify-content: center;
 }
@@ -224,9 +242,10 @@ html[data-wine="white"] button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   max-width: 100%;
-  padding: 4px 10px;
+  min-width: 0;
+  padding: 2px 6px;
   border-radius: 12px;
   text-align: center;
 }
@@ -235,56 +254,60 @@ html[data-wine="white"] button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   max-width: 100%;
+  min-width: 0;
 }
 
 .store-name {
-  font-size: 19px;
+  font-size: clamp(16px, 4.4vw, 19px);
   font-weight: 700;
   color: var(--header-primary);
   line-height: 1.2;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .store-icon {
-  font-size: 17px;
+  font-size: 16px;
   color: var(--header-primary);
 }
 
 .store-address {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--header-secondary);
-  line-height: 1.3;
+  line-height: 1.25;
+  max-width: 100%;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .store-distance {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--header-distance);
 }
 
 .store-placeholder {
   text-align: center;
-  padding: 4px 0;
+  padding: 2px 0;
 }
 
 .store-placeholder-title {
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--header-primary);
 }
 
 .store-placeholder-subtitle {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--header-secondary);
   margin-top: 2px;
@@ -293,25 +316,26 @@ html[data-wine="white"] button:focus-visible {
 /* ---------- Red / White Wine Toggle Button ---------- */
 
 .wine-toggle {
-  margin-top: 10px;
+  margin-top: 6px;
   display: inline-flex;
   align-items: center;
-  padding: 4px;
+  padding: 3px;
   border-radius: 999px;
   background: var(--control-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
 }
 
 .wine-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 18px;
+  gap: 6px;
+  padding: 6px 15px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
+  white-space: nowrap;
   color: var(--control-text);
   transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
@@ -323,8 +347,8 @@ html[data-wine="white"] button:focus-visible {
 }
 
 .wine-dot {
-  width: 11px;
-  height: 11px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   flex-shrink: 0;
   border: 1.5px solid rgba(255, 255, 255, 0.65);
@@ -340,21 +364,23 @@ html[data-wine="white"] button:focus-visible {
 }
 
 .stale-notice {
-  margin-top: 8px;
-  max-width: 96%;
-  padding: 5px 12px;
+  margin-top: 6px;
+  max-width: 100%;
+  padding: 4px 11px;
   border-radius: 999px;
   background: rgba(25, 6, 10, 0.72);
   color: #ffffff;
   font-size: 11px;
   font-weight: 600;
   text-align: center;
+  line-height: 1.25;
 }
 
 /* ---------- Hero deal ---------- */
 
 .hero {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -363,13 +389,14 @@ html[data-wine="white"] button:focus-visible {
 
 .hero-deal-button {
   width: 100%;
-  max-width: 520px;
+  max-width: 500px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 22px;
+  gap: 6px;
+  padding: 6px 4px;
+  border-radius: 20px;
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
@@ -381,48 +408,56 @@ html[data-wine="white"] button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);
   color: var(--card-title);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
 }
 
 .hero-brand {
   color: var(--hero-primary);
-  font-size: clamp(24px, 7.5vw, 36px);
+  font-size: clamp(20px, 6vw, 32px);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.14;
   letter-spacing: -0.015em;
   max-width: 100%;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   text-shadow: var(--hero-shadow);
 }
 
 .hero-price {
   color: var(--hero-primary);
-  font-size: clamp(54px, 16vw, 82px);
+  font-size: clamp(42px, 13vw, 72px);
   font-weight: 900;
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.03em;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   text-shadow: var(--hero-shadow);
 }
 
 .hero-unit {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  border-radius: 999px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  padding: 5px 12px;
+  border-radius: 14px;
   background: var(--hero-pill-bg);
   color: var(--hero-pill-text);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
+  line-height: 1.25;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -430,55 +465,57 @@ html[data-wine="white"] button:focus-visible {
 .hero-route-cta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   margin-top: 2px;
-  padding: 7px 14px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: var(--card-bg);
   color: var(--card-price);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  white-space: nowrap;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
 }
 
 .hero-loading {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  padding: 12px 0;
   color: var(--hero-primary);
 }
 
 .hero-loading-text {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
 }
 
 .hero-error {
-  max-width: 340px;
-  margin: 0 0 12px;
+  max-width: 320px;
+  margin: 0 0 10px;
   color: var(--hero-primary);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .retry-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 9px 16px;
   border-radius: 999px;
   background: var(--card-bg);
   color: var(--card-title);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }
 
 .spinner {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 3px solid rgba(255, 255, 255, 0.3);
   border-top-color: currentColor;
@@ -486,8 +523,8 @@ html[data-wine="white"] button:focus-visible {
 }
 
 .spinner-small {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border-width: 2.5px;
 }
 
@@ -501,9 +538,10 @@ html[data-wine="white"] button:focus-visible {
 
 .deals-heading {
   display: none;
-  margin: 0 var(--hpad) 8px;
-  font-size: 15px;
+  margin: 0 var(--hpad) 5px;
+  font-size: 12px;
   font-weight: 800;
+  letter-spacing: 0.01em;
   color: var(--heading-color);
 }
 
@@ -513,11 +551,12 @@ html[data-wine="white"] button:focus-visible {
 
 .deals-list {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 2px var(--hpad) 8px;
+  padding: 2px var(--hpad) 6px;
   scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
@@ -525,25 +564,31 @@ html[data-wine="white"] button:focus-visible {
   display: none;
 }
 
+.deals-list:empty {
+  display: none;
+}
+
 .deal-card {
   flex: 0 0 auto;
-  width: 156px;
+  width: 154px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 5px;
-  padding: 11px 12px;
-  border-radius: 16px;
+  gap: 4px;
+  padding: 9px 10px;
+  border-radius: 14px;
   background: var(--card-bg);
   color: var(--card-title);
   text-align: left;
+  overflow: hidden;
   scroll-snap-align: start;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
 }
 
 .card-brand-row {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -551,25 +596,33 @@ html[data-wine="white"] button:focus-visible {
 }
 
 .card-brand {
-  font-size: 13px;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.22;
   color: var(--card-title);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .card-price-row {
+  width: 100%;
+  min-width: 0;
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .card-price {
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
   color: var(--card-price);
   font-variant-numeric: tabular-nums;
 }
@@ -579,12 +632,14 @@ html[data-wine="white"] button:focus-visible {
   border-radius: 999px;
   background: #1b7f46;
   color: #ffffff;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .card-meta {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -594,6 +649,7 @@ html[data-wine="white"] button:focus-visible {
 }
 
 .card-store {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -602,19 +658,22 @@ html[data-wine="white"] button:focus-visible {
 
 .card-distance {
   flex-shrink: 0;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Bottom controls ---------- */
+/* ---------- Bottom controls (fits down to 320px width) ---------- */
 
 .controls {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 6px var(--hpad) 0;
+  gap: 6px;
+  margin: 4px var(--hpad) 0;
+  min-width: 0;
 }
 
 .sort-group {
+  flex: 0 0 auto;
   display: inline-flex;
   padding: 3px;
   border-radius: 999px;
@@ -624,10 +683,11 @@ html[data-wine="white"] button:focus-visible {
 }
 
 .sort-pill {
-  padding: 7px 13px;
+  padding: 6px 10px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
+  white-space: nowrap;
   color: var(--control-text);
 }
 
@@ -639,13 +699,15 @@ html[data-wine="white"] button:focus-visible {
 .variety-button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  max-width: 165px;
-  padding: 9px 13px;
+  gap: 5px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 140px;
+  padding: 7px 11px;
   border-radius: 999px;
   background: var(--control-bg);
   color: var(--control-text);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -664,19 +726,20 @@ html[data-wine="white"] button:focus-visible {
 
 .controls-spacer {
   flex: 1 1 auto;
+  min-width: 0;
 }
 
 .refresh-button {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: var(--control-bg);
   color: var(--control-text);
-  font-size: 20px;
+  font-size: 18px;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -684,12 +747,12 @@ html[data-wine="white"] button:focus-visible {
 /* ---------- Modal Dialogs (Location & Variety) ---------- */
 
 .modal-dialog {
-  width: min(460px, calc(100vw - 24px));
-  max-height: min(82vh, 620px);
+  width: min(460px, calc(100vw - 20px));
+  max-height: min(84dvh, 620px);
   margin: auto;
   padding: 0;
   border: none;
-  border-radius: 22px;
+  border-radius: 20px;
   background: var(--dialog-bg);
   color: var(--dialog-text);
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.35);
@@ -704,55 +767,55 @@ html[data-wine="white"] button:focus-visible {
 .modal-panel {
   display: flex;
   flex-direction: column;
-  max-height: min(82vh, 620px);
-  padding: 18px;
-  gap: 12px;
+  max-height: min(84dvh, 620px);
+  padding: 16px;
+  gap: 10px;
 }
 
 .modal-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .modal-title {
   margin: 0;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
 }
 
 .modal-subtitle {
-  margin: 4px 0 0;
-  font-size: 13px;
+  margin: 3px 0 0;
+  font-size: 12.5px;
   color: var(--dialog-muted);
   line-height: 1.35;
 }
 
 .modal-close {
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: rgba(0, 0, 0, 0.07);
-  font-size: 18px;
+  font-size: 17px;
 }
 
 .gps-button {
   width: 100%;
-  padding: 11px 14px;
+  padding: 10px 12px;
   border-radius: 12px;
   background: rgba(0, 0, 0, 0.08);
   color: var(--dialog-text);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .gps-button.is-active {
@@ -762,14 +825,14 @@ html[data-wine="white"] button:focus-visible {
 
 .modal-search-form {
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 
 .modal-search-input {
   flex: 1 1 auto;
   min-width: 0;
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 9px 11px;
+  border-radius: 11px;
   border: 1.5px solid rgba(0, 0, 0, 0.14);
   background: #ffffff;
   color: #222222;
@@ -778,12 +841,13 @@ html[data-wine="white"] button:focus-visible {
 }
 
 .modal-search-submit {
-  padding: 10px 16px;
-  border-radius: 12px;
+  padding: 9px 14px;
+  border-radius: 11px;
   background: var(--dialog-text);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .modal-search-submit:disabled {
@@ -804,7 +868,7 @@ html[data-wine="white"] button:focus-visible {
 }
 
 .country-tab {
-  padding: 8px 8px;
+  padding: 8px 6px;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.06);
   color: var(--dialog-text);
@@ -822,7 +886,7 @@ html[data-wine="white"] button:focus-visible {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   padding-right: 2px;
 }
 
@@ -838,18 +902,18 @@ html[data-wine="white"] button:focus-visible {
 .chip-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
+  gap: 5px;
+  padding: 7px 11px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.06);
   color: var(--dialog-text);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
@@ -870,44 +934,111 @@ html[data-wine="white"] button:focus-visible {
   background: rgba(255, 255, 255, 0.25);
 }
 
+/* ---------- Compact portrait phones (e.g. iPhone SE / Android with browser bars) ---------- */
+
+@media (max-height: 670px) and (orientation: portrait) {
+  .app {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+  }
+
+  .stage {
+    gap: 4px;
+  }
+
+  .hero-spacer {
+    min-height: 2px;
+  }
+
+  .wine-toggle {
+    margin-top: 4px;
+  }
+
+  .wine-pill {
+    padding: 5px 13px;
+    font-size: 12.5px;
+  }
+
+  .hero-deal-button {
+    gap: 4px;
+    padding: 4px 2px;
+  }
+
+  .hero-brand {
+    font-size: clamp(18px, 5.4vw, 24px);
+  }
+
+  .hero-price {
+    font-size: clamp(36px, 11.5vw, 52px);
+  }
+
+  .hero-unit {
+    padding: 4px 10px;
+    font-size: 11.5px;
+    -webkit-line-clamp: 1;
+  }
+
+  .hero-route-cta {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .deal-card {
+    width: 146px;
+    padding: 7px 9px;
+    gap: 3px;
+  }
+
+  .card-price {
+    font-size: 16px;
+  }
+}
+
 /* ---------- Wide layout: landscape phones, tablets, desktop ---------- */
 
 @media (orientation: landscape) and (min-width: 600px) {
   .app {
-    padding: calc(env(safe-area-inset-top, 0px) + 14px)
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    padding: calc(env(safe-area-inset-top, 0px) + 12px)
       calc(env(safe-area-inset-right, 0px) + var(--hpad))
-      calc(env(safe-area-inset-bottom, 0px) + 14px)
+      calc(env(safe-area-inset-bottom, 0px) + 12px)
       calc(env(safe-area-inset-left, 0px) + var(--hpad));
   }
 
   .stage {
+    height: 100%;
     max-width: 1180px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(300px, min(540px, 52%)) minmax(0, 1fr);
-    column-gap: clamp(24px, 3.5vw, 36px);
+    grid-template-columns: minmax(270px, min(520px, 48%)) minmax(0, 1fr);
+    column-gap: clamp(20px, 3.2vw, 36px);
     align-items: stretch;
   }
 
   .hero-col {
-    padding: 6px 0 0;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px 2px 0;
   }
 
   .deals-col {
     height: 100%;
     min-height: 0;
-    padding-top: 8px;
+    padding-top: 4px;
   }
 
   .deals-heading {
     display: block !important;
-    margin: 0 0 10px;
-    font-size: 16px;
+    margin: 0 0 8px;
+    font-size: 15px;
   }
 
   .deals-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
     align-content: start;
     gap: 10px;
     flex: 1 1 auto;
@@ -923,7 +1054,71 @@ html[data-wine="white"] button:focus-visible {
   }
 
   .controls {
-    margin: 10px 0 0;
+    margin: 8px 0 0;
+  }
+}
+
+/* ---------- Short landscape smartphones (e.g. 667x375, 740x360) ---------- */
+
+@media (orientation: landscape) and (min-width: 600px) and (max-height: 499px) {
+  .app {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+  }
+
+  .store-name {
+    font-size: 15px;
+  }
+
+  .store-address {
+    font-size: 11px;
+  }
+
+  .wine-toggle {
+    margin-top: 4px;
+  }
+
+  .wine-pill {
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+
+  .hero-deal-button {
+    gap: 4px;
+    padding: 4px 2px;
+  }
+
+  .hero-brand {
+    font-size: clamp(17px, 3.2vw, 24px);
+    -webkit-line-clamp: 2;
+  }
+
+  .hero-price {
+    font-size: clamp(34px, 6.4vw, 50px);
+  }
+
+  .hero-unit {
+    padding: 3px 10px;
+    font-size: 11px;
+    -webkit-line-clamp: 1;
+  }
+
+  .hero-route-cta {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .deals-heading {
+    margin-bottom: 5px;
+    font-size: 13px;
+  }
+
+  .deals-list {
+    gap: 7px;
+  }
+
+  .deal-card {
+    padding: 7px 9px;
   }
 }
 

@@ -552,8 +552,10 @@ export function offerDisplayName({ brand = "", title = "" }) {
   const trimmedBrand = String(brand).trim();
   const trimmedTitle = String(title).trim();
   if (!trimmedBrand) return trimmedTitle;
-  if (!trimmedTitle || trimmedTitle.toLowerCase() === trimmedBrand.toLowerCase()) return trimmedBrand;
-  if (trimmedTitle.toLowerCase().startsWith(trimmedBrand.toLowerCase())) return trimmedTitle;
+  if (!trimmedTitle) return trimmedBrand;
+  const normBrand = normalizeQuery(trimmedBrand);
+  const normTitle = normalizeQuery(trimmedTitle);
+  if (normTitle === normBrand || normTitle.includes(normBrand)) return trimmedTitle;
   return `${trimmedBrand} ${trimmedTitle}`;
 }
 

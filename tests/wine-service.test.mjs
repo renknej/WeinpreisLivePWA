@@ -9,6 +9,7 @@ import {
   formatStoreName,
   isChainAllowedInCountry,
   matchOffers,
+  offerDisplayName,
   parseBottleVolumeLiters,
   parseJsonLdOffers,
   parseKaufdaSearchJSON,
@@ -354,4 +355,16 @@ test("matchOffers attaches nearest physical store and sorts by price", () => {
   assert.equal(deals[0].distanceMeters, 900);
   assert.equal(deals[1].storeName, "BILLA");
   assert.equal(deals[1].distanceMeters, 220);
+});
+
+test("offerDisplayName avoids duplicating brand names for cleaner mobile titles", () => {
+  assert.equal(
+    offerDisplayName({ brand: "Mario Collina", title: "Mario Collina Pinot Grigio" }),
+    "Mario Collina Pinot Grigio"
+  );
+  assert.equal(
+    offerDisplayName({ brand: "Müller-Thurgau", title: "Pfalz Müller-Thurgau Weißwein" }),
+    "Pfalz Müller-Thurgau Weißwein"
+  );
+  assert.equal(offerDisplayName({ brand: "Domäne Wachau", title: "Zweigelt" }), "Domäne Wachau Zweigelt");
 });
