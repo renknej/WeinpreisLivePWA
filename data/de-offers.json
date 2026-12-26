@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "DE",
-  "generatedAt": "2026-12-26T13:22:03.399Z",
+  "generatedAt": "2026-12-26T16:36:25.589Z",
   "hubs": [
     {
       "name": "Berlin",
@@ -123,25 +123,6 @@
         13,
         14,
         15
-      ]
-    },
-    {
-      "id": "bonial-de-3bb2f93b-51b2-446e-997a-1f19ad9ee149",
-      "country": "DE",
-      "wineColor": "mixed",
-      "brand": "BARONNE",
-      "title": "Syrah rosé",
-      "publisherName": "Markant",
-      "chain": "MARKANT",
-      "price": 1.9900000095367432,
-      "formattedPrice": "1,99 €",
-      "pricePerLiter": 7.96,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,96 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        14
       ]
     },
     {
@@ -399,40 +380,6 @@
       ]
     },
     {
-      "id": "bonial-de-f642adac-6bab-4154-a73c-7e81b56690be",
-      "country": "DE",
-      "wineColor": "mixed",
-      "brand": "",
-      "title": "Portugieser Weißherbst QbA",
-      "publisherName": "Lidl",
-      "chain": "LIDL",
-      "price": 2.490000009536743,
-      "formattedPrice": "2,49 €",
-      "pricePerLiter": 3.3200000127156577,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 3,32 €/l",
-      "validFrom": "2026-12-19T23:00:00.000Z",
-      "validUntil": "2026-12-31T19:00:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ]
-    },
-    {
       "id": "bonial-de-fcf959fb-670a-43ba-948c-ffe442b357fc",
       "country": "DE",
       "wineColor": "red",
@@ -628,30 +575,6 @@
       ]
     },
     {
-      "id": "mg-de-26331588",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Maybach",
-      "title": "Qualitätsweine",
-      "publisherName": "Kaufland",
-      "chain": "KAUFLAND",
-      "price": 2.99,
-      "formattedPrice": "2,99 €",
-      "pricePerLiter": 3.99,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 3,99 €/l",
-      "validFrom": null,
-      "validUntil": "2027-01-02T18:00:59.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
       "id": "op-117916",
       "country": "DE",
       "wineColor": "red",
@@ -828,7 +751,7 @@
       "validUntil": null,
       "storeLatitude": 49.3807478,
       "storeLongitude": 8.5840729,
-      "storeNameHint": "Rewe",
+      "storeNameHint": "REWE",
       "storeAddressHint": "REWE, 63, Scheffelstraße, Oststadt, Schwetzingen, Rhein-Neckar-Kreis, Baden-Württemberg, 68723, Deutschland",
       "isDiscounted": false,
       "observedDate": "2026-08-29",
@@ -1063,25 +986,6 @@
       "hubs": [
         9,
         11
-      ]
-    },
-    {
-      "id": "bonial-de-892be521-8645-42bc-b6a2-a6bd111c7189",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Bree",
-      "title": "Weine",
-      "publisherName": "EDEKA",
-      "chain": "EDEKA",
-      "price": 2.990000009536743,
-      "formattedPrice": "2,99 €",
-      "pricePerLiter": 3.99,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 3,99 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T21:00:00.000Z",
-      "hubs": [
-        0
       ]
     },
     {
@@ -1835,7 +1739,7 @@
       "validUntil": null,
       "storeLatitude": 48.8101143,
       "storeLongitude": 9.1601306,
-      "storeNameHint": "Edeka",
+      "storeNameHint": "EDEKA",
       "storeAddressHint": "Edeka, 34, Grazer Straße, Feuerbach-Mitte, Feuerbach, Stuttgart, Baden-Württemberg, 70469, Deutschland",
       "isDiscounted": true,
       "observedDate": "2024-04-16",
@@ -1939,7 +1843,7 @@
       "validUntil": null,
       "storeLatitude": 48.8111277,
       "storeLongitude": 9.163653,
-      "storeNameHint": "Edeka",
+      "storeNameHint": "EDEKA",
       "storeAddressHint": "E-Center, Burgenlandstraße, Bahnhof Feuerbach, Feuerbach, Stuttgart, Baden-Württemberg, 70469, Deutschland",
       "isDiscounted": false,
       "observedDate": "2024-03-14",
@@ -1979,7 +1883,7 @@
       "validUntil": null,
       "storeLatitude": 52.5362727,
       "storeLongitude": 13.5257233,
-      "storeNameHint": "Netto Marken-Discount",
+      "storeNameHint": "Netto",
       "storeAddressHint": "Netto Marken-Discount, 22, Pyramidenring, Marzahn, Marzahn-Hellersdorf, Berlin, 12681, Deutschland",
       "isDiscounted": false,
       "observedDate": "2025-03-10",
@@ -2077,44 +1981,6 @@
       "validUntil": "2027-01-02T21:00:00.000Z",
       "hubs": [
         2
-      ]
-    },
-    {
-      "id": "bonial-de-17134de6-853e-49f9-b427-3089ff3f4523",
-      "country": "DE",
-      "wineColor": "mixed",
-      "brand": "Entrecôte",
-      "title": "Rotweincuvée",
-      "publisherName": "Globus",
-      "chain": "GLOBUS",
-      "price": 3.990000009536743,
-      "formattedPrice": "3,99 €",
-      "pricePerLiter": 5.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,32 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        15
-      ]
-    },
-    {
-      "id": "bonial-de-21e93eeb-1df9-4835-8bc3-a543ce2d8769",
-      "country": "DE",
-      "wineColor": "mixed",
-      "brand": "Mezzacorona",
-      "title": "Wein",
-      "publisherName": "Marktkauf",
-      "chain": "MARKTKAUF",
-      "price": 3.990000009536743,
-      "formattedPrice": "3,99 €",
-      "pricePerLiter": 5.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,32 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        10
       ]
     },
     {
@@ -2296,25 +2162,6 @@
       ]
     },
     {
-      "id": "bonial-de-a1c38a38-c35d-492e-881b-9032a119aa75",
-      "country": "DE",
-      "wineColor": "mixed",
-      "brand": "Mezzacorona",
-      "title": "Wein",
-      "publisherName": "E center",
-      "chain": "EDEKA",
-      "price": 3.990000009536743,
-      "formattedPrice": "3,99 €",
-      "pricePerLiter": 5.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,32 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        10
-      ]
-    },
-    {
       "id": "bonial-de-aceb35dc-63c6-456f-b70c-237eb071451b",
       "country": "DE",
       "wineColor": "white",
@@ -2480,7 +2327,7 @@
       "validUntil": null,
       "storeLatitude": 48.8101143,
       "storeLongitude": 9.1601306,
-      "storeNameHint": "Edeka",
+      "storeNameHint": "EDEKA",
       "storeAddressHint": "Edeka, 34, Grazer Straße, Feuerbach-Mitte, Feuerbach, Stuttgart, Baden-Württemberg, 70469, Deutschland",
       "isDiscounted": true,
       "observedDate": "2025-05-06",
@@ -2520,7 +2367,7 @@
       "validUntil": null,
       "storeLatitude": 48.8101143,
       "storeLongitude": 9.1601306,
-      "storeNameHint": "Edeka",
+      "storeNameHint": "EDEKA",
       "storeAddressHint": "Edeka, 34, Grazer Straße, Feuerbach-Mitte, Feuerbach, Stuttgart, Baden-Württemberg, 70469, Deutschland",
       "isDiscounted": true,
       "observedDate": "2025-05-06",
@@ -2640,25 +2487,6 @@
       ]
     },
     {
-      "id": "bonial-de-1ab10e1b-a0d2-4564-8e56-3727a28f4e72",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Baron Philippe de Rothschild",
-      "title": "Bordeaux",
-      "publisherName": "E center",
-      "chain": "EDEKA",
-      "price": 4.989999771118164,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,65 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T21:00:00.000Z",
-      "hubs": [
-        0
-      ]
-    },
-    {
       "id": "bonial-de-1b315971-fa19-4243-bf7b-921d03710878",
       "country": "DE",
       "wineColor": "red",
@@ -2716,25 +2544,6 @@
       ]
     },
     {
-      "id": "bonial-de-3eb2b6c0-e491-4c98-8bbf-7343bac66f9b",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "",
-      "title": "Primitivo di Marina Tarantino",
-      "publisherName": "EDEKA",
-      "chain": "EDEKA",
-      "price": 4.989999771118164,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,65 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T21:00:00.000Z",
-      "hubs": [
-        2
-      ]
-    },
-    {
       "id": "bonial-de-4bff0f90-d913-4328-aabe-d3eb3cd66fc6",
       "country": "DE",
       "wineColor": "red",
@@ -2774,6 +2583,25 @@
       ]
     },
     {
+      "id": "bonial-de-5a2fca90-4551-4545-ba4c-c24c4a622fb9",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Baron Philippe de Rothschild",
+      "title": "Bordeaux",
+      "publisherName": "EDEKA",
+      "chain": "EDEKA",
+      "price": 4.989999771118164,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 6,65 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        0
+      ]
+    },
+    {
       "id": "bonial-de-67f59ac8-aaea-4bf5-a5e9-648994396b3f",
       "country": "DE",
       "wineColor": "red",
@@ -2809,59 +2637,6 @@
       "validUntil": "2027-01-02T22:00:00.000Z",
       "hubs": [
         8,
-        15
-      ]
-    },
-    {
-      "id": "bonial-de-966366ce-c6e2-443e-b8a1-3d05bb81e510",
-      "country": "DE",
-      "wineColor": "mixed",
-      "brand": "Leoluce",
-      "title": "Wein",
-      "publisherName": "alldrink",
-      "chain": "ALLDRINK",
-      "price": 4.989999771118164,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,65 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        4
-      ]
-    },
-    {
-      "id": "bonial-de-a06ec00d-85a0-4f2c-abf2-08be07275e11",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "",
-      "title": "Cabernet",
-      "publisherName": "Lidl",
-      "chain": "LIDL",
-      "price": 4.989999771118164,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,65 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
         15
       ]
     },
@@ -3026,25 +2801,6 @@
         13,
         14,
         15
-      ]
-    },
-    {
-      "id": "bonial-de-3785ca71-2180-46ea-9e80-416f077b6e30",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Loire",
-      "title": "Domaine de la Vinçonnière Sauvignon",
-      "publisherName": "E center",
-      "chain": "EDEKA",
-      "price": 5.489999771118164,
-      "formattedPrice": "5,49 €",
-      "pricePerLiter": 7.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,32 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T21:00:00.000Z",
-      "hubs": [
-        4
       ]
     },
     {
@@ -3539,7 +3295,7 @@
       "validUntil": null,
       "storeLatitude": 48.7803859,
       "storeLongitude": 9.2516721,
-      "storeNameHint": "CAP",
+      "storeNameHint": "CAP-Markt",
       "storeAddressHint": "CAP-Markt, 361, Augsburger Straße, Untertürkheim, Rotenberg, Stuttgart, Baden-Württemberg, 70327, Deutschland",
       "isDiscounted": true,
       "observedDate": "2025-11-28",
@@ -3560,25 +3316,6 @@
         13,
         14,
         15
-      ]
-    },
-    {
-      "id": "bonial-de-0f5da2f5-a878-46b3-be4d-5515251f67bb",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Rawson's Retreat",
-      "title": "Shiraz Cabernet",
-      "publisherName": "alldrink",
-      "chain": "ALLDRINK",
-      "price": 7.989999771118164,
-      "formattedPrice": "7,99 €",
-      "pricePerLiter": 10.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 10,65 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        4
       ]
     },
     {
@@ -3850,7 +3587,7 @@
       "validUntil": null,
       "storeLatitude": 51.9623649,
       "storeLongitude": 8.5187205,
-      "storeNameHint": "Rewe",
+      "storeNameHint": "REWE",
       "storeAddressHint": "Rewe, 210a, Windelsbleicher Straße, Windelsbleiche, Senne, Bielefeld, Nordrhein-Westfalen, 33659, Deutschland",
       "isDiscounted": false,
       "observedDate": "2026-08-29",
@@ -3874,25 +3611,6 @@
       ]
     },
     {
-      "id": "bonial-de-30df086f-732f-4f43-a26c-171c8c5dd73b",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Gérard Bertrand",
-      "title": "Heritage Cabernet Sauvignon",
-      "publisherName": "alldrink",
-      "chain": "ALLDRINK",
-      "price": 8.489999771118164,
-      "formattedPrice": "8,49 €",
-      "pricePerLiter": 11.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 11,32 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        4
-      ]
-    },
-    {
       "id": "bonial-de-87e64962-c7b1-499a-b6a1-e31e6dfcfd30",
       "country": "DE",
       "wineColor": "red",
@@ -3912,45 +3630,7 @@
       ]
     },
     {
-      "id": "bonial-de-d355d14d-cc4c-4832-9599-9bb0b654e04b",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Rawson's Retreat",
-      "title": "Chardonnay",
-      "publisherName": "alldrink",
-      "chain": "ALLDRINK",
-      "price": 8.489999771118164,
-      "formattedPrice": "8,49 €",
-      "pricePerLiter": 11.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 11,32 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        4
-      ]
-    },
-    {
       "id": "bonial-de-fdc386fd-555f-4260-820a-434416babf93",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Gérard Bertrand",
-      "title": "Heritage Merlot",
-      "publisherName": "alldrink",
-      "chain": "ALLDRINK",
-      "price": 8.489999771118164,
-      "formattedPrice": "8,49 €",
-      "pricePerLiter": 11.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 11,32 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        4
-      ]
-    },
-    {
-      "id": "bonial-de-fe0bfcc3-1fc3-4178-95b7-dfa8cac1e463",
       "country": "DE",
       "wineColor": "red",
       "brand": "Gérard Bertrand",
@@ -4062,7 +3742,7 @@
       "validUntil": null,
       "storeLatitude": 48.7803859,
       "storeLongitude": 9.2516721,
-      "storeNameHint": "CAP",
+      "storeNameHint": "CAP-Markt",
       "storeAddressHint": "CAP-Markt, 361, Augsburger Straße, Untertürkheim, Rotenberg, Stuttgart, Baden-Württemberg, 70327, Deutschland",
       "isDiscounted": false,
       "observedDate": "2025-11-28",
@@ -4155,25 +3835,6 @@
         13,
         14,
         15
-      ]
-    },
-    {
-      "id": "bonial-de-f856bf6f-b9c3-40dd-bd34-30202623bc3a",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Château Aladères",
-      "title": "Rotwein",
-      "publisherName": "REWE",
-      "chain": "REWE",
-      "price": 9.989999771118164,
-      "formattedPrice": "9,99 €",
-      "pricePerLiter": 13.319999694824219,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 13,32 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        3
       ]
     },
     {

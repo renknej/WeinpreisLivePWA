@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "AT",
-  "generatedAt": "2026-12-26T13:21:54.755Z",
+  "generatedAt": "2026-12-26T16:36:17.483Z",
   "hubs": [
     {
       "name": "Wien",
@@ -80,7 +80,7 @@
     {
       "id": "mg-at-3564656",
       "country": "AT",
-      "wineColor": "white",
+      "wineColor": "mixed",
       "brand": "3Mädlhaus",
       "title": "Chardonnay",
       "publisherName": "PENNY",
@@ -107,7 +107,7 @@
     {
       "id": "mg-at-3564677",
       "country": "AT",
-      "wineColor": "white",
+      "wineColor": "mixed",
       "brand": "Weingut Georg Toifl",
       "title": "Grünes G Bio Grüner Veltliner",
       "publisherName": "PENNY",
@@ -206,33 +206,6 @@
       ]
     },
     {
-      "id": "mg-at-3564704",
-      "country": "AT",
-      "wineColor": "mixed",
-      "brand": "Weingut PMC Münzenrieder",
-      "title": "Am Schilf Tagträumer",
-      "publisherName": "PENNY",
-      "chain": "PENNY",
-      "price": 3.79,
-      "formattedPrice": "3,79 €",
-      "pricePerLiter": 5.05,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "od. Nachtschwärmer Qualitätswein trocken, 0,75 l · 5,05 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-30T22:59:59.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8
-      ]
-    },
-    {
       "id": "mg-at-3564668",
       "country": "AT",
       "wineColor": "red",
@@ -303,7 +276,7 @@
       "validUntil": null,
       "storeLatitude": 47.7300401,
       "storeLongitude": 16.2142322,
-      "storeNameHint": "Spar",
+      "storeNameHint": "SPAR",
       "storeAddressHint": "Eurospar, 14, Wiener Neustädter Straße, Ziegelofen, Katastralgemeinde Bad Erlach, Bad Erlach, Bezirk Wiener Neustadt, Niederösterreich, 2822, Österreich",
       "isDiscounted": false,
       "observedDate": "2025-10-24",
@@ -680,7 +653,7 @@
     {
       "id": "mg-at-3565901",
       "country": "AT",
-      "wineColor": "red",
+      "wineColor": "mixed",
       "brand": "Weingut Keringer",
       "title": "Every Days Zweigelt Neusiedlersee",
       "publisherName": "ADEG",
@@ -806,32 +779,6 @@
       ]
     },
     {
-      "id": "mg-at-3569807",
-      "country": "AT",
-      "wineColor": "red",
-      "brand": "Piccini",
-      "title": "Chianti Riserva",
-      "publisherName": "BILLA",
-      "chain": "BILLA",
-      "price": 5.99,
-      "formattedPrice": "5,99 €",
-      "pricePerLiter": 7.99,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,99 €/l",
-      "validFrom": null,
-      "validUntil": "2027-01-02T22:59:59.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        7,
-        8
-      ]
-    },
-    {
       "id": "mg-at-3569810",
       "country": "AT",
       "wineColor": "red",
@@ -853,6 +800,33 @@
         3,
         4,
         5,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "mg-at-3570566",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "Weingut R&A Pfaffl",
+      "title": "Wiener Gemischter Satz",
+      "publisherName": "SPAR",
+      "chain": "SPAR",
+      "price": 5.99,
+      "formattedPrice": "5,99 €",
+      "pricePerLiter": 7.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "DAC Wien frisch & fruchtig 0,75 Liter · 7,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
         7,
         8
       ]
@@ -1057,25 +1031,6 @@
       ]
     },
     {
-      "id": "mg-at-3574109",
-      "country": "AT",
-      "wineColor": "white",
-      "brand": "Domäne Wachau",
-      "title": "Grüner Veltliner",
-      "publisherName": "Sutterlüty",
-      "chain": "SUTTERLUETY",
-      "price": 7.49,
-      "formattedPrice": "7,49 €",
-      "pricePerLiter": 9.99,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 9,99 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-27T22:59:59.000Z",
-      "hubs": [
-        6
-      ]
-    },
-    {
       "id": "mg-at-3495620",
       "country": "AT",
       "wineColor": "white",
@@ -1223,7 +1178,7 @@
     {
       "id": "mg-at-3571658",
       "country": "AT",
-      "wineColor": "white",
+      "wineColor": "mixed",
       "brand": "Jurtschitsch Sonnhof",
       "title": "Grüner Veltliner",
       "publisherName": "BILLA PLUS",
