@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "DE",
-  "generatedAt": "2026-12-26T16:36:25.589Z",
+  "generatedAt": "2026-12-26T18:50:26.458Z",
   "hubs": [
     {
       "name": "Berlin",
@@ -3630,11 +3630,11 @@
       ]
     },
     {
-      "id": "bonial-de-fdc386fd-555f-4260-820a-434416babf93",
+      "id": "bonial-de-d355d14d-cc4c-4832-9599-9bb0b654e04b",
       "country": "DE",
-      "wineColor": "red",
-      "brand": "Gérard Bertrand",
-      "title": "Heritage Merlot",
+      "wineColor": "white",
+      "brand": "Rawson's Retreat",
+      "title": "Chardonnay",
       "publisherName": "alldrink",
       "chain": "ALLDRINK",
       "price": 8.489999771118164,
@@ -3649,11 +3649,11 @@
       ]
     },
     {
-      "id": "bonial-de-ff8a7efe-3eac-4e5b-a0b1-723877d223df",
+      "id": "bonial-de-fdc386fd-555f-4260-820a-434416babf93",
       "country": "DE",
-      "wineColor": "white",
-      "brand": "Rawson's Retreat",
-      "title": "Chardonnay",
+      "wineColor": "red",
+      "brand": "Gérard Bertrand",
+      "title": "Heritage Merlot",
       "publisherName": "alldrink",
       "chain": "ALLDRINK",
       "price": 8.489999771118164,

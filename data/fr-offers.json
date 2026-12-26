@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "FR",
-  "generatedAt": "2026-12-26T16:36:31.774Z",
+  "generatedAt": "2026-12-26T18:50:32.176Z",
   "hubs": [
     {
       "name": "Paris",
@@ -5179,7 +5179,7 @@
       ]
     },
     {
-      "id": "op-219733",
+      "id": "op-220567",
       "country": "FR",
       "wineColor": "red",
       "brand": "Miraval",
@@ -6617,6 +6617,42 @@
       ]
     },
     {
+      "id": "op-382841",
+      "country": "FR",
+      "wineColor": "red",
+      "brand": "",
+      "title": "Rouge Carmin 2017",
+      "publisherName": "Monoprix",
+      "chain": "MONOPRIX",
+      "price": 15.5,
+      "formattedPrice": "15,50 €",
+      "pricePerLiter": 20.666666666666668,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 20,67 €/l",
+      "validFrom": null,
+      "validUntil": null,
+      "storeLatitude": 48.8455679,
+      "storeLongitude": 2.4177669,
+      "storeNameHint": "Monoprix",
+      "storeAddressHint": "Monoprix, Avenue du Général de Gaulle, Saint-Mandé, Nogent-sur-Marne, Val-de-Marne, Île-de-France, France métropolitaine, 94160, France",
+      "isDiscounted": false,
+      "observedDate": "2026-12-06",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
       "id": "op-275577",
       "country": "FR",
       "wineColor": "red",
@@ -6830,7 +6866,7 @@
       ]
     },
     {
-      "id": "op-254834",
+      "id": "op-254943",
       "country": "FR",
       "wineColor": "white",
       "brand": "Gamla",
