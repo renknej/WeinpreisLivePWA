@@ -1,0 +1,263 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import {
+  classifyChain,
+  classifyWineColor,
+  estimatePricePerLiter,
+  filterOffersByWineColor,
+  matchOffers,
+  parseBottleVolumeLiters,
+  parseJsonLdOffers,
+  parseKaufdaSearchJSON,
+  parseMarktguruSearchJSON,
+  parseOpenPricesJSON,
+  selectStaticHubOffers
+} from "../js/wine-service.js";
+
+test("word-boundary wine filter rejects Schweinebraten, Weinessig, Weintrauben, Weingläser & Weingummi", () => {
+  assert.equal(classifyWineColor("Schweinebraten vom Schopf"), null);
+  assert.equal(classifyWineColor("Bio Weinessig Rot 500 ml"), null);
+  assert.equal(classifyWineColor("Kernlose Weintrauben rot 500 g"), null);
+  assert.equal(classifyWineColor("Kristall Weingläser 6er Set"), null);
+  assert.equal(classifyWineColor("Haribo Weingummi 200 g"), null);
+  assert.equal(classifyWineColor("Alkoholfreier Rotwein 0,0%"), null);
+  assert.equal(classifyWineColor("Prosecco DOC Extra Dry"), null);
+  assert.equal(classifyWineColor("Côtes de Provence Rosé"), null);
+});
+
+test("classifyWineColor detects Red, White and Mixed wines across DE, AT, FR and IT", () => {
+  // Red wines
+  assert.equal(classifyWineColor("Domäne Wachau Blauer Zweigelt 0,75 l"), "red");
+  assert.equal(classifyWineColor("Doppio Passo Primitivo Salento IGT"), "red");
+  assert.equal(classifyWineColor("Château Bordeaux Supérieur Vin Rouge 75 cl"), "red");
+  assert.equal(classifyWineColor("Chianti Classico DOCG Vino Rosso"), "red");
+  assert.equal(classifyWineColor("Baden Spätburgunder trocken"), "red");
+
+  // White wines
+  assert.equal(classifyWineColor("Winzer Krems Grüner Veltliner DAC 0,75 l"), "white");
+  assert.equal(classifyWineColor("Chablis AOP Vin Blanc 75 cl"), "white");
+  assert.equal(classifyWineColor("Lugana DOC Vino Bianco"), "white");
+  assert.equal(classifyWineColor("Vermentino di Sardegna DOC"), "white");
+  assert.equal(classifyWineColor("Mosel Riesling trocken"), "white");
+
+  // Mixed assortment
+  assert.equal(classifyWineColor("Winzer Krems Rot- oder Weißwein je 0,75 l"), "mixed");
+  assert.equal(classifyWineColor("Qualitätswein versch. Sorten 0,75 l"), "mixed");
+
+  // Category tags from Open Food Facts
+  assert.equal(classifyWineColor("Cuvée Prestige", ["en:red-wines"]), "red");
+  assert.equal(classifyWineColor("Cuvée Prestige", ["en:white-wines"]), "white");
+  assert.equal(classifyWineColor("Cuvée Prestige", ["en:rose-wines"]), null);
+});
+
+test("filterOffersByWineColor keeps matching color and mixed assortments", () => {
+  const offers = [
+    { id: "1", wineColor: "red" },
+    { id: "2", wineColor: "white" },
+    { id: "3", wineColor: "mixed" }
+  ];
+  assert.deepEqual(
+    filterOffersByWineColor(offers, "red").map((o) => o.id),
+    ["1", "3"]
+  );
+  assert.deepEqual(
+    filterOffersByWineColor(offers, "white").map((o) => o.id),
+    ["2", "3"]
+  );
+});
+
+test("chain classification works across AT, DE, FR and IT retailers", () => {
+  assert.equal(classifyChain("BILLA PLUS"), "BILLA_PLUS");
+  assert.equal(classifyChain("HOFER"), "HOFER");
+  assert.equal(classifyChain("Wein & Co"), "WEIN_UND_CO");
+  assert.equal(classifyChain("REWE"), "REWE");
+  assert.equal(classifyChain("E center"), "EDEKA");
+  assert.equal(classifyChain("Jacques’ Wein-Depot"), "JACQUES");
+  assert.equal(classifyChain("Carrefour Market"), "CARREFOUR");
+  assert.equal(classifyChain("E.Leclerc"), "LECLERC");
+  assert.equal(classifyChain("Intermarché Super"), "INTERMARCHE");
+  assert.equal(classifyChain("Nicolas"), "NICOLAS");
+  assert.equal(classifyChain("Conad Superstore"), "CONAD");
+  assert.equal(classifyChain("Esselunga"), "ESSELUNGA");
+  assert.equal(classifyChain("Ipercoop"), "COOP");
+  assert.equal(classifyChain("Eurospin"), "EUROSPIN");
+  assert.equal(classifyChain("Signorvino"), "SIGNORVINO");
+});
+
+test("bottle volume and price per liter parsing handles 0,75 l, 75 cl, 1,5 l and 6x0,75 l", () => {
+  assert.equal(parseBottleVolumeLiters("0,75 l Flasche"), 0.75);
+  assert.equal(parseBottleVolumeLiters("75 cl"), 0.75);
+  assert.equal(parseBottleVolumeLiters("750 ml"), 0.75);
+  assert.equal(parseBottleVolumeLiters("1,5 l Magnum"), 1.5);
+  assert.equal(parseBottleVolumeLiters("6 x 0,75 l Karton"), 4.5);
+
+  assert.ok(Math.abs(estimatePricePerLiter(5.99, "0,75 l Flasche") - 7.9866) < 0.01);
+  assert.ok(Math.abs(estimatePricePerLiter(27.0, "6 x 0,75 l") - 6.0) < 0.01);
+});
+
+test("parsers handle marktguru, kaufDA, JSON-LD and Open Prices payloads", () => {
+  const mg = parseMarktguruSearchJSON(
+    {
+      totalResults: 2,
+      results: [
+        {
+          id: 101,
+          price: 4.49,
+          brand: { name: "Winzer Krems" },
+          product: { name: "Grüner Veltliner" },
+          description: "0,75 l Flasche",
+          advertisers: [{ name: "BILLA" }],
+          categories: [{ name: "Weißwein" }]
+        },
+        {
+          id: 102,
+          price: 5.99,
+          brand: { name: "Hofstädter" },
+          product: { name: "Schweinebraten" },
+          description: "1 kg",
+          advertisers: [{ name: "BILLA" }]
+        }
+      ]
+    },
+    "AT"
+  );
+  assert.equal(mg.offers.length, 1);
+  assert.equal(mg.offers[0].wineColor, "white");
+  assert.equal(mg.offers[0].chain, "BILLA");
+
+  const kd = parseKaufdaSearchJSON(
+    {
+      searchResults: {
+        contents: {
+          offers: [
+            {
+              id: "kd1",
+              publisherName: "REWE",
+              brand: "Doppio Passo",
+              title: "Primitivo Salento IGT",
+              description: "0,75 l",
+              prices: { mainPrice: 5.99 }
+            }
+          ]
+        }
+      }
+    },
+    "DE"
+  );
+  assert.equal(kd.offers.length, 1);
+  assert.equal(kd.offers[0].wineColor, "red");
+  assert.equal(kd.offers[0].chain, "REWE");
+
+  const html = `
+    <html><body>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Chianti Classico DOCG 75 cl",
+        "brand": { "@type": "Brand", "name": "Ruffino" },
+        "offers": {
+          "@type": "Offer",
+          "price": "6.49",
+          "seller": { "@type": "Organization", "name": "Conad" }
+        }
+      }
+      </script>
+    </body></html>`;
+  const ld = parseJsonLdOffers(html, "IT");
+  assert.equal(ld.length, 1);
+  assert.equal(ld[0].wineColor, "red");
+  assert.equal(ld[0].chain, "CONAD");
+
+  const op = parseOpenPricesJSON(
+    {
+      items: [
+        {
+          id: 9001,
+          price: 4.85,
+          currency: "EUR",
+          price_is_discounted: true,
+          price_without_discount: 6.2,
+          date: "2026-12-20",
+          product: {
+            product_name: "Bordeaux Supérieur",
+            brands: "Château Test",
+            quantity: "75 cl",
+            categories_tags: ["en:wines", "en:red-wines"]
+          },
+          location: {
+            osm_brand: "Carrefour",
+            osm_name: "Carrefour",
+            osm_address_city: "Strasbourg",
+            osm_address_country_code: "FR",
+            osm_lat: "48.5839",
+            osm_lon: "7.7455"
+          }
+        }
+      ]
+    },
+    "FR"
+  );
+  assert.equal(op.length, 1);
+  assert.equal(op[0].wineColor, "red");
+  assert.equal(op[0].chain, "CARREFOUR");
+  assert.equal(op[0].storeLatitude, 48.5839);
+});
+
+test("selectStaticHubOffers filters by nearest hubs and drops expired deals", () => {
+  const snapshot = {
+    hubs: [
+      { name: "Paris", lat: 48.8566, lon: 2.3522 },
+      { name: "Nice", lat: 43.7102, lon: 7.262 }
+    ],
+    offers: [
+      { id: "paris-active", price: 4.0, hubs: [0], validUntil: "2099-01-01T00:00:00Z" },
+      { id: "nice-active", price: 3.5, hubs: [1], validUntil: "2099-01-01T00:00:00Z" },
+      { id: "paris-expired", price: 2.0, hubs: [0], validUntil: "2020-01-01T00:00:00Z" }
+    ]
+  };
+  const nearParis = selectStaticHubOffers(snapshot, 48.86, 2.35, Date.parse("2026-12-26T12:00:00Z"));
+  assert.deepEqual(
+    nearParis.map((o) => o.id),
+    ["paris-active"]
+  );
+});
+
+test("matchOffers attaches nearest physical store and sorts by price", () => {
+  const offers = [
+    {
+      id: "o1",
+      country: "AT",
+      wineColor: "red",
+      brand: "Lenz Moser",
+      title: "Zweigelt",
+      publisherName: "BILLA",
+      chain: "BILLA",
+      price: 4.99,
+      formattedPrice: "4,99 €",
+      pricePerLiter: 6.65
+    },
+    {
+      id: "o2",
+      country: "AT",
+      wineColor: "red",
+      brand: "Burgenland",
+      title: "Blaufränkisch",
+      publisherName: "HOFER",
+      chain: "HOFER",
+      price: 3.49,
+      formattedPrice: "3,49 €",
+      pricePerLiter: 4.65
+    }
+  ];
+  const stores = [
+    { id: "s1", name: "BILLA", address: "Wollzeile 10, 1010 Wien", latitude: 48.208, longitude: 16.376, distanceMeters: 220, chain: "BILLA" },
+    { id: "s2", name: "HOFER", address: "Favoritenstraße 5, 1040 Wien", latitude: 48.195, longitude: 16.371, distanceMeters: 900, chain: "HOFER" }
+  ];
+  const deals = matchOffers(offers, stores, "unit", "Wien");
+  assert.equal(deals[0].storeName, "HOFER");
+  assert.equal(deals[0].distanceMeters, 900);
+  assert.equal(deals[1].storeName, "BILLA");
+  assert.equal(deals[1].distanceMeters, 220);
+});

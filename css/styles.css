@@ -1,0 +1,930 @@
+/* WeinpreisLive PWA — inspired by BierpreisLive with Red & White wine themes. */
+
+:root {
+  --hpad: clamp(16px, 4vw, 32px);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Default (Red Wine theme) */
+  --bg-fallback: #3d0511;
+  --header-primary: #ffffff;
+  --header-secondary: rgba(255, 236, 240, 0.88);
+  --header-distance: #ffd4de;
+  --hero-primary: #ffffff;
+  --hero-shadow: 0 10px 20px rgba(0, 0, 0, 0.34);
+  --hero-pill-bg: rgba(255, 255, 255, 0.18);
+  --hero-pill-text: #ffffff;
+  --card-bg: rgba(255, 251, 252, 0.93);
+  --card-title: #3b0714;
+  --card-price: #7a0c24;
+  --card-meta: #6e2838;
+  --control-bg: rgba(24, 2, 7, 0.42);
+  --control-text: #ffffff;
+  --control-active-bg: #ffffff;
+  --control-active-text: #6b0b20;
+  --accent: #8f142a;
+  --dialog-bg: #fffafb;
+  --dialog-text: #3b0714;
+  --dialog-muted: #723644;
+  --heading-color: #ffffff;
+}
+
+html[data-wine="white"] {
+  --bg-fallback: #b88c1e;
+  --header-primary: #3b2205;
+  --header-secondary: #59350b;
+  --header-distance: #6b400d;
+  --hero-primary: #2d1602;
+  --hero-shadow: 0 2px 14px rgba(255, 248, 220, 0.5);
+  --hero-pill-bg: rgba(59, 34, 5, 0.14);
+  --hero-pill-text: #2d1602;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-title: #3b2205;
+  --card-price: #7c4d06;
+  --card-meta: #69410d;
+  --control-bg: rgba(59, 34, 5, 0.16);
+  --control-text: #3b2205;
+  --control-active-bg: #3b2205;
+  --control-active-text: #fff9e6;
+  --accent: #8c5e08;
+  --dialog-bg: #fffdf5;
+  --dialog-text: #3b2205;
+  --dialog-muted: #6b4614;
+  --heading-color: #3b2205;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-fallback);
+  font-family: var(--font);
+  color: var(--header-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: color 0.3s ease;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+html[data-wine="white"] button:focus-visible {
+  outline-color: #3b2205;
+}
+
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* ---------- Animated wine canvas ---------- */
+
+#wine-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- App shell (compact portrait default) ---------- */
+
+.app {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px)
+    env(safe-area-inset-right, 0px)
+    calc(env(safe-area-inset-bottom, 0px) + 10px)
+    env(safe-area-inset-left, 0px);
+  pointer-events: none;
+}
+
+.stage {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.stage > * {
+  pointer-events: auto;
+}
+
+.hero-col {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--hpad);
+}
+
+.hero-spacer {
+  flex: 1 1 0;
+  min-height: 6px;
+}
+
+.deals-col {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top bar & location pill ---------- */
+
+.top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--control-bg);
+  color: var(--control-text);
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ---------- Store header ---------- */
+
+.store-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.store-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.store-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.store-name {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--header-primary);
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.store-icon {
+  font-size: 17px;
+  color: var(--header-primary);
+}
+
+.store-address {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--header-secondary);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.store-distance {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--header-distance);
+}
+
+.store-placeholder {
+  text-align: center;
+  padding: 4px 0;
+}
+
+.store-placeholder-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--header-primary);
+}
+
+.store-placeholder-subtitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--header-secondary);
+  margin-top: 2px;
+}
+
+/* ---------- Red / White Wine Toggle Button ---------- */
+
+.wine-toggle {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--control-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+}
+
+.wine-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--control-text);
+  transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.wine-pill[aria-pressed="true"] {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.wine-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+}
+
+.wine-dot-red {
+  background: radial-gradient(circle at 35% 35%, #e6395a, #7d0a20);
+}
+
+.wine-dot-white {
+  background: radial-gradient(circle at 35% 35%, #fff5b8, #d4a62a);
+  border-color: rgba(90, 58, 10, 0.35);
+}
+
+.stale-notice {
+  margin-top: 8px;
+  max-width: 96%;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(25, 6, 10, 0.72);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Hero deal ---------- */
+
+.hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-deal-button {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.hero-deal-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-favorite-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--card-title);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.hero-brand {
+  color: var(--hero-primary);
+  font-size: clamp(24px, 7.5vw, 36px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: var(--hero-shadow);
+}
+
+.hero-price {
+  color: var(--hero-primary);
+  font-size: clamp(54px, 16vw, 82px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--hero-shadow);
+}
+
+.hero-unit {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--hero-pill-bg);
+  color: var(--hero-pill-text);
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hero-route-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--card-price);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+}
+
+.hero-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--hero-primary);
+}
+
+.hero-loading-text {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hero-error {
+  max-width: 340px;
+  margin: 0 0 12px;
+  color: var(--hero-primary);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.retry-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--card-title);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: currentColor;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-small {
+  width: 18px;
+  height: 18px;
+  border-width: 2.5px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Other deals list ---------- */
+
+.deals-heading {
+  display: none;
+  margin: 0 var(--hpad) 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--heading-color);
+}
+
+.deals-col.has-others .deals-heading {
+  display: block;
+}
+
+.deals-list {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px var(--hpad) 8px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.deals-list::-webkit-scrollbar {
+  display: none;
+}
+
+.deal-card {
+  flex: 0 0 auto;
+  width: 156px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 11px 12px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  color: var(--card-title);
+  text-align: left;
+  scroll-snap-align: start;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+.card-brand-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.card-brand {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--card-title);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.card-price {
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--card-price);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-cheaper-badge {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #1b7f46;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.card-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--card-meta);
+}
+
+.card-store {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+}
+
+.card-distance {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Bottom controls ---------- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px var(--hpad) 0;
+}
+
+.sort-group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--control-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sort-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--control-text);
+}
+
+.sort-pill[aria-pressed="true"] {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+}
+
+.variety-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 165px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: var(--control-bg);
+  color: var(--control-text);
+  font-size: 13px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.variety-button.is-active {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+}
+
+.variety-button-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controls-spacer {
+  flex: 1 1 auto;
+}
+
+.refresh-button {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--control-bg);
+  color: var(--control-text);
+  font-size: 20px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ---------- Modal Dialogs (Location & Variety) ---------- */
+
+.modal-dialog {
+  width: min(460px, calc(100vw - 24px));
+  max-height: min(82vh, 620px);
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 22px;
+  background: var(--dialog-bg);
+  color: var(--dialog-text);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.modal-dialog::backdrop {
+  background: rgba(15, 3, 6, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.modal-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(82vh, 620px);
+  padding: 18px;
+  gap: 12px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.modal-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--dialog-muted);
+  line-height: 1.35;
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.07);
+  font-size: 18px;
+}
+
+.gps-button {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.modal-search-form {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  background: #ffffff;
+  color: #222222;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.modal-search-submit {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--dialog-text);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.modal-search-submit:disabled {
+  opacity: 0.45;
+}
+
+.modal-error {
+  margin: -4px 0 0;
+  color: #b00020;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.country-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.country-tab {
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--dialog-text);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.country-tab.is-selected {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.modal-body {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 2px;
+}
+
+.chip-section-title {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dialog-muted);
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--dialog-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chip.is-selected {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.chip-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.1);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.chip.is-selected .chip-count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- Wide layout: landscape phones, tablets, desktop ---------- */
+
+@media (orientation: landscape) and (min-width: 600px) {
+  .app {
+    padding: calc(env(safe-area-inset-top, 0px) + 14px)
+      calc(env(safe-area-inset-right, 0px) + var(--hpad))
+      calc(env(safe-area-inset-bottom, 0px) + 14px)
+      calc(env(safe-area-inset-left, 0px) + var(--hpad));
+  }
+
+  .stage {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(300px, min(540px, 52%)) minmax(0, 1fr);
+    column-gap: clamp(24px, 3.5vw, 36px);
+    align-items: stretch;
+  }
+
+  .hero-col {
+    padding: 6px 0 0;
+  }
+
+  .deals-col {
+    height: 100%;
+    min-height: 0;
+    padding-top: 8px;
+  }
+
+  .deals-heading {
+    display: block !important;
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+
+  .deals-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+    align-content: start;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0 4px 6px 0;
+    scroll-snap-type: none;
+  }
+
+  .deal-card {
+    width: auto;
+  }
+
+  .controls {
+    margin: 10px 0 0;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.noscript {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  background: rgba(60, 8, 18, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:active {
+    transform: none;
+  }
+}

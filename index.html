@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de" data-wine="red">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WeinpreisLive – Wein-Angebote in deiner Umgebung (AT, DE, FR, IT)</title>
+  <meta name="description" content="Finde aktuelle Rot- und Weißwein-Angebote in Österreich, Deutschland, Frankreich und Italien – mit direkter Navigation zum nächsten Shop.">
+  <meta name="theme-color" content="#5c0919" id="meta-theme-color">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WeinpreisLive">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <canvas id="wine-bg" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <div class="stage">
+      <section class="hero-col" aria-label="Bestes Wein-Angebot">
+        <div class="top-bar">
+          <button type="button" id="location-button" class="location-pill"
+            aria-haspopup="dialog" aria-expanded="false" aria-controls="location-dialog">
+            <span class="location-pill-label">🇦🇹 Wien</span>
+          </button>
+        </div>
+
+        <header id="store-header" class="store-header"></header>
+
+        <div class="wine-toggle" role="group" aria-label="Weinfarbe wählen">
+          <button type="button" class="wine-pill" data-wine-color="red" aria-pressed="true">
+            <span class="wine-dot wine-dot-red" aria-hidden="true"></span>
+            <span>Rotwein</span>
+          </button>
+          <button type="button" class="wine-pill" data-wine-color="white" aria-pressed="false">
+            <span class="wine-dot wine-dot-white" aria-hidden="true"></span>
+            <span>Weißwein</span>
+          </button>
+        </div>
+
+        <div id="stale-notice" class="stale-notice" role="status" hidden></div>
+
+        <div class="hero-spacer"></div>
+        <section id="hero" class="hero"></section>
+        <div class="hero-spacer"></div>
+      </section>
+
+      <section id="deals-col" class="deals-col" aria-label="Weitere Angebote">
+        <h2 class="deals-heading">Weitere Angebote</h2>
+        <div id="deals-list" class="deals-list"></div>
+        <footer class="controls">
+          <div class="sort-group" role="group" aria-label="Sortierung">
+            <button type="button" class="sort-pill" data-sort="unit" aria-pressed="true">Preis</button>
+            <button type="button" class="sort-pill" data-sort="liter" aria-pressed="false">€/Liter</button>
+          </div>
+          <button type="button" id="variety-button" class="variety-button"
+            aria-haspopup="dialog" aria-expanded="false" aria-controls="variety-dialog"></button>
+          <span class="controls-spacer"></span>
+          <button type="button" id="refresh-button" class="refresh-button" aria-label="Angebote aktualisieren"></button>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <!-- Location / Country Dialog -->
+  <dialog id="location-dialog" class="modal-dialog" aria-labelledby="location-dialog-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="location-dialog-title" class="modal-title">Standort &amp; Land</h2>
+          <p class="modal-subtitle">Nutze GPS oder wähle eine Stadt in Österreich, Deutschland, Frankreich oder Italien.</p>
+        </div>
+        <button type="button" id="location-dialog-close" class="modal-close" aria-label="Schließen"></button>
+      </div>
+
+      <button type="button" id="use-gps-button" class="gps-button">
+        <span>Meinen aktuellen GPS-Standort nutzen</span>
+      </button>
+
+      <form id="location-search-form" class="modal-search-form" autocomplete="off">
+        <input id="location-search-input" class="modal-search-input" type="search"
+          placeholder="Stadt oder PLZ suchen (z. B. Bozen, Strasbourg)…" enterkeyhint="search"
+          aria-label="Stadt oder Postleitzahl suchen">
+        <button type="submit" id="location-search-submit" class="modal-search-submit">Suchen</button>
+      </form>
+      <p id="location-search-error" class="modal-error" hidden></p>
+
+      <div id="country-tabs" class="country-tabs" role="tablist" aria-label="Land wählen"></div>
+      <div id="location-hubs" class="modal-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Variety / Favorite Search Dialog -->
+  <dialog id="variety-dialog" class="modal-dialog" aria-labelledby="variety-dialog-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="variety-dialog-title" class="modal-title">Rebsorte oder Wein</h2>
+          <p class="modal-subtitle">Wird zuerst angezeigt – günstigere Alternativen bleiben sichtbar.</p>
+        </div>
+        <button type="button" id="variety-dialog-close" class="modal-close" aria-label="Schließen"></button>
+      </div>
+
+      <form id="variety-search-form" class="modal-search-form" autocomplete="off">
+        <input id="variety-search-input" class="modal-search-input" type="search"
+          placeholder="z. B. Primitivo, Grüner Veltliner, Bordeaux…" enterkeyhint="done"
+          aria-label="Rebsorte oder Wein suchen">
+        <button type="submit" id="variety-search-submit" class="modal-search-submit">Wählen</button>
+      </form>
+
+      <div id="variety-dialog-body" class="modal-body"></div>
+    </div>
+  </dialog>
+
+  <div id="sr-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">
+      <p>WeinpreisLive benötigt JavaScript, um aktuelle Wein-Angebote zu laden.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
