@@ -101,20 +101,25 @@ function mergeHubBatches(batches, hubCount) {
 
 async function fetchOpenPricesCountry(country, hubs) {
   const batches = [];
-  const urls = [
-    `https://prices.openfoodfacts.org/api/v1/prices?product__categories_tags__contains=en:red-wines&location__osm_address_country_code=${country}&currency=EUR&order_by=-date&size=100`,
-    `https://prices.openfoodfacts.org/api/v1/prices?product__categories_tags__contains=en:white-wines&location__osm_address_country_code=${country}&currency=EUR&order_by=-date&size=100`,
-    `https://prices.openfoodfacts.org/api/v1/prices?product__categories_tags__contains=en:wines&location__osm_address_country_code=${country}&price_is_discounted=true&currency=EUR&order_by=-date&size=100`
+  const maxPages = country === "IT" || country === "AT" ? 3 : 2;
+  const baseQueries = [
+    `product__categories_tags__contains=en:red-wines&location__osm_address_country_code=${country}&currency=EUR&order_by=-date&size=100`,
+    `product__categories_tags__contains=en:white-wines&location__osm_address_country_code=${country}&currency=EUR&order_by=-date&size=100`,
+    `product__categories_tags__contains=en:wines&location__osm_address_country_code=${country}&price_is_discounted=true&currency=EUR&order_by=-date&size=100`
   ];
-  for (const url of urls) {
-    try {
-      const res = await fetchWithTimeout(url, { headers: { Accept: "application/json" } });
-      if (!res || !res.ok) continue;
-      const data = await res.json();
-      const parsed = parseOpenPricesJSON(data, country);
-      batches.push({ hubIndex: null, offers: parsed });
-    } catch {
-      // Ignore single query failure.
+  for (const qs of baseQueries) {
+    for (let page = 1; page <= maxPages; page += 1) {
+      const url = `https://prices.openfoodfacts.org/api/v1/prices?${qs}&page=${page}`;
+      try {
+        const res = await fetchWithTimeout(url, { headers: { Accept: "application/json" } });
+        if (!res || !res.ok) break;
+        const data = await res.json();
+        const parsed = parseOpenPricesJSON(data, country);
+        batches.push({ hubIndex: null, offers: parsed });
+        if (!data?.pages || page >= data.pages) break;
+      } catch {
+        break;
+      }
     }
   }
   return batches;

@@ -10,12 +10,12 @@ import {
   fetchLiveOffers,
   filterOffersByWineColor,
   formatDistance,
-  HUBS_BY_COUNTRY,
   isCheaperThan,
   matchOffers,
   NoOffersFoundError,
   normalizeQuery,
   normalizeWineColor,
+  PRESET_LOCATIONS_BY_COUNTRY,
   SUPPORTED_COUNTRIES
 } from "./wine-service.js";
 import {
@@ -32,10 +32,10 @@ import {
 } from "./location-service.js";
 import { initWineBackground } from "./background.js";
 
-const CACHE_KEY = "weinpreislive.cache.v1";
+const CACHE_KEY = "weinpreislive.cache.v2";
 const WINE_COLOR_KEY = "weinpreislive.wineColor.v1";
 const FAVORITE_QUERY_KEY = "weinpreislive.favoriteQuery.v1";
-const MANUAL_LOC_KEY = "weinpreislive.manualLocation.v1";
+const LEGACY_MANUAL_LOC_KEY = "weinpreislive.manualLocation.v1";
 
 const ICONS = {
   store:
@@ -65,6 +65,7 @@ const state = {
   cityName: DEFAULT_CITY,
   postalCode: DEFAULT_POSTAL_CODE,
   country: DEFAULT_COUNTRY,
+  manualLocation: null,
   isManualLocation: false,
   wineColor: "red",
   sortMode: "unit",
@@ -115,27 +116,9 @@ function savePref(key, value) {
   }
 }
 
-function loadManualLocation() {
-  try {
-    const raw = window.localStorage.getItem(MANUAL_LOC_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (parsed && Number.isFinite(parsed.latitude) && Number.isFinite(parsed.longitude)) {
-      return parsed;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function saveManualLocation(loc) {
-  try {
-    if (loc) window.localStorage.setItem(MANUAL_LOC_KEY, JSON.stringify(loc));
-    else window.localStorage.removeItem(MANUAL_LOC_KEY);
-  } catch {
-    // Optional persistence.
-  }
+function setManualLocation(loc) {
+  state.manualLocation =
+    loc && Number.isFinite(loc.latitude) && Number.isFinite(loc.longitude) ? loc : null;
 }
 
 function loadCache() {
@@ -193,7 +176,8 @@ function recomputeDeals() {
     state.sortMode,
     state.cityName,
     state.favoriteQuery,
-    { latitude: state.latitude, longitude: state.longitude }
+    { latitude: state.latitude, longitude: state.longitude },
+    state.country
   );
   if (state.deals.length === 0 && !state.isLoading) {
     state.errorMessage = new NoOffersFoundError(state.country, state.wineColor).message;
@@ -206,13 +190,22 @@ function recomputeDeals() {
 
 function renderLocationButton() {
   const btn = document.getElementById("location-button");
-  if (!btn) return;
-  const flag = countryFlag(state.country);
-  btn.innerHTML = `${ICONS.pin}<span class="location-pill-label">${escapeHtml(`${flag} ${state.cityName}`)}</span>`;
-  btn.setAttribute(
-    "aria-label",
-    `Standort: ${state.cityName} (${COUNTRY_META[state.country].name}). Standort oder Land ändern`
-  );
+  const resetBtn = document.getElementById("location-reset-button");
+  if (btn) {
+    const flag = countryFlag(state.country);
+    const label = state.isManualLocation
+      ? `Test-Standort: ${flag} ${state.cityName} ▾`
+      : `${flag} ${state.cityName} · Standort wählen ▾`;
+    btn.classList.toggle("is-manual", state.isManualLocation);
+    btn.innerHTML = `${ICONS.pin}<span class="location-pill-label">${escapeHtml(label)}</span>`;
+    btn.setAttribute(
+      "aria-label",
+      `Standort: ${state.cityName} (${COUNTRY_META[state.country].name}). Standort zum Gustieren oder Debuggen ändern`
+    );
+  }
+  if (resetBtn) {
+    resetBtn.hidden = !state.isManualLocation;
+  }
 }
 
 function renderHeader() {
@@ -384,25 +377,36 @@ function renderLocationDialog() {
   const closeBtn = document.getElementById("location-dialog-close");
   if (closeBtn && !closeBtn.innerHTML) closeBtn.innerHTML = ICONS.close;
 
+  const gpsBtn = document.getElementById("use-gps-button");
+  if (gpsBtn) {
+    gpsBtn.classList.toggle("is-active", !state.isManualLocation);
+    gpsBtn.innerHTML = `${ICONS.pin}<span>${
+      !state.isManualLocation
+        ? "Aktueller Standort aktiv (Standard / GPS)"
+        : "Zurück zum aktuellen Standort (GPS)"
+    }</span>`;
+  }
+
   const tabsEl = document.getElementById("country-tabs");
   if (tabsEl) {
     tabsEl.innerHTML = SUPPORTED_COUNTRIES.map((code) => {
       const meta = COUNTRY_META[code];
       const selected = state.dialogCountryTab === code;
-      return `<button type="button" class="country-tab${selected ? " is-selected" : ""}" data-country="${code}" role="tab" aria-selected="${String(selected)}">${meta.flag} ${code}</button>`;
+      return `<button type="button" class="country-tab${selected ? " is-selected" : ""}" data-country="${code}" role="tab" aria-selected="${String(selected)}">${meta.flag} ${escapeHtml(meta.name)}</button>`;
     }).join("");
   }
 
   const hubsEl = document.getElementById("location-hubs");
   if (hubsEl) {
-    const hubs = HUBS_BY_COUNTRY[state.dialogCountryTab] ?? [];
+    const hubs = PRESET_LOCATIONS_BY_COUNTRY[state.dialogCountryTab] ?? [];
     hubsEl.innerHTML = `
       <section>
-        <h3 class="chip-section-title">Regionen in ${escapeHtml(COUNTRY_META[state.dialogCountryTab].name)}</h3>
+        <h3 class="chip-section-title">Städte &amp; Weinregionen in ${escapeHtml(COUNTRY_META[state.dialogCountryTab].name)}</h3>
         <div class="chip-grid">
           ${hubs
             .map((hub) => {
               const selected =
+                state.isManualLocation &&
                 state.country === state.dialogCountryTab &&
                 normalizeQuery(state.cityName) === normalizeQuery(hub.name);
               return `<button type="button" class="chip${selected ? " is-selected" : ""}"
@@ -541,8 +545,7 @@ async function refresh() {
   render();
 
   try {
-    const manualLoc = loadManualLocation();
-    const loc = await resolveLocation({ manualLocation: manualLoc });
+    const loc = await resolveLocation({ manualLocation: state.manualLocation });
     state.latitude = loc.latitude;
     state.longitude = loc.longitude;
     state.cityName = loc.city;
@@ -560,14 +563,15 @@ async function refresh() {
         longitude: loc.longitude,
         favoriteQuery: state.favoriteQuery
       }),
-      findNearbyStoresViaOverpass(loc.latitude, loc.longitude, loc.city).catch(() => [])
+      findNearbyStoresViaOverpass(loc.latitude, loc.longitude, loc.city, fetch, 6000, loc.country).catch(() => [])
     ]);
 
     let stores = overpassStores;
     if (stores.length === 0 && offers.length > 0) {
       const chainHints = [...new Set(offers.map((o) => o.chain).filter(Boolean))];
       stores = await findNearbyStoresViaNominatim(loc.latitude, loc.longitude, loc.city, fetch, {
-        chainHints
+        chainHints,
+        country: loc.country
       }).catch(() => []);
     }
 
@@ -666,6 +670,10 @@ function bindEvents() {
 
   // Location dialog events
   document.getElementById("location-button")?.addEventListener("click", () => openLocationDialog());
+  document.getElementById("location-reset-button")?.addEventListener("click", () => {
+    setManualLocation(null);
+    refresh();
+  });
   document.getElementById("location-dialog-close")?.addEventListener("click", () => closeLocationDialog());
   const locDialog = document.getElementById("location-dialog");
   locDialog?.addEventListener("click", (event) => {
@@ -673,7 +681,7 @@ function bindEvents() {
   });
 
   document.getElementById("use-gps-button")?.addEventListener("click", () => {
-    saveManualLocation(null);
+    setManualLocation(null);
     closeLocationDialog();
     refresh();
   });
@@ -688,7 +696,7 @@ function bindEvents() {
   document.getElementById("location-hubs")?.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-hub-name]");
     if (!btn) return;
-    saveManualLocation({
+    setManualLocation({
       country: btn.dataset.hubCountry,
       city: btn.dataset.hubName,
       latitude: Number(btn.dataset.hubLat),
@@ -714,7 +722,7 @@ function bindEvents() {
       }
       return;
     }
-    saveManualLocation(found);
+    setManualLocation(found);
     if (input) input.value = "";
     closeLocationDialog();
     refresh();
@@ -755,6 +763,9 @@ function registerServiceWorker() {
 }
 
 function init() {
+  // Always start on real current location (GPS); remove legacy persisted manual override
+  savePref(LEGACY_MANUAL_LOC_KEY, "");
+  state.manualLocation = null;
   state.wineColor = normalizeWineColor(loadPref(WINE_COLOR_KEY, "red"));
   state.favoriteQuery = loadPref(FAVORITE_QUERY_KEY, "");
   const canvas = document.getElementById("wine-bg");

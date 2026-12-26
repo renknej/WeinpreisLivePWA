@@ -4,7 +4,7 @@
  */
 
 const CACHE_PREFIX = "weinpreislive-";
-const CACHE_VERSION = "weinpreislive-v2";
+const CACHE_VERSION = "weinpreislive-v3";
 
 const PRECACHE_PATHS = [
   "./",

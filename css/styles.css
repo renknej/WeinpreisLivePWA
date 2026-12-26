@@ -169,6 +169,9 @@ html[data-wine="white"] button:focus-visible {
   width: 100%;
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-bottom: 4px;
 }
 
@@ -176,7 +179,7 @@ html[data-wine="white"] button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
   background: var(--control-bg);
   color: var(--control-text);
@@ -184,6 +187,29 @@ html[data-wine="white"] button:focus-visible {
   font-weight: 700;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+}
+
+.location-pill.is-manual {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.location-reset-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(20, 4, 8, 0.55);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.location-reset-pill[hidden] {
+  display: none;
 }
 
 /* ---------- Store header ---------- */
@@ -719,14 +745,19 @@ html[data-wine="white"] button:focus-visible {
   width: 100%;
   padding: 11px 14px;
   border-radius: 12px;
-  background: var(--accent);
-  color: #ffffff;
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--dialog-text);
   font-size: 14px;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+}
+
+.gps-button.is-active {
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .modal-search-form {
@@ -768,12 +799,12 @@ html[data-wine="white"] button:focus-visible {
 
 .country-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 6px;
 }
 
 .country-tab {
-  padding: 8px 6px;
+  padding: 8px 8px;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.06);
   color: var(--dialog-text);

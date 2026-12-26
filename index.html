@@ -27,8 +27,10 @@
         <div class="top-bar">
           <button type="button" id="location-button" class="location-pill"
             aria-haspopup="dialog" aria-expanded="false" aria-controls="location-dialog">
-            <span class="location-pill-label">🇦🇹 Wien</span>
+            <span class="location-pill-label">🇦🇹 Wien · Standort wählen ▾</span>
           </button>
+          <button type="button" id="location-reset-button" class="location-reset-pill" hidden
+            aria-label="Zurück zum aktuellen GPS-Standort">✕ Mein Standort</button>
         </div>
 
         <header id="store-header" class="store-header"></header>
@@ -73,21 +75,21 @@
     <div class="modal-panel">
       <div class="modal-header">
         <div>
-          <h2 id="location-dialog-title" class="modal-title">Standort &amp; Land</h2>
-          <p class="modal-subtitle">Nutze GPS oder wähle eine Stadt in Österreich, Deutschland, Frankreich oder Italien.</p>
+          <h2 id="location-dialog-title" class="modal-title">Standort wählen</h2>
+          <p class="modal-subtitle">Standard ist dein aktueller Standort. Zum Gustieren oder Debuggen kannst du jeden Ort in AT, DE, FR oder IT wählen.</p>
         </div>
         <button type="button" id="location-dialog-close" class="modal-close" aria-label="Schließen"></button>
       </div>
 
       <button type="button" id="use-gps-button" class="gps-button">
-        <span>Meinen aktuellen GPS-Standort nutzen</span>
+        <span>Aktueller Standort (Standard / GPS)</span>
       </button>
 
       <form id="location-search-form" class="modal-search-form" autocomplete="off">
         <input id="location-search-input" class="modal-search-input" type="search"
-          placeholder="Stadt oder PLZ suchen (z. B. Bozen, Strasbourg)…" enterkeyhint="search"
-          aria-label="Stadt oder Postleitzahl suchen">
-        <button type="submit" id="location-search-submit" class="modal-search-submit">Suchen</button>
+          placeholder="Ort, PLZ oder lat, lon (z. B. Bozen, Strasbourg)…" enterkeyhint="search"
+          aria-label="Stadt, Postleitzahl oder Koordinaten suchen">
+        <button type="submit" id="location-search-submit" class="modal-search-submit">Wählen</button>
       </form>
       <p id="location-search-error" class="modal-error" hidden></p>
 

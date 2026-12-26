@@ -1,7 +1,7 @@
 /**
- * Wine offer search, parsing, Red/White classification and store matching
- * for WeinpreisLive (PWA) across Austria (AT), Germany (DE), France (FR)
- * and Italy (IT).
+ * Wine offer search, parsing, strict still-wine Red/White classification,
+ * country-validated retail chains and store matching for WeinpreisLive (PWA)
+ * across Austria (AT), Germany (DE), France (FR) and Italy (IT).
  */
 
 export const SUPPORTED_COUNTRIES = Object.freeze(["AT", "DE", "FR", "IT"]);
@@ -75,7 +75,7 @@ export class NoOffersFoundError extends Error {
   }
 }
 
-// MARK: - Regional hubs (used for static snapshots & manual location quick-picks)
+// MARK: - Regional hubs (used for snapshots) & curated debug/gustieren locations
 
 export const AT_OFFER_HUBS = Object.freeze([
   Object.freeze({ name: "Wien", lat: 48.2082, lon: 16.3738, zip: "1010" }),
@@ -145,7 +145,36 @@ export const HUBS_BY_COUNTRY = Object.freeze({
   IT: IT_OFFER_HUBS
 });
 
-// MARK: - Store chains (AT, DE, FR, IT)
+/** Curated cities & wine regions for the "Standort wählen (Debug / Gustieren)" picker. */
+export const PRESET_LOCATIONS_BY_COUNTRY = Object.freeze({
+  AT: Object.freeze([
+    ...AT_OFFER_HUBS,
+    Object.freeze({ name: "Krems (Wachau)", lat: 48.4092, lon: 15.6142, zip: "3500" }),
+    Object.freeze({ name: "Rust (Neusiedlersee)", lat: 47.8007, lon: 16.6756, zip: "7071" }),
+    Object.freeze({ name: "Leibnitz (Südsteiermark)", lat: 46.7819, lon: 15.5453, zip: "8430" })
+  ]),
+  DE: Object.freeze([
+    ...DE_OFFER_HUBS,
+    Object.freeze({ name: "Würzburg (Franken)", lat: 49.7913, lon: 9.9534, zip: "97070" }),
+    Object.freeze({ name: "Trier (Mosel)", lat: 49.7499, lon: 6.6371, zip: "54290" }),
+    Object.freeze({ name: "Mainz (Rheinhessen)", lat: 49.9929, lon: 8.2473, zip: "55116" }),
+    Object.freeze({ name: "Neustadt a. d. Weinstraße", lat: 49.3544, lon: 8.1364, zip: "67433" })
+  ]),
+  FR: Object.freeze([
+    ...FR_OFFER_HUBS,
+    Object.freeze({ name: "Colmar (Elsass)", lat: 48.0794, lon: 7.3585, zip: "68000" }),
+    Object.freeze({ name: "Beaune (Burgund)", lat: 47.026, lon: 4.8401, zip: "21200" }),
+    Object.freeze({ name: "Avignon (Rhône)", lat: 43.9493, lon: 4.8055, zip: "84000" })
+  ]),
+  IT: Object.freeze([
+    ...IT_OFFER_HUBS,
+    Object.freeze({ name: "Meran / Merano", lat: 46.6713, lon: 11.1594, zip: "39012" }),
+    Object.freeze({ name: "Alba (Piemont)", lat: 44.7007, lon: 8.0357, zip: "12051" }),
+    Object.freeze({ name: "Siena (Toskana)", lat: 43.3188, lon: 11.3308, zip: "53100" })
+  ])
+});
+
+// MARK: - Store chains & country-specific validation (AT, DE, FR, IT)
 
 export const CHAIN_DISPLAY_NAMES = Object.freeze({
   // Austria
@@ -161,10 +190,11 @@ export const CHAIN_DISPLAY_NAMES = Object.freeze({
   LIDL: "Lidl",
   PENNY: "PENNY",
   UNIMARKT: "Unimarkt",
-  DENNS: "Denns Biomarkt",
+  MPREIS: "MPREIS",
+  MAXIMARKT: "Maximarkt",
+  SUTTERLUETY: "Sutterlüty",
+  DENNS: "Denns BioMarkt",
   WEIN_UND_CO: "Wein & Co",
-  METRO: "METRO",
-  TRANSGOURMET: "Transgourmet",
   // Germany
   ALDI: "ALDI",
   EDEKA: "EDEKA",
@@ -187,6 +217,16 @@ export const CHAIN_DISPLAY_NAMES = Object.freeze({
   ROSSMANN: "Rossmann",
   NAHKAUF: "nahkauf",
   COMBI: "Combi",
+  MARKANT: "Markant",
+  BUDNI: "budni",
+  HIEBER: "Hieber",
+  KONSUM: "Konsum",
+  ALLDRINK: "alldrink",
+  GETRAENKEWELT: "Getränkewelt",
+  DISKA: "diska",
+  CAP: "CAP-Markt",
+  WASGAU: "WASGAU",
+  SIMMEL: "Simmel",
   // France
   CARREFOUR: "Carrefour",
   LECLERC: "E.Leclerc",
@@ -197,10 +237,14 @@ export const CHAIN_DISPLAY_NAMES = Object.freeze({
   FRANPRIX: "Franprix",
   CASINO: "Casino",
   CORA: "Cora",
+  MATCH: "Supermarchés Match",
   NICOLAS: "Nicolas",
   BIOCOOP: "Biocoop",
   NATURALIA: "Naturalia",
   GRAND_FRAIS: "Grand Frais",
+  NATUREO: "NaturéO",
+  COLRUYT: "Colruyt",
+  CAVAVIN: "Cavavin",
   // Italy
   CONAD: "Conad",
   COOP: "Coop",
@@ -214,8 +258,50 @@ export const CHAIN_DISPLAY_NAMES = Object.freeze({
   IPER: "Iper",
   IL_GIGANTE: "Il Gigante",
   CRAI: "Crai",
-  SIGNORVINO: "Signorvino"
+  SIGNORVINO: "Signorvino",
+  IPERAL: "Iperal",
+  UNES: "Unes",
+  ALI: "Alì",
+  BASKO: "Basko",
+  DECO: "Decò",
+  TODIS: "Todis",
+  IN_S: "iN's Mercato"
 });
+
+/** Strict per-country consumer retail chain allow-list (prevents cross-border spillover like Kaufland in AT). */
+export const ALLOWED_CHAINS_BY_COUNTRY = Object.freeze({
+  AT: new Set([
+    "BILLA", "BILLA_PLUS", "SPAR", "EUROSPAR", "INTERSPAR", "SPAR_GOURMET",
+    "HOFER", "LIDL", "PENNY", "ADEG", "NAH_UND_FRISCH", "UNIMARKT",
+    "MPREIS", "MAXIMARKT", "SUTTERLUETY", "DENNS", "WEIN_UND_CO"
+  ]),
+  DE: new Set([
+    "REWE", "EDEKA", "MARKTKAUF", "KAUFLAND", "LIDL", "ALDI", "PENNY",
+    "NETTO", "NORMA", "GLOBUS", "TEGUT", "FAMILA", "HIT", "V_MARKT",
+    "ALNATURA", "DENNS", "JACQUES", "TRINKGUT", "GETRAENKE_HOFFMANN",
+    "HOL_AB", "FRISTO", "ROSSMANN", "NAHKAUF", "COMBI", "MARKANT",
+    "BUDNI", "HIEBER", "KONSUM", "ALLDRINK", "GETRAENKEWELT", "DISKA",
+    "CAP", "WASGAU", "SIMMEL"
+  ]),
+  FR: new Set([
+    "CARREFOUR", "LECLERC", "INTERMARCHE", "SUPER_U", "AUCHAN", "LIDL",
+    "ALDI", "MONOPRIX", "FRANPRIX", "CASINO", "CORA", "MATCH", "NICOLAS",
+    "BIOCOOP", "NATURALIA", "GRAND_FRAIS", "NATUREO", "NETTO", "COLRUYT",
+    "CAVAVIN"
+  ]),
+  IT: new Set([
+    "CONAD", "COOP", "ESSELUNGA", "CARREFOUR", "EUROSPIN", "LIDL", "ALDI",
+    "MD", "PENNY", "PAM", "FAMILA", "DESPAR", "EUROSPAR", "INTERSPAR",
+    "SPAR", "BENNET", "TIGROS", "IPER", "IL_GIGANTE", "CRAI", "SIGNORVINO",
+    "IPERAL", "UNES", "ALI", "BASKO", "DECO", "TODIS", "IN_S"
+  ])
+});
+
+export function isChainAllowedInCountry(chain, country) {
+  if (!chain) return false;
+  const set = ALLOWED_CHAINS_BY_COUNTRY[normalizeCountry(country)];
+  return Boolean(set && set.has(chain));
+}
 
 const WORD_CHARS =
   "A-Za-z0-9äöüÄÖÜßàâæçéèêëîïôœùûüÿÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸìíòóúÌÍÒÓÚ";
@@ -231,7 +317,7 @@ export function containsWord(text, phrase) {
   return pattern.test(text);
 }
 
-/** Classifies a retailer/store name across AT, DE, FR and IT into a canonical chain key. */
+/** Classifies a consumer retailer/store name across AT, DE, FR and IT into a canonical chain key. */
 export function classifyChain(rawName) {
   const lower = String(rawName ?? "")
     .toLowerCase()
@@ -240,7 +326,18 @@ export function classifyChain(rawName) {
     .trim();
   if (!lower) return null;
 
-  if (lower.includes("möbel") || lower.includes("moebel")) return null;
+  // Exclude furniture & B2B-only cash-and-carry wholesale
+  if (
+    lower.includes("möbel") ||
+    lower.includes("moebel") ||
+    containsWord(lower, "metro") ||
+    containsWord(lower, "transgourmet") ||
+    containsWord(lower, "handelshof") ||
+    containsWord(lower, "jardiland") ||
+    containsWord(lower, "botanic")
+  ) {
+    return null;
+  }
 
   // Austria
   if (
@@ -268,12 +365,13 @@ export function classifyChain(rawName) {
   if (containsWord(lower, "adeg")) return "ADEG";
   if (containsWord(lower, "hofer")) return "HOFER";
   if (containsWord(lower, "unimarkt")) return "UNIMARKT";
+  if (containsWord(lower, "mpreis")) return "MPREIS";
+  if (containsWord(lower, "maximarkt")) return "MAXIMARKT";
+  if (containsWord(lower, "sutterlüty") || containsWord(lower, "sutterluety")) return "SUTTERLUETY";
   if (containsWord(lower, "denns") || lower.includes("denn's")) return "DENNS";
   if (lower.includes("wein & co") || lower.includes("wein&co") || lower.includes("wein und co")) {
     return "WEIN_UND_CO";
   }
-  if (containsWord(lower, "transgourmet")) return "TRANSGOURMET";
-  if (containsWord(lower, "metro")) return "METRO";
 
   // Pan-European discounters
   if (containsWord(lower, "lidl")) return "LIDL";
@@ -307,6 +405,18 @@ export function classifyChain(rawName) {
   if (containsWord(lower, "rossmann")) return "ROSSMANN";
   if (containsWord(lower, "nahkauf")) return "NAHKAUF";
   if (containsWord(lower, "combi")) return "COMBI";
+  if (containsWord(lower, "markant")) return "MARKANT";
+  if (containsWord(lower, "budni") || containsWord(lower, "budnikowsky")) return "BUDNI";
+  if (containsWord(lower, "hieber")) return "HIEBER";
+  if (containsWord(lower, "konsum")) return "KONSUM";
+  if (containsWord(lower, "alldrink")) return "ALLDRINK";
+  if (containsWord(lower, "getränkewelt") || containsWord(lower, "getraenkewelt")) return "GETRAENKEWELT";
+  if (containsWord(lower, "diska")) return "DISKA";
+  if (lower === "cap" || lower.startsWith("cap ") || lower.includes("cap-markt") || lower.includes("cap markt")) {
+    return "CAP";
+  }
+  if (containsWord(lower, "wasgau")) return "WASGAU";
+  if (containsWord(lower, "simmel")) return "SIMMEL";
   if (lower.includes("v-markt") || containsWord(lower, "v markt")) return "V_MARKT";
   if (
     lower === "hit" ||
@@ -340,18 +450,24 @@ export function classifyChain(rawName) {
   if (containsWord(lower, "franprix")) return "FRANPRIX";
   if (containsWord(lower, "casino")) return "CASINO";
   if (containsWord(lower, "cora")) return "CORA";
+  if (lower.includes("supermarchés match") || lower.includes("supermarches match") || lower === "match") {
+    return "MATCH";
+  }
   if (containsWord(lower, "nicolas") && !lower.includes("st nicolas") && !lower.includes("saint-nicolas")) {
     return "NICOLAS";
   }
   if (containsWord(lower, "biocoop")) return "BIOCOOP";
   if (containsWord(lower, "naturalia")) return "NATURALIA";
   if (containsWord(lower, "grand frais")) return "GRAND_FRAIS";
+  if (containsWord(lower, "naturéo") || containsWord(lower, "natureo")) return "NATUREO";
+  if (containsWord(lower, "colruyt")) return "COLRUYT";
+  if (containsWord(lower, "cavavin")) return "CAVAVIN";
 
   // Italy
   if (containsWord(lower, "conad")) return "CONAD";
   if (containsWord(lower, "esselunga")) return "ESSELUNGA";
   if (containsWord(lower, "eurospin")) return "EUROSPIN";
-  if (containsWord(lower, "ipercoop") || containsWord(lower, "unicoop") || containsWord(lower, "coop")) {
+  if (containsWord(lower, "ipercoop") || containsWord(lower, "unicoop") || lower === "coop" || lower.startsWith("coop ")) {
     return "COOP";
   }
   if (
@@ -367,15 +483,52 @@ export function classifyChain(rawName) {
   if (containsWord(lower, "bennet")) return "BENNET";
   if (containsWord(lower, "tigros")) return "TIGROS";
   if (containsWord(lower, "il gigante")) return "IL_GIGANTE";
+  if (containsWord(lower, "iperal")) return "IPERAL";
   if (containsWord(lower, "iper")) return "IPER";
   if (containsWord(lower, "crai")) return "CRAI";
   if (containsWord(lower, "signorvino")) return "SIGNORVINO";
+  if (containsWord(lower, "unes")) return "UNES";
+  if (containsWord(lower, "basko")) return "BASKO";
+  if (containsWord(lower, "decò") || lower === "deco" || lower.startsWith("deco ")) return "DECO";
+  if (containsWord(lower, "todis")) return "TODIS";
+  if (lower.includes("in's mercato") || lower.includes("ins mercato")) return "IN_S";
+  if (lower === "alì" || lower === "ali" || lower.startsWith("alì ") || lower.startsWith("ali ")) return "ALI";
 
   return null;
 }
 
 export function chainDisplayName(chain) {
   return chain ? CHAIN_DISPLAY_NAMES[chain] ?? chain : "";
+}
+
+const KNOWN_SUBFORMATS = [
+  [/carrefour\s+market/i, "Carrefour Market"],
+  [/carrefour\s+city/i, "Carrefour City"],
+  [/carrefour\s+express/i, "Carrefour Express"],
+  [/carrefour\s+contact/i, "Carrefour Contact"],
+  [/intermarch[eé]\s+super/i, "Intermarché Super"],
+  [/intermarch[eé]\s+hyper/i, "Intermarché Hyper"],
+  [/intermarch[eé]\s+express/i, "Intermarché Express"],
+  [/intermarch[eé]\s+contact/i, "Intermarché Contact"],
+  [/hyper\s+u/i, "Hyper U"],
+  [/u\s+express/i, "U Express"],
+  [/auchan\s+supermarch[eé]/i, "Auchan Supermarché"],
+  [/e\.?\s*center/i, "E center"],
+  [/conad\s+superstore/i, "Conad Superstore"],
+  [/conad\s+city/i, "Conad City"],
+  [/spazio\s+conad/i, "Spazio Conad"],
+  [/ipercoop/i, "Ipercoop"]
+];
+
+/** Returns a clean, properly capitalized store display name for UI headers and cards. */
+export function formatStoreName(chain, rawName = "") {
+  const trimmed = String(rawName ?? "").trim();
+  if (trimmed) {
+    for (const [pattern, label] of KNOWN_SUBFORMATS) {
+      if (pattern.test(trimmed)) return label;
+    }
+  }
+  return chain ? chainDisplayName(chain) : trimmed;
 }
 
 // MARK: - Formatting helpers
@@ -417,9 +570,23 @@ export function normalizeQuery(value) {
     .replace(/\s+/g, " ");
 }
 
-// MARK: - Wine filtering & Red / White classification
+// MARK: - Strict Still-Wine filtering & Red / White classification
 
 const EXCLUDED_WINE_WORDS = [
+  // Sparkling wine / Sekt / Prosecco / Champagne / Frizzante / Mousseux
+  "sekt", "winzersekt", "schaumwein", "perlwein", "prosecco", "champagne", "champagner",
+  "spumante", "frizzante", "secco", "crémant", "cremant", "cava", "asti", "franciacorta",
+  "mousseux", "pétillant", "petillant", "effervescent", "bollicine", "brut", "extra dry",
+  "blanquette", "lambrusco", "sparkling",
+  // Pure Sekt / Vermouth brands
+  "fürst von metternich", "fuerst von metternich", "rotkäppchen", "rotkaeppchen",
+  "henkell", "mumm", "hochriegl", "kattus", "schlumberger", "kupferberg",
+  "söhnlein", "soehnlein", "freixenet", "martini", "cinzano",
+  // Wine cocktails, spritzers, mulled & fortified wines
+  "spritzer", "weißweinspritzer", "weissweinspritzer", "gespritzter", "gspritzter",
+  "weinschorle", "schorle", "hugo", "lillet", "sangria", "bowle", "sturm",
+  "federweißer", "federweisser", "wermut", "vermouth", "portwein", "sherry", "madeira", "marsala",
+  "glühwein", "gluehwein", "punsch", "kinderpunsch",
   // Vinegar & cooking
   "essig", "weinessig", "balsamico", "aceto", "vinaigre", "sauce", "soße", "sugo", "senf", "moutarde",
   // Grapes, sweets & food (avoiding substring traps like "Schwein")
@@ -434,8 +601,12 @@ const EXCLUDED_WINE_WORDS = [
   // Non-wine drinks & alcohol-free
   "bier", "pils", "weizenbier", "radler", "vodka", "wodka", "whisky", "whiskey",
   "gin", "rum", "likör", "likoer", "schnaps", "grappa", "aperol", "campari",
-  "glühwein", "gluehwein", "punsch", "kinderpunsch", "traubensaft", "jus de raisin",
-  "succo d'uva", "alkoholfrei", "sans alcool", "analcolico", "0,0%", "0.0%"
+  "traubensaft", "jus de raisin", "succo d'uva", "alkoholfrei", "sans alcool", "analcolico", "0,0%", "0.0%"
+];
+
+const ROSE_WORDS = [
+  "rosé", "rosewein", "roséwein", "rosato", "chiaretto", "weißherbst", "weissherbst",
+  "schilcher", "gris de gris", "vin rosé", "vino rosato"
 ];
 
 const RED_EXPLICIT_WORDS = [
@@ -456,11 +627,11 @@ const RED_GRAPES_AND_REGIONS = [
   "pinot noir", "spätburgunder", "spaetburgunder", "blauer burgunder", "blauburgunder",
   "syrah", "shiraz", "primitivo", "negroamaro", "nero d'avola", "nero davola",
   "montepulciano", "sangiovese", "chianti", "brunello", "barolo", "barbaresco",
-  "barbera", "valpolicella", "amarone", "ripasso", "lambrusco", "lagrein", "vernatsch",
+  "barbera", "valpolicella", "amarone", "ripasso", "lagrein", "vernatsch",
   "kalterersee", "dolcetto", "aglianico", "cannonau", "morellino", "salice salentino",
   "bordeaux supérieur", "bordeaux superieur", "bordeaux rouge", "médoc", "medoc",
   "haut-médoc", "haut-medoc", "saint-émilion", "saint-emilion", "pomerol", "margaux",
-  "pauillac", "côtes du rhône", "cotes du rhone", "châteauneuf-du-pape", "chateauneuf-du-pape",
+  "pauillac", "graves rouge", "côtes du rhône", "cotes du rhone", "châteauneuf-du-pape", "chateauneuf-du-pape",
   "crozes-hermitage", "gigondas", "vacqueyras", "beaujolais", "brouilly", "morgon",
   "bourgogne rouge", "corbières", "corbieres", "minervois", "fitou", "cahors",
   "madiran", "chinon", "bourgueil", "malbec", "tempranillo", "rioja",
@@ -470,9 +641,10 @@ const RED_GRAPES_AND_REGIONS = [
 ];
 
 const WHITE_GRAPES_AND_REGIONS = [
-  "grüner veltliner", "gruener veltliner", "veltliner", "welschriesling", "riesling",
-  "chardonnay", "sauvignon blanc", "sauvignon", "pinot grigio", "pinot gris",
-  "grauburgunder", "grauer burgunder", "weißburgunder", "weissburgunder",
+  "grüner veltliner", "gruener veltliner", "veltliner", "gemischter satz", "wiener gemischter satz",
+  "welschriesling", "riesling", "chardonnay", "sauvignon blanc", "sauvignon gris",
+  "pinot grigio", "pinot gris", "grauburgunder", "grauer burgunder",
+  "weißburgunder", "weissburgunder", "weißer burgunder", "weisser burgunder",
   "pinot blanc", "pinot bianco", "gelber muskateller", "muskateller", "moscato",
   "müller-thurgau", "mueller-thurgau", "rivaner", "silvaner", "sylvaner",
   "gewürztraminer", "gewuerztraminer", "traminer", "scheurebe", "kerner",
@@ -492,13 +664,14 @@ const GENERIC_WINE_WORDS = [
 ];
 
 /**
- * Checks whether a text describes a non-wine excluded item (e.g., vinegar,
- * pork/"Schweinebraten", grapes, wine glasses, wine gums).
+ * Checks whether a text or category list describes an excluded non-still-wine item
+ * (Sekt, Prosecco, Champagne, Spritzer, Hugo, vinegar, pork/"Schweinebraten", grapes, glasses).
  */
-export function isExcludedWineText(text) {
-  const lower = String(text ?? "").toLowerCase();
+export function isExcludedWineText(text, categoryTags = []) {
+  const tagsStr = Array.isArray(categoryTags) ? categoryTags.join(" ") : "";
+  const lower = `${String(text ?? "")} ${tagsStr}`.toLowerCase().trim();
   if (!lower) return true;
-  // Also catch German compound words like "Schweinebraten", "Weinessig", "Weingläser"
+
   for (const word of EXCLUDED_WINE_WORDS) {
     if (word.length >= 6 && lower.includes(word)) return true;
     if (containsWord(lower, word)) return true;
@@ -507,15 +680,51 @@ export function isExcludedWineText(text) {
 }
 
 /**
- * Classifies an offer into "red", "white", "mixed" (red & white assortment)
- * or null (not a red/white still wine).
+ * Classifies an offer into "red", "white", "mixed" (explicit red & white assortment)
+ * or null (not a red/white still wine — e.g. Sekt, Prosecco, Rosé, Spritzer).
+ *
+ * Product text is always evaluated FIRST so dual catalog categories like
+ * marktguru's ["Rotwein", "Weißwein"] never turn pure Chardonnay or Zweigelt into "mixed".
  */
 export function classifyWineColor(text, categoryTags = []) {
   const rawText = String(text ?? "").trim();
-  if (!rawText || isExcludedWineText(rawText)) return null;
+  const tags = Array.isArray(categoryTags) ? categoryTags.map((t) => String(t).toLowerCase()) : [];
+
+  if (!rawText || isExcludedWineText(rawText, tags)) return null;
   const lower = rawText.toLowerCase();
 
-  const tags = Array.isArray(categoryTags) ? categoryTags.map((t) => String(t).toLowerCase()) : [];
+  // Reject pure sparkling/rosé category tags upfront
+  const hasSparklingTag = tags.some((t) =>
+    t.includes("sparkling") || t.includes("sekt") || t.includes("champagne") || t.includes("prosecco") || t.includes("mousseux")
+  );
+  if (hasSparklingTag) return null;
+
+  // Reject Rosé before grape checks (so "Syrah rosé" or "Spätburgunder Weißherbst" never leaks)
+  const mentionsRose = ROSE_WORDS.some((w) => containsWord(lower, w)) || containsWord(lower, "rose");
+  const mentionsExplicitRedOrWhite =
+    RED_EXPLICIT_WORDS.some((w) => containsWord(lower, w)) ||
+    WHITE_EXPLICIT_WORDS.some((w) => containsWord(lower, w));
+  if (mentionsRose && !mentionsExplicitRedOrWhite) return null;
+
+  // Strip "cabernet sauvignon" before checking standalone "sauvignon" as white
+  const textWithoutCabSauv = lower.replace(/cabernet[\s-]+sauvignon/gi, "cabernet");
+
+  const textHasRed =
+    RED_EXPLICIT_WORDS.some((w) => containsWord(lower, w)) ||
+    RED_GRAPES_AND_REGIONS.some((w) => containsWord(lower, w)) ||
+    containsWord(lower, "rouge") ||
+    containsWord(lower, "rosso") ||
+    containsWord(lower, "rot");
+
+  const textHasWhite =
+    WHITE_EXPLICIT_WORDS.some((w) => containsWord(lower, w)) ||
+    WHITE_GRAPES_AND_REGIONS.some((w) => containsWord(lower, w)) ||
+    containsWord(textWithoutCabSauv, "sauvignon") ||
+    containsWord(lower, "blanc") ||
+    containsWord(lower, "bianco") ||
+    containsWord(lower, "weiß") ||
+    containsWord(lower, "weiss");
+
   const tagRed = tags.some((t) =>
     ["en:red-wines", "fr:vins-rouges", "it:vini-rossi", "de:rotweine", "rotwein"].includes(t)
   );
@@ -533,57 +742,25 @@ export function classifyWineColor(text, categoryTags = []) {
     tagWhite ||
     tags.some((t) => t.includes("wine") || t.includes("wein") || t.includes("vin")) ||
     GENERIC_WINE_WORDS.some((w) => containsWord(lower, w)) ||
-    RED_EXPLICIT_WORDS.some((w) => containsWord(lower, w)) ||
-    WHITE_EXPLICIT_WORDS.some((w) => containsWord(lower, w)) ||
-    RED_GRAPES_AND_REGIONS.some((w) => containsWord(lower, w)) ||
-    WHITE_GRAPES_AND_REGIONS.some((w) => containsWord(lower, w));
+    textHasRed ||
+    textHasWhite;
 
   if (!hasWineContext) return null;
 
-  let hasRed =
-    tagRed ||
-    RED_EXPLICIT_WORDS.some((w) => containsWord(lower, w)) ||
-    RED_GRAPES_AND_REGIONS.some((w) => containsWord(lower, w)) ||
-    containsWord(lower, "rouge") ||
-    containsWord(lower, "rosso") ||
-    containsWord(lower, "rot");
+  // 1. Product text is authoritative when it identifies red and/or white
+  if (textHasRed && textHasWhite) return "mixed";
+  if (textHasRed) return "red";
+  if (textHasWhite) return "white";
 
-  let hasWhite =
-    tagWhite ||
-    WHITE_EXPLICIT_WORDS.some((w) => containsWord(lower, w)) ||
-    WHITE_GRAPES_AND_REGIONS.some((w) => containsWord(lower, w)) ||
-    containsWord(lower, "blanc") ||
-    containsWord(lower, "bianco") ||
-    containsWord(lower, "weiß") ||
-    containsWord(lower, "weiss");
+  // 2. Fall back to single unambiguous category tag (ignore ambiguous dual red+white tags)
+  if (tagRed && !tagWhite) return "red";
+  if (tagWhite && !tagRed) return "white";
 
-  if (hasRed && hasWhite) return "mixed";
-  if (hasRed) return "red";
-  if (hasWhite) return "white";
-
-  // Reject pure rosé or pure sparkling if neither red nor white matched
-  if (
-    containsWord(lower, "rosé") ||
-    containsWord(lower, "rose") ||
-    containsWord(lower, "rosato") ||
-    containsWord(lower, "prosecco") ||
-    containsWord(lower, "champagne") ||
-    containsWord(lower, "champagner") ||
-    containsWord(lower, "sekt") ||
-    containsWord(lower, "spumante") ||
-    containsWord(lower, "crémant") ||
-    containsWord(lower, "cremant")
-  ) {
-    return null;
-  }
-
-  // Generic wine assortments ("Qualitätswein versch. Sorten", "Foire aux vins")
+  // 3. Explicit multi-color wine assortments
   if (
     lower.includes("versch. sorten") ||
     lower.includes("verschiedene sorten") ||
     lower.includes("sortiment") ||
-    lower.includes("qualitätswein") ||
-    lower.includes("qualitaetswein") ||
     lower.includes("foire aux vins")
   ) {
     return "mixed";
@@ -642,7 +819,6 @@ export function parsePricePerLiter(raw) {
 export function parseBottleVolumeLiters(description) {
   const normalized = String(description ?? "").toLowerCase().replaceAll(",", ".");
 
-  // Multi-pack e.g. "6 x 0.75 l", "6x75cl", "6 x 750 ml"
   let match = /(\d+)\s*x\s*(\d+(?:\.\d+)?)\s*-?\s*(ml|cl|lt|liter|litre|l)\b/.exec(normalized);
   if (match) {
     const count = Number.parseFloat(match[1]);
@@ -653,7 +829,6 @@ export function parseBottleVolumeLiters(description) {
     if (Number.isFinite(total) && total >= 0.18 && total <= 30) return total;
   }
 
-  // Single bottle / bag-in-box e.g. "0.75 l", "0.75-l-fl.", "75 cl", "750 ml", "1.5 liter"
   match = /(\d+(?:\.\d+)?)\s*-?\s*(ml|cl|lt|liter|litre|l)(?:$|[^a-zäöüß])/.exec(normalized);
   if (match) {
     const rawVol = Number.parseFloat(match[1]);
@@ -743,6 +918,7 @@ export async function getMarktguruCredentials(fetchImpl = fetch, country = "AT")
 }
 
 function parseMarktguruItem(item, country = "AT") {
+  const cc = normalizeCountry(country);
   let publisher = "";
   if (Array.isArray(item.advertisers)) {
     for (const adv of item.advertisers) {
@@ -753,7 +929,8 @@ function parseMarktguruItem(item, country = "AT") {
       }
     }
   }
-  if (!publisher) return null;
+  const chain = classifyChain(publisher);
+  if (!isChainAllowedInCountry(chain, cc)) return null;
 
   const mainPrice = parseNumericPrice(item.price);
   if (mainPrice == null || mainPrice < 0.79 || mainPrice > 199) return null;
@@ -769,9 +946,12 @@ function parseMarktguruItem(item, country = "AT") {
   const wineColor = classifyWineColor(combined, catNames);
   if (!wineColor) return null;
 
+  const detectedVol = parseBottleVolumeLiters(`${productName} ${description}`);
+  if (detectedVol != null && detectedVol < 0.25) return null;
+  const bottleVolumeLiters = detectedVol ?? 0.75;
+
   const unitShort = String(item.unit?.shortName ?? "").toLowerCase();
   const referencePrice = parseNumericPrice(item.referencePrice);
-  const bottleVolumeLiters = parseBottleVolumeLiters(description) ?? 0.75;
 
   let pricePerLiter = null;
   if (["l", "liter", "lt"].includes(unitShort) && referencePrice != null && referencePrice > 0.5) {
@@ -787,13 +967,13 @@ function parseMarktguruItem(item, country = "AT") {
   }
 
   return {
-    id: item.id != null ? `mg-${country.toLowerCase()}-${item.id}` : randomId("mg"),
-    country: normalizeCountry(country),
+    id: item.id != null ? `mg-${cc.toLowerCase()}-${item.id}` : randomId("mg"),
+    country: cc,
     wineColor,
     brand,
     title: productName || description,
-    publisherName: publisher,
-    chain: classifyChain(publisher),
+    publisherName: formatStoreName(chain, publisher),
+    chain,
     price: mainPrice,
     formattedPrice: formatEuro(mainPrice),
     pricePerLiter,
@@ -849,11 +1029,13 @@ function extractKaufdaBrochureMap(root) {
 }
 
 function parseKaufdaItem(rawEntry, brochureMap, country = "DE") {
+  const cc = normalizeCountry(country);
   const item = rawEntry?.content && rawEntry?.type !== "OFFER" ? rawEntry.content : rawEntry;
   if (!item || typeof item !== "object") return null;
 
   const publisher = String(item.publisherName ?? item.publisher?.name ?? "").trim();
-  if (!publisher) return null;
+  const chain = classifyChain(publisher);
+  if (!isChainAllowedInCountry(chain, cc)) return null;
 
   const rawBrand = item.brand == null ? "" : String(item.brand).trim();
   const brand = rawBrand.toLowerCase() === "null" ? "" : rawBrand;
@@ -885,7 +1067,10 @@ function parseKaufdaItem(rawEntry, brochureMap, country = "DE") {
   const mainPrice = parseNumericPrice(item.prices?.mainPrice ?? item.price);
   if (mainPrice == null || mainPrice < 0.79 || mainPrice > 199) return null;
 
-  const bottleVolumeLiters = parseBottleVolumeLiters(`${title} ${description}`) ?? 0.75;
+  const detectedVol = parseBottleVolumeLiters(`${title} ${description}`);
+  if (detectedVol != null && detectedVol < 0.25) return null;
+  const bottleVolumeLiters = detectedVol ?? 0.75;
+
   const pricePerLiter =
     parsePricePerLiter(item.prices?.priceByBaseUnit) ??
     estimatePricePerLiter(mainPrice, `${title} ${description}`) ??
@@ -902,13 +1087,13 @@ function parseKaufdaItem(rawEntry, brochureMap, country = "DE") {
   const validUntilMs = parseIsoInstant(item.validUntil ?? brochureDates?.validUntil);
 
   return {
-    id: item.id != null ? `bonial-${country.toLowerCase()}-${item.id}` : randomId("bonial"),
-    country: normalizeCountry(country),
+    id: item.id != null ? `bonial-${cc.toLowerCase()}-${item.id}` : randomId("bonial"),
+    country: cc,
     wineColor,
     brand,
     title: title || description,
-    publisherName: publisher,
-    chain: classifyChain(publisher),
+    publisherName: formatStoreName(chain, publisher),
+    chain,
     price: mainPrice,
     formattedPrice: formatEuro(mainPrice),
     pricePerLiter,
@@ -954,13 +1139,9 @@ function flattenJsonLdNodes(node, out = []) {
     for (const child of node) flattenJsonLdNodes(child, out);
     return out;
   }
-  if (Array.isArray(node["@graph"])) {
-    flattenJsonLdNodes(node["@graph"], out);
-  }
+  if (Array.isArray(node["@graph"])) flattenJsonLdNodes(node["@graph"], out);
   if (node["@type"] === "ItemList" && Array.isArray(node.itemListElement)) {
-    for (const el of node.itemListElement) {
-      flattenJsonLdNodes(el?.item ?? el, out);
-    }
+    for (const el of node.itemListElement) flattenJsonLdNodes(el?.item ?? el, out);
   }
   if (node["@type"] === "Product" || (Array.isArray(node["@type"]) && node["@type"].includes("Product"))) {
     out.push(node);
@@ -969,6 +1150,7 @@ function flattenJsonLdNodes(node, out = []) {
 }
 
 export function parseJsonLdOffers(html, country = "IT") {
+  const cc = normalizeCountry(country);
   const offers = [];
   const text = String(html ?? "");
   const regex = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
@@ -995,23 +1177,26 @@ export function parseJsonLdOffers(html, country = "IT") {
         const publisher = String(
           offerNode.seller?.name ?? offerNode.offeredBy?.name ?? prod.seller?.name ?? ""
         ).trim();
-        if (!publisher) continue;
+        const chain = classifyChain(publisher);
+        if (!isChainAllowedInCountry(chain, cc)) continue;
 
         const wineColor = classifyWineColor(`${brand} ${name} ${description}`);
         if (!wineColor) continue;
 
-        const bottleVolumeLiters = parseBottleVolumeLiters(`${name} ${description}`) ?? 0.75;
+        const detectedVol = parseBottleVolumeLiters(`${name} ${description}`);
+        if (detectedVol != null && detectedVol < 0.25) continue;
+        const bottleVolumeLiters = detectedVol ?? 0.75;
         const pricePerLiter = estimatePricePerLiter(price, `${name} ${description}`) ?? price / bottleVolumeLiters;
         const validUntilMs = parseIsoInstant(offerNode.priceValidUntil ?? offerNode.validThrough);
 
         offers.push({
-          id: `ld-${country.toLowerCase()}-${normalizeQuery(publisher).slice(0, 12)}-${normalizeQuery(name).slice(0, 24)}-${price.toFixed(2)}`,
-          country: normalizeCountry(country),
+          id: `ld-${cc.toLowerCase()}-${normalizeQuery(publisher).slice(0, 12)}-${normalizeQuery(name).slice(0, 24)}-${price.toFixed(2)}`,
+          country: cc,
           wineColor,
           brand,
           title: name || description,
-          publisherName: publisher,
-          chain: classifyChain(publisher),
+          publisherName: formatStoreName(chain, publisher),
+          chain,
           price,
           formattedPrice: formatEuro(price),
           pricePerLiter,
@@ -1030,6 +1215,7 @@ export function parseJsonLdOffers(html, country = "IT") {
 
 export function parseOpenPricesJSON(data, country = "FR") {
   try {
+    const cc = normalizeCountry(country);
     const root = typeof data === "string" ? JSON.parse(data) : data;
     const items = Array.isArray(root?.items) ? root.items : [];
     const offers = [];
@@ -1042,8 +1228,14 @@ export function parseOpenPricesJSON(data, country = "FR") {
 
       const product = item.product ?? {};
       const location = item.location ?? {};
+      const itemCc = location.osm_address_country_code
+        ? normalizeCountry(location.osm_address_country_code)
+        : cc;
+      if (itemCc !== cc) continue;
+
       const publisher = String(location.osm_brand || location.osm_name || "").trim();
-      if (!publisher) continue;
+      const chain = classifyChain(publisher);
+      if (!isChainAllowedInCountry(chain, cc)) continue;
 
       const brand = String(product.brands ?? "").split(",")[0].trim();
       const title = String(product.product_name || item.product_name || "").trim();
@@ -1059,15 +1251,18 @@ export function parseOpenPricesJSON(data, country = "FR") {
       const wineColor = classifyWineColor(`${brand} ${title} ${quantityText}`, tags);
       if (!wineColor) continue;
 
-      const bottleVolumeLiters = parseBottleVolumeLiters(`${title} ${quantityText}`) ?? 0.75;
+      const detectedVol = parseBottleVolumeLiters(`${title} ${quantityText}`);
+      if (detectedVol != null && detectedVol < 0.25) continue;
+      const bottleVolumeLiters = detectedVol ?? 0.75;
       const pricePerLiter = price / bottleVolumeLiters;
 
       const storeLat = parseNumericPrice(location.osm_lat);
       const storeLon = parseNumericPrice(location.osm_lon);
       const storeCity = String(location.osm_address_city ?? "").trim();
+      const cleanStore = formatStoreName(chain, publisher);
       const storeAddress =
         String(location.osm_display_name ?? "").trim() ||
-        [publisher, storeCity].filter(Boolean).join(", ");
+        [cleanStore, storeCity].filter(Boolean).join(", ");
 
       const discountTag =
         item.price_is_discounted && item.price_without_discount
@@ -1077,12 +1272,12 @@ export function parseOpenPricesJSON(data, country = "FR") {
 
       offers.push({
         id: `op-${item.id ?? randomId("op")}`,
-        country: normalizeCountry(location.osm_address_country_code || country),
+        country: cc,
         wineColor,
         brand,
         title: title || brand,
-        publisherName: publisher,
-        chain: classifyChain(publisher),
+        publisherName: cleanStore,
+        chain,
         price,
         formattedPrice: formatEuro(price),
         pricePerLiter,
@@ -1092,7 +1287,7 @@ export function parseOpenPricesJSON(data, country = "FR") {
         validUntil: null,
         storeLatitude: storeLat,
         storeLongitude: storeLon,
-        storeNameHint: publisher,
+        storeNameHint: cleanStore,
         storeAddressHint: storeAddress,
         isDiscounted: Boolean(item.price_is_discounted),
         observedDate: item.date || null
@@ -1111,28 +1306,29 @@ const CITY_POSTAL_CODES = {
     wien: "1010", vienna: "1010", graz: "8010", linz: "4020", salzburg: "5020",
     innsbruck: "6020", klagenfurt: "9020", villach: "9500", wels: "4600",
     "st. poelten": "3100", dornbirn: "6850", bregenz: "6900", eisenstadt: "7000",
-    krems: "3500", baden: "2500", feldkirch: "6800", kufstein: "6330"
+    krems: "3500", baden: "2500", feldkirch: "6800", kufstein: "6330", rust: "7071", leibnitz: "8430"
   },
   DE: {
     berlin: "10115", hamburg: "20095", muenchen: "80331", munich: "80331",
     koeln: "50667", cologne: "50667", frankfurt: "60311", stuttgart: "70173",
     duesseldorf: "40213", leipzig: "04109", dortmund: "44135", bremen: "28195",
     dresden: "01067", hannover: "30159", nuernberg: "90402", freiburg: "79098",
-    karlsruhe: "76133", mainz: "55116", wuerzburg: "97070", konstanz: "78462",
-    kiel: "24103", rostock: "18055"
+    karlsruhe: "76133", mainz: "55116", wuerzburg: "97070", trier: "54290",
+    neustadt: "67433", konstanz: "78462", kiel: "24103", rostock: "18055"
   },
   FR: {
     paris: "75001", lyon: "69001", marseille: "13001", toulouse: "31000",
     bordeaux: "33000", nantes: "44000", strasbourg: "67000", lille: "59000",
     nice: "06000", rennes: "35000", montpellier: "34000", dijon: "21000",
-    colmar: "68000", mulhouse: "68100", reims: "51100", avignon: "84000"
+    colmar: "68000", beaune: "21200", mulhouse: "68100", reims: "51100", avignon: "84000"
   },
   IT: {
     milano: "20121", mailand: "20121", roma: "00184", rom: "00184",
     napoli: "80134", torino: "10121", bologna: "40121", firenze: "50122",
     florenz: "50122", venezia: "30121", venedig: "30121", verona: "37121",
-    bolzano: "39100", bozen: "39100", merano: "39012", trento: "38122",
-    bari: "70121", palermo: "90133", genova: "16121", trieste: "34121"
+    bolzano: "39100", bozen: "39100", merano: "39012", meran: "39012",
+    trento: "38122", alba: "12051", siena: "53100", bari: "70121",
+    palermo: "90133", genova: "16121", trieste: "34121"
   }
 };
 
@@ -1166,9 +1362,39 @@ function haversineMetersLocal(lat1, lon1, lat2, lon2) {
   return earthRadius * 2 * Math.asin(Math.sqrt(a));
 }
 
-/** Selects non-expired offers from a static regional hub snapshot (`data/<cc>-offers.json`). */
-export function selectStaticHubOffers(snapshot, latitude, longitude, now = Date.now()) {
+/**
+ * Re-sanitizes an offer (e.g. from static snapshot or localStorage cache) so
+ * sparkling wine, rosé, or foreign chains can never slip through.
+ */
+export function sanitizeOfferForCountry(raw, country) {
+  if (!raw || typeof raw !== "object") return null;
+  const cc = normalizeCountry(country || raw.country);
+  const chain = raw.chain || classifyChain(raw.publisherName);
+  if (!isChainAllowedInCountry(chain, cc)) return null;
+
+  const text = `${raw.brand ?? ""} ${raw.title ?? ""} ${raw.unitDetails ?? ""}`;
+  if (isExcludedWineText(text)) return null;
+
+  const reclassified = classifyWineColor(text);
+  const wineColor = reclassified ?? (["red", "white", "mixed"].includes(raw.wineColor) ? raw.wineColor : null);
+  if (!wineColor) return null;
+
+  const vol = raw.bottleVolumeLiters ?? parseBottleVolumeLiters(text);
+  if (vol != null && vol < 0.25) return null;
+
+  return {
+    ...raw,
+    country: cc,
+    chain,
+    wineColor,
+    publisherName: formatStoreName(chain, raw.publisherName)
+  };
+}
+
+/** Selects non-expired, country-valid offers from a static regional hub snapshot (`data/<cc>-offers.json`). */
+export function selectStaticHubOffers(snapshot, latitude, longitude, now = Date.now(), countryOverride = null) {
   if (!snapshot || !Array.isArray(snapshot.offers)) return [];
+  const cc = normalizeCountry(countryOverride || snapshot.country || "AT");
   const hubs = Array.isArray(snapshot.hubs) ? snapshot.hubs : [];
 
   let selectedHubs = null;
@@ -1194,8 +1420,9 @@ export function selectStaticHubOffers(snapshot, latitude, longitude, now = Date.
       const ms = Date.parse(raw.validUntil);
       if (!Number.isNaN(ms) && ms < now) continue;
     }
-    const { hubs: _hubs, ...offer } = raw;
-    result.push(offer);
+    const { hubs: _hubs, ...rest } = raw;
+    const clean = sanitizeOfferForCountry(rest, cc);
+    if (clean) result.push(clean);
   }
   return result;
 }
@@ -1282,7 +1509,7 @@ async function fetchStaticSnapshot(fetchImpl, country, latitude, longitude) {
     });
     if (!response || !response.ok) return [];
     const snapshot = await response.json();
-    return selectStaticHubOffers(snapshot, latitude, longitude);
+    return selectStaticHubOffers(snapshot, latitude, longitude, Date.now(), country);
   } catch {
     return [];
   }
@@ -1461,9 +1688,9 @@ export const SUGGESTED_VARIETIES = Object.freeze({
   ]),
   white: Object.freeze([
     "Grüner Veltliner", "Riesling", "Chardonnay", "Sauvignon Blanc",
-    "Pinot Grigio", "Grauburgunder", "Weißburgunder", "Welschriesling",
-    "Gelber Muskateller", "Lugana", "Vermentino", "Soave", "Chablis",
-    "Sancerre", "Gewürztraminer", "Silvaner"
+    "Pinot Grigio", "Grauburgunder", "Weißburgunder", "Gemischter Satz",
+    "Welschriesling", "Gelber Muskateller", "Lugana", "Vermentino", "Soave",
+    "Chablis", "Sancerre", "Gewürztraminer", "Silvaner"
   ])
 });
 
@@ -1543,9 +1770,7 @@ export function fallbackAddress(chain, cityName = "") {
   const trimmedCity = String(cityName ?? "").trim();
   if (chain) {
     const name = chainDisplayName(chain);
-    return trimmedCity
-      ? `Filialangebot – ${name} (${trimmedCity})`
-      : `Filialangebot – ${name}`;
+    return trimmedCity ? `Filialangebot – ${name} (${trimmedCity})` : `Filialangebot – ${name}`;
   }
   return trimmedCity ? `Aktuelles Angebot (${trimmedCity})` : "Aktuelles Prospekt-Angebot";
 }
@@ -1566,7 +1791,7 @@ function formatValidFromPrefix(validFrom, now) {
 }
 
 /**
- * Matches wine offers to the nearest real physical store for each chain.
+ * Matches country-validated wine offers to the nearest real physical store for each chain.
  */
 export function matchOffers(
   offers,
@@ -1574,17 +1799,21 @@ export function matchOffers(
   sortMode = "unit",
   cityName = "",
   favoriteQuery = "",
-  userCoords = null
+  userCoords = null,
+  country = null
 ) {
   const now = Date.now();
-  const liveOffers = offers.filter((offer) => {
-    if (!offer.validUntil) return true;
-    const ms = Date.parse(offer.validUntil);
-    return Number.isNaN(ms) || ms >= now;
-  });
-
   const matched = [];
-  for (const offer of liveOffers) {
+
+  for (const rawOffer of offers) {
+    if (!rawOffer) continue;
+    if (rawOffer.validUntil) {
+      const ms = Date.parse(rawOffer.validUntil);
+      if (!Number.isNaN(ms) && ms < now) continue;
+    }
+    const offer = sanitizeOfferForCountry(rawOffer, country || rawOffer.country);
+    if (!offer) continue;
+
     const chain = offer.chain;
     const prefix = formatValidFromPrefix(offer.validFrom, now);
     const unitDetails = prefix
@@ -1593,9 +1822,9 @@ export function matchOffers(
         : prefix
       : offer.unitDetails || "";
 
-    const matchingStores = chain
-      ? nearbyStores.filter((store) => store.chain != null && store.chain === chain)
-      : [];
+    const matchingStores = nearbyStores.filter(
+      (store) => store.chain != null && store.chain === chain
+    );
 
     if (matchingStores.length > 0) {
       const nearest = matchingStores.reduce((best, store) =>
@@ -1611,7 +1840,7 @@ export function matchOffers(
         formattedPrice: offer.formattedPrice || formatEuro(offer.price),
         pricePerLiter: offer.pricePerLiter,
         unitDetails,
-        storeName: nearest.name,
+        storeName: formatStoreName(chain, nearest.name),
         storeAddress: nearest.address,
         distanceMeters: nearest.distanceMeters,
         storeLatitude: nearest.latitude,
@@ -1631,6 +1860,7 @@ export function matchOffers(
         offer.storeLatitude,
         offer.storeLongitude
       );
+      const cleanName = formatStoreName(chain, offer.storeNameHint || offer.publisherName);
       if (dist <= 30_000) {
         matched.push({
           id: offer.id,
@@ -1642,7 +1872,7 @@ export function matchOffers(
           formattedPrice: offer.formattedPrice || formatEuro(offer.price),
           pricePerLiter: offer.pricePerLiter,
           unitDetails,
-          storeName: offer.storeNameHint || (chain ? chainDisplayName(chain) : offer.publisherName),
+          storeName: cleanName,
           storeAddress: offer.storeAddressHint || fallbackAddress(chain, cityName),
           distanceMeters: dist,
           storeLatitude: offer.storeLatitude,
@@ -1661,7 +1891,7 @@ export function matchOffers(
         formattedPrice: offer.formattedPrice || formatEuro(offer.price),
         pricePerLiter: offer.pricePerLiter,
         unitDetails,
-        storeName: chain ? chainDisplayName(chain) : offer.publisherName,
+        storeName: cleanName,
         storeAddress: fallbackAddress(chain, cityName),
         distanceMeters: null,
         storeLatitude: null,
@@ -1679,7 +1909,7 @@ export function matchOffers(
         formattedPrice: offer.formattedPrice || formatEuro(offer.price),
         pricePerLiter: offer.pricePerLiter,
         unitDetails,
-        storeName: chain ? chainDisplayName(chain) : offer.publisherName,
+        storeName: formatStoreName(chain, offer.publisherName),
         storeAddress: fallbackAddress(chain, cityName),
         distanceMeters: null,
         storeLatitude: null,

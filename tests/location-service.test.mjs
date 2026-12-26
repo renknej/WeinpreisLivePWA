@@ -66,7 +66,7 @@ test("navigationUrl opens Apple Maps on iOS and Google Maps Directions on Androi
   assert.equal(androidFallback, "https://www.google.com/maps/search/?api=1&query=Conad%20Bolzano");
 });
 
-test("parseOverpass extracts supermarkets and wine shops with distance", () => {
+test("parseOverpass extracts country-valid supermarkets & wine shops and ignores foreign border chains", () => {
   const payload = {
     elements: [
       {
@@ -84,6 +84,30 @@ test("parseOverpass extracts supermarkets and wine shops with distance", () => {
       },
       {
         type: "node",
+        lat: 48.2085,
+        lon: 16.3745,
+        tags: {
+          name: "spar",
+          shop: "supermarket",
+          "addr:street": "Wollzeile",
+          "addr:housenumber": "12",
+          "addr:postcode": "1010",
+          "addr:city": "Wien"
+        }
+      },
+      {
+        type: "node",
+        lat: 48.2088,
+        lon: 16.3748,
+        tags: {
+          name: "Kaufland",
+          shop: "supermarket",
+          "addr:street": "Grenzstraße",
+          "addr:city": "Freilassing"
+        }
+      },
+      {
+        type: "node",
         lat: 48.21,
         lon: 16.376,
         tags: {
@@ -95,10 +119,11 @@ test("parseOverpass extracts supermarkets and wine shops with distance", () => {
       }
     ]
   };
-  const stores = parseOverpass(payload, 48.2082, 16.3738, 6000, "Wien");
-  assert.equal(stores.length, 1);
-  assert.equal(stores[0].chain, "WEIN_UND_CO");
-  assert.equal(stores[0].address, "Jasomirgottstraße 3, 1010 Wien");
+  const stores = parseOverpass(payload, 48.2082, 16.3738, 6000, "Wien", "AT");
+  assert.equal(stores.length, 2);
+  assert.equal(stores[0].name, "SPAR");
+  assert.equal(stores[1].chain, "WEIN_UND_CO");
+  assert.equal(stores[1].address, "Jasomirgottstraße 3, 1010 Wien");
 });
 
 test("parseNominatimResults accepts wine shops and supermarkets", () => {

@@ -6,6 +6,8 @@ import {
   classifyWineColor,
   estimatePricePerLiter,
   filterOffersByWineColor,
+  formatStoreName,
+  isChainAllowedInCountry,
   matchOffers,
   parseBottleVolumeLiters,
   parseJsonLdOffers,
@@ -15,31 +17,50 @@ import {
   selectStaticHubOffers
 } from "../js/wine-service.js";
 
-test("word-boundary wine filter rejects Schweinebraten, Weinessig, Weintrauben, Weingläser & Weingummi", () => {
+test("word-boundary wine filter rejects Sekt, sparkling, spritzer, rosé, and non-wine items", () => {
   assert.equal(classifyWineColor("Schweinebraten vom Schopf"), null);
   assert.equal(classifyWineColor("Bio Weinessig Rot 500 ml"), null);
   assert.equal(classifyWineColor("Kernlose Weintrauben rot 500 g"), null);
   assert.equal(classifyWineColor("Kristall Weingläser 6er Set"), null);
   assert.equal(classifyWineColor("Haribo Weingummi 200 g"), null);
   assert.equal(classifyWineColor("Alkoholfreier Rotwein 0,0%"), null);
+  // Sparkling wines, Sekt, Prosecco, Hugo, Spritzer & Rosé MUST be rejected even if they name a grape
+  assert.equal(classifyWineColor("Fürst von Metternich Riesling Sekt 0,2 l"), null);
+  assert.equal(classifyWineColor("Fürst von Metternich Sekt Chardonnay"), null);
+  assert.equal(classifyWineColor("Rotkäppchen Trocken 0,75 l"), null);
+  assert.equal(classifyWineColor("OPERA Vin mousseux blanc de blanc 0,75 l"), null);
+  assert.equal(classifyWineColor("Allini Hugo Versch. Sorten"), null);
+  assert.equal(classifyWineColor("Weißweinspritzer 0,75 l"), null);
+  assert.equal(classifyWineColor("BARONNE Syrah rosé 0,75 l"), null);
+  assert.equal(classifyWineColor("Spätburgunder Weißherbst 0,75 l"), null);
   assert.equal(classifyWineColor("Prosecco DOC Extra Dry"), null);
   assert.equal(classifyWineColor("Côtes de Provence Rosé"), null);
 });
 
-test("classifyWineColor detects Red, White and Mixed wines across DE, AT, FR and IT", () => {
+test("classifyWineColor detects Red, White and Mixed wines accurately across DE, AT, FR and IT", () => {
   // Red wines
   assert.equal(classifyWineColor("Domäne Wachau Blauer Zweigelt 0,75 l"), "red");
   assert.equal(classifyWineColor("Doppio Passo Primitivo Salento IGT"), "red");
   assert.equal(classifyWineColor("Château Bordeaux Supérieur Vin Rouge 75 cl"), "red");
   assert.equal(classifyWineColor("Chianti Classico DOCG Vino Rosso"), "red");
   assert.equal(classifyWineColor("Baden Spätburgunder trocken"), "red");
+  // Cabernet Sauvignon must NEVER become "mixed" (white) because of "sauvignon"
+  assert.equal(classifyWineColor("Roche Mazet Cabernet Sauvignon 75 cl"), "red");
 
   // White wines
   assert.equal(classifyWineColor("Winzer Krems Grüner Veltliner DAC 0,75 l"), "white");
+  assert.equal(classifyWineColor("Wegenstein Gemischter Satz 0,75 l"), "white");
   assert.equal(classifyWineColor("Chablis AOP Vin Blanc 75 cl"), "white");
   assert.equal(classifyWineColor("Lugana DOC Vino Bianco"), "white");
   assert.equal(classifyWineColor("Vermentino di Sardegna DOC"), "white");
   assert.equal(classifyWineColor("Mosel Riesling trocken"), "white");
+
+  // Dual marktguru categories ["Rotwein", "Weißwein"] must NOT override clear product text
+  assert.equal(classifyWineColor("3Mädlhaus Chardonnay 0,75 l", ["Rotwein", "Weißwein"]), "white");
+  assert.equal(
+    classifyWineColor("Weingut Scheiblhofer Zweigelt Selection", ["Rotwein", "Weißwein"]),
+    "red"
+  );
 
   // Mixed assortment
   assert.equal(classifyWineColor("Winzer Krems Rot- oder Weißwein je 0,75 l"), "mixed");
@@ -67,9 +88,12 @@ test("filterOffersByWineColor keeps matching color and mixed assortments", () =>
   );
 });
 
-test("chain classification works across AT, DE, FR and IT retailers", () => {
+test("chain classification and country validation reject Kaufland in AT, Bayern in DE, and B2B wholesale", () => {
   assert.equal(classifyChain("BILLA PLUS"), "BILLA_PLUS");
   assert.equal(classifyChain("HOFER"), "HOFER");
+  assert.equal(classifyChain("MPREIS"), "MPREIS");
+  assert.equal(classifyChain("Maximarkt"), "MAXIMARKT");
+  assert.equal(classifyChain("Sutterlüty"), "SUTTERLUETY");
   assert.equal(classifyChain("Wein & Co"), "WEIN_UND_CO");
   assert.equal(classifyChain("REWE"), "REWE");
   assert.equal(classifyChain("E center"), "EDEKA");
@@ -83,6 +107,23 @@ test("chain classification works across AT, DE, FR and IT retailers", () => {
   assert.equal(classifyChain("Ipercoop"), "COOP");
   assert.equal(classifyChain("Eurospin"), "EUROSPIN");
   assert.equal(classifyChain("Signorvino"), "SIGNORVINO");
+
+  // B2B wholesale & non-shop names rejected
+  assert.equal(classifyChain("METRO"), null);
+  assert.equal(classifyChain("Transgourmet"), null);
+  assert.equal(classifyChain("Bayern"), null);
+
+  // Country-specific shop validation
+  assert.equal(isChainAllowedInCountry("KAUFLAND", "AT"), false);
+  assert.equal(isChainAllowedInCountry("KAUFLAND", "DE"), true);
+  assert.equal(isChainAllowedInCountry("REWE", "AT"), false);
+  assert.equal(isChainAllowedInCountry("BILLA", "AT"), true);
+  assert.equal(isChainAllowedInCountry("MPREIS", "AT"), true);
+
+  // Clean store display names
+  assert.equal(formatStoreName("SPAR", "spar"), "SPAR");
+  assert.equal(formatStoreName("CARREFOUR", "carrefour market strasbourg"), "Carrefour Market");
+  assert.equal(formatStoreName("ADEG", "ADEG Nahversorger"), "ADEG");
 });
 
 test("bottle volume and price per liter parsing handles 0,75 l, 75 cl, 1,5 l and 6x0,75 l", () => {
@@ -205,16 +246,69 @@ test("parsers handle marktguru, kaufDA, JSON-LD and Open Prices payloads", () =>
   assert.equal(op[0].storeLatitude, 48.5839);
 });
 
-test("selectStaticHubOffers filters by nearest hubs and drops expired deals", () => {
+test("selectStaticHubOffers filters by nearest hubs, drops expired deals, Sekt, and foreign chains", () => {
   const snapshot = {
+    country: "FR",
     hubs: [
       { name: "Paris", lat: 48.8566, lon: 2.3522 },
       { name: "Nice", lat: 43.7102, lon: 7.262 }
     ],
     offers: [
-      { id: "paris-active", price: 4.0, hubs: [0], validUntil: "2099-01-01T00:00:00Z" },
-      { id: "nice-active", price: 3.5, hubs: [1], validUntil: "2099-01-01T00:00:00Z" },
-      { id: "paris-expired", price: 2.0, hubs: [0], validUntil: "2020-01-01T00:00:00Z" }
+      {
+        id: "paris-active",
+        country: "FR",
+        wineColor: "red",
+        title: "Bordeaux Supérieur Vin Rouge",
+        publisherName: "Carrefour",
+        chain: "CARREFOUR",
+        price: 4.0,
+        hubs: [0],
+        validUntil: "2099-01-01T00:00:00Z"
+      },
+      {
+        id: "paris-mousseux",
+        country: "FR",
+        wineColor: "white",
+        title: "OPERA Vin mousseux blanc de blanc",
+        publisherName: "Carrefour",
+        chain: "CARREFOUR",
+        price: 2.29,
+        hubs: [0],
+        validUntil: "2099-01-01T00:00:00Z"
+      },
+      {
+        id: "paris-foreign",
+        country: "FR",
+        wineColor: "red",
+        title: "Zweigelt Rotwein",
+        publisherName: "BILLA",
+        chain: "BILLA",
+        price: 3.0,
+        hubs: [0],
+        validUntil: "2099-01-01T00:00:00Z"
+      },
+      {
+        id: "nice-active",
+        country: "FR",
+        wineColor: "white",
+        title: "Chablis Vin Blanc",
+        publisherName: "Carrefour",
+        chain: "CARREFOUR",
+        price: 3.5,
+        hubs: [1],
+        validUntil: "2099-01-01T00:00:00Z"
+      },
+      {
+        id: "paris-expired",
+        country: "FR",
+        wineColor: "red",
+        title: "Merlot Vin Rouge",
+        publisherName: "Carrefour",
+        chain: "CARREFOUR",
+        price: 2.0,
+        hubs: [0],
+        validUntil: "2020-01-01T00:00:00Z"
+      }
     ]
   };
   const nearParis = selectStaticHubOffers(snapshot, 48.86, 2.35, Date.parse("2026-12-26T12:00:00Z"));

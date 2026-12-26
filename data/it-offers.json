@@ -3,18 +3,66 @@
   "country": "IT",
   "generatedAt": "2026-12-26T13:00:00.000Z",
   "hubs": [
-    { "name": "Milano", "lat": 45.4642, "lon": 9.19 },
-    { "name": "Roma", "lat": 41.9028, "lon": 12.4964 },
-    { "name": "Napoli", "lat": 40.8518, "lon": 14.2681 },
-    { "name": "Torino", "lat": 45.0703, "lon": 7.6869 },
-    { "name": "Bologna", "lat": 44.4949, "lon": 11.3426 },
-    { "name": "Firenze", "lat": 43.7696, "lon": 11.2558 },
-    { "name": "Venezia", "lat": 45.4408, "lon": 12.3155 },
-    { "name": "Verona", "lat": 45.4384, "lon": 10.9916 },
-    { "name": "Bolzano", "lat": 46.4983, "lon": 11.3548 },
-    { "name": "Bari", "lat": 41.1171, "lon": 16.8719 },
-    { "name": "Palermo", "lat": 38.1157, "lon": 13.3615 },
-    { "name": "Genova", "lat": 44.4056, "lon": 8.9463 }
+    {
+      "name": "Milano",
+      "lat": 45.4642,
+      "lon": 9.19
+    },
+    {
+      "name": "Roma",
+      "lat": 41.9028,
+      "lon": 12.4964
+    },
+    {
+      "name": "Napoli",
+      "lat": 40.8518,
+      "lon": 14.2681
+    },
+    {
+      "name": "Torino",
+      "lat": 45.0703,
+      "lon": 7.6869
+    },
+    {
+      "name": "Bologna",
+      "lat": 44.4949,
+      "lon": 11.3426
+    },
+    {
+      "name": "Firenze",
+      "lat": 43.7696,
+      "lon": 11.2558
+    },
+    {
+      "name": "Venezia",
+      "lat": 45.4408,
+      "lon": 12.3155
+    },
+    {
+      "name": "Verona",
+      "lat": 45.4384,
+      "lon": 10.9916
+    },
+    {
+      "name": "Bolzano",
+      "lat": 46.4983,
+      "lon": 11.3548
+    },
+    {
+      "name": "Bari",
+      "lat": 41.1171,
+      "lon": 16.8719
+    },
+    {
+      "name": "Palermo",
+      "lat": 38.1157,
+      "lon": 13.3615
+    },
+    {
+      "name": "Genova",
+      "lat": 44.4056,
+      "lon": 8.9463
+    }
   ],
   "offers": [
     {
@@ -32,7 +80,20 @@
       "unitDetails": "75 cl · 4,65 €/l",
       "validFrom": null,
       "validUntil": null,
-      "hubs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
     },
     {
       "id": "seed-it-2",
@@ -49,7 +110,20 @@
       "unitDetails": "75 cl · 3,99 €/l",
       "validFrom": null,
       "validUntil": null,
-      "hubs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
     },
     {
       "id": "seed-it-3",
@@ -66,7 +140,20 @@
       "unitDetails": "75 cl · 7,32 €/l",
       "validFrom": null,
       "validUntil": null,
-      "hubs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
     },
     {
       "id": "seed-it-4",
@@ -83,7 +170,20 @@
       "unitDetails": "75 cl · 3,72 €/l",
       "validFrom": null,
       "validUntil": null,
-      "hubs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
     },
     {
       "id": "seed-it-5",
@@ -100,7 +200,20 @@
       "unitDetails": "75 cl · 4,39 €/l",
       "validFrom": null,
       "validUntil": null,
-      "hubs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
     },
     {
       "id": "seed-it-6",
@@ -117,7 +230,20 @@
       "unitDetails": "75 cl · 5,99 €/l",
       "validFrom": null,
       "validUntil": null,
-      "hubs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
     },
     {
       "id": "seed-it-7",
@@ -134,7 +260,20 @@
       "unitDetails": "75 cl · 8,65 €/l",
       "validFrom": null,
       "validUntil": null,
-      "hubs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
     },
     {
       "id": "seed-it-8",
@@ -151,7 +290,20 @@
       "unitDetails": "75 cl · 4,92 €/l",
       "validFrom": null,
       "validUntil": null,
-      "hubs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
     }
   ]
 }

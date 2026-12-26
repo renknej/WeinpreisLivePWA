@@ -1,13 +1,15 @@
 /**
- * Browser location, 4-country detection (AT, DE, FR, IT), OpenStreetMap nearby
- * store lookup (supermarkets & wine shops), and native mobile navigation links
- * for WeinpreisLive (PWA).
+ * Browser location, 4-country detection (AT, DE, FR, IT), country-validated
+ * OpenStreetMap nearby store lookup (supermarkets & wine shops), and native
+ * mobile navigation links for WeinpreisLive (PWA).
  */
 
 import {
   classifyChain,
   COUNTRY_META,
   fallbackPostalCode,
+  formatStoreName,
+  isChainAllowedInCountry,
   normalizeCountry,
   SUPPORTED_COUNTRIES
 } from "./wine-service.js";
@@ -18,7 +20,6 @@ export const DEFAULT_LONGITUDE = COUNTRY_META.AT.defaultLon;
 export const DEFAULT_POSTAL_CODE = COUNTRY_META.AT.defaultPostalCode;
 export const DEFAULT_CITY = COUNTRY_META.AT.defaultCity;
 
-// Coarse outlines [lon, lat] for offline / border-region country detection.
 const AUSTRIA_POLYGON = [
   [9.53, 47.27], [9.56, 47.53], [9.73, 47.545], [9.88, 47.54], [10.05, 47.47], [10.17, 47.3],
   [10.25, 47.28], [10.45, 47.53], [10.63, 47.56], [10.78, 47.52], [10.98, 47.4], [11.25, 47.4],
@@ -32,7 +33,6 @@ const AUSTRIA_POLYGON = [
   [10.1, 46.85], [9.6, 47.05]
 ];
 
-// Italy mainland + Sicily + South Tyrol (Alto Adige)
 const ITALY_MAINLAND_POLYGON = [
   [6.63, 45.1], [6.85, 45.85], [7.8, 46.0], [8.45, 46.45], [9.2, 46.2], [10.45, 46.85],
   [11.5, 47.05], [12.15, 47.0], [12.4, 46.68], [13.7, 46.52], [13.9, 45.65], [13.5, 45.55],
@@ -46,7 +46,6 @@ const SARDINIA_POLYGON = [
   [8.1, 38.85], [9.85, 38.85], [9.85, 41.32], [8.1, 41.32]
 ];
 
-// Metropolitan France (carefully following Rhine border against Germany & Alps against Italy)
 const FRANCE_MAINLAND_POLYGON = [
   [-4.8, 48.4], [-1.9, 48.7], [-1.9, 49.7], [0.1, 49.5], [1.6, 50.9], [2.55, 51.09],
   [4.2, 50.0], [6.36, 49.47], [6.7, 49.15], [7.4, 49.05], [8.23, 48.97],
@@ -61,7 +60,6 @@ const CORSICA_POLYGON = [
 ];
 
 const GERMANY_BOUNDS = { minLat: 47.27, maxLat: 55.06, minLon: 5.87, maxLon: 15.04 };
-
 const NOMINATIM_SEARCH_URL = "https://nominatim.openstreetmap.org/search";
 
 const CHAIN_SEARCH_TERMS = Object.freeze({
@@ -75,6 +73,9 @@ const CHAIN_SEARCH_TERMS = Object.freeze({
   LIDL: "Lidl",
   PENNY: "Penny",
   UNIMARKT: "Unimarkt",
+  MPREIS: "MPREIS",
+  MAXIMARKT: "Maximarkt",
+  SUTTERLUETY: "Sutterlüty",
   ADEG: "ADEG",
   NAH_UND_FRISCH: "Nah & Frisch",
   DENNS: "Denns",
@@ -98,6 +99,7 @@ const CHAIN_SEARCH_TERMS = Object.freeze({
   MONOPRIX: "Monoprix",
   FRANPRIX: "Franprix",
   CASINO: "Casino",
+  MATCH: "Match",
   NICOLAS: "Nicolas",
   CONAD: "Conad",
   COOP: "Coop",
@@ -254,10 +256,29 @@ export async function reverseGeocodeNominatim(latitude, longitude, fetchImpl = f
   }
 }
 
-/** Forward geocodes a user-entered city or postal code within AT, DE, FR, IT. */
+/**
+ * Forward geocodes a user-entered city, postal code, or direct "lat, lon"
+ * coordinate pair within AT, DE, FR or IT.
+ */
 export async function geocodeCityNominatim(query, countryHint = "", fetchImpl = fetch) {
   const trimmed = String(query ?? "").trim();
   if (!trimmed) return null;
+
+  // Support direct debug coordinate input like "47.0707, 15.4395"
+  const coordMatch = /^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/.exec(trimmed);
+  if (coordMatch) {
+    const lat = Number.parseFloat(coordMatch[1]);
+    const lon = Number.parseFloat(coordMatch[2]);
+    if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+      const rev = await reverseGeocodeNominatim(lat, lon, fetchImpl);
+      const rawCc = rev?.countryCode || guessCountry(lat, lon);
+      if (!rawCc || !SUPPORTED_COUNTRIES.includes(rawCc)) return null;
+      const city = rev?.city || `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+      const postalCode = rev?.postalCode || fallbackPostalCode(city, rawCc);
+      return { latitude: lat, longitude: lon, city, postalCode, country: rawCc, isManual: true };
+    }
+  }
+
   const params = new URLSearchParams({
     format: "jsonv2",
     q: trimmed,
@@ -293,7 +314,7 @@ export async function geocodeCityNominatim(query, countryHint = "", fetchImpl = 
 
 /**
  * Resolves the user's location across AT, DE, FR and IT.
- * Honors an explicit manualLocation override if provided.
+ * Default is always the real GPS position unless manualLocation is set for debugging/gustieren.
  */
 export async function resolveLocation({
   geolocate = getBrowserPosition,
@@ -358,11 +379,6 @@ export async function resolveLocation({
 
 // MARK: - Native Mobile Navigation URL
 
-/**
- * Builds a platform-native navigation URL for a deal's shop:
- *  - iOS (iPhone/iPad): Apple Maps Universal Link (`maps.apple.com/?daddr=...`)
- *  - Android & Desktop: Google Maps Directions Universal Link (`google.com/maps/dir/?api=1&destination=...`)
- */
 export function navigationUrl(deal, { cityName = "", userAgent = "", maxTouchPoints = 0 } = {}) {
   const ua =
     userAgent || (typeof navigator !== "undefined" ? String(navigator.userAgent ?? "") : "");
@@ -406,7 +422,7 @@ export function openShopNavigation(deal, cityName = "") {
   link.remove();
 }
 
-// MARK: - Nearby store lookup (Overpass + Nominatim fallback)
+// MARK: - Country-validated nearby store lookup (Overpass + Nominatim fallback)
 
 function isDepartmentStore(name) {
   const lower = name.toLowerCase();
@@ -440,7 +456,8 @@ function buildStoreAddress(street, houseNumber, postal, city, fallbackCity) {
   return streetLine || cityLine || fallbackCity || "";
 }
 
-export function parseOverpass(body, centerLat, centerLon, radiusMeters, cityName) {
+export function parseOverpass(body, centerLat, centerLon, radiusMeters, cityName, country = null) {
+  const cc = country ? normalizeCountry(country) : null;
   const result = [];
   try {
     const data = typeof body === "string" ? JSON.parse(body) : body;
@@ -450,10 +467,17 @@ export function parseOverpass(body, centerLat, centerLon, radiusMeters, cityName
     for (const element of elements) {
       const tags = element?.tags;
       if (!tags) continue;
-      const name = String(tags.name ?? tags.brand ?? "").trim();
-      if (!name || isDepartmentStore(name)) continue;
-      const chain = classifyChain(name);
+
+      if (cc && tags["addr:country"]) {
+        const tagCc = String(tags["addr:country"]).trim().toUpperCase();
+        if (tagCc.length === 2 && tagCc !== cc) continue;
+      }
+
+      const rawName = String(tags.name ?? tags.brand ?? "").trim();
+      if (!rawName || isDepartmentStore(rawName)) continue;
+      const chain = classifyChain(rawName) || classifyChain(tags.brand);
       if (!chain) continue;
+      if (cc && !isChainAllowedInCountry(chain, cc)) continue;
 
       const lat = element.lat ?? element.center?.lat;
       const lon = element.lon ?? element.center?.lon;
@@ -471,9 +495,10 @@ export function parseOverpass(body, centerLat, centerLon, radiusMeters, cityName
       const address = buildStoreAddress(street, houseNumber, postal, city, cityName);
       if (!address) continue;
 
+      const cleanName = formatStoreName(chain, rawName);
       result.push({
-        id: `${name}-${lat}-${lon}`,
-        name,
+        id: `${cleanName}-${lat}-${lon}`,
+        name: cleanName,
         address,
         latitude: lat,
         longitude: lon,
@@ -487,16 +512,21 @@ export function parseOverpass(body, centerLat, centerLon, radiusMeters, cityName
   return dedupeStores(result);
 }
 
-export function parseNominatimResults(results, centerLat, centerLon, radiusMeters, cityName) {
+export function parseNominatimResults(results, centerLat, centerLon, radiusMeters, cityName, country = null) {
+  const cc = country ? normalizeCountry(country) : null;
   if (!Array.isArray(results)) return [];
   const stores = [];
   for (const item of results) {
     if (!item) continue;
-    const name = String(item.name ?? "").trim();
-    if (!name || isDepartmentStore(name)) continue;
+    const rawName = String(item.name ?? "").trim();
+    if (!rawName || isDepartmentStore(rawName)) continue;
     if (item.category !== "shop" || !ALLOWED_NOMINATIM_SHOP_TYPES.has(item.type)) continue;
-    const chain = classifyChain(name);
+    const chain = classifyChain(rawName);
     if (!chain) continue;
+    if (cc && !isChainAllowedInCountry(chain, cc)) continue;
+
+    const addr = item.address ?? {};
+    if (cc && addr.country_code && String(addr.country_code).toUpperCase() !== cc) continue;
 
     const lat = Number.parseFloat(item.lat);
     const lon = Number.parseFloat(item.lon);
@@ -504,7 +534,6 @@ export function parseNominatimResults(results, centerLat, centerLon, radiusMeter
     const distance = haversineMeters(centerLat, centerLon, lat, lon);
     if (distance > radiusMeters) continue;
 
-    const addr = item.address ?? {};
     const address = buildStoreAddress(
       String(addr.road ?? "").trim(),
       String(addr.house_number ?? "").trim(),
@@ -514,9 +543,10 @@ export function parseNominatimResults(results, centerLat, centerLon, radiusMeter
     );
     if (!address) continue;
 
+    const cleanName = formatStoreName(chain, rawName);
     stores.push({
-      id: `${name}-${lat}-${lon}`,
-      name,
+      id: `${cleanName}-${lat}-${lon}`,
+      name: cleanName,
       address,
       latitude: lat,
       longitude: lon,
@@ -607,15 +637,16 @@ export async function findNearbyStoresViaOverpass(
   longitude,
   cityName,
   fetchImpl = fetch,
-  radiusMeters = 6000
+  radiusMeters = 6000,
+  country = null
 ) {
   const proxy = await fetchOverpassViaProxy(fetchImpl, latitude, longitude, radiusMeters);
   if (proxy.proxyAnswered) {
-    return proxy.body ? parseOverpass(proxy.body, latitude, longitude, radiusMeters, cityName) : [];
+    return proxy.body ? parseOverpass(proxy.body, latitude, longitude, radiusMeters, cityName, country) : [];
   }
   const body = await fetchOverpassDirect(fetchImpl, latitude, longitude, radiusMeters);
   if (!body) return [];
-  return parseOverpass(body, latitude, longitude, radiusMeters, cityName);
+  return parseOverpass(body, latitude, longitude, radiusMeters, cityName, country);
 }
 
 export async function findNearbyStoresViaNominatim(
@@ -623,10 +654,11 @@ export async function findNearbyStoresViaNominatim(
   longitude,
   cityName,
   fetchImpl = fetch,
-  { chainHints = [], sleep: sleepImpl = sleep } = {}
+  { chainHints = [], country = null, sleep: sleepImpl = sleep } = {}
 ) {
   const uniqueTerms = [];
   for (const chain of chainHints) {
+    if (country && !isChainAllowedInCountry(chain, country)) continue;
     const term = CHAIN_SEARCH_TERMS[chain];
     if (term && !uniqueTerms.includes(term)) uniqueTerms.push(term);
     if (uniqueTerms.length >= 4) break;
@@ -654,6 +686,7 @@ export async function findNearbyStoresViaNominatim(
       addressdetails: "1",
       limit: "15"
     });
+    if (country) params.set("countrycodes", normalizeCountry(country).toLowerCase());
     try {
       const response = await fetchWithTimeout(
         fetchImpl,
@@ -663,7 +696,7 @@ export async function findNearbyStoresViaNominatim(
       );
       if (!response || !response.ok) return dedupeStores(collected);
       const data = await response.json();
-      collected.push(...parseNominatimResults(data, latitude, longitude, radiusMeters, cityName));
+      collected.push(...parseNominatimResults(data, latitude, longitude, radiusMeters, cityName, country));
     } catch {
       return dedupeStores(collected);
     }
