@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "DE",
-  "generatedAt": "2026-12-26T18:50:26.458Z",
+  "generatedAt": "2026-12-27T07:00:05.464Z",
   "hubs": [
     {
       "name": "Berlin",
@@ -85,6 +85,30 @@
     }
   ],
   "offers": [
+    {
+      "id": "mg-de-26345078",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "thisisnobrand123",
+      "title": "Müller-Thurgau Qualitätswein",
+      "publisherName": "Netto",
+      "chain": "NETTO",
+      "price": 1.99,
+      "formattedPrice": "1,99 €",
+      "pricePerLiter": 1.99,
+      "bottleVolumeLiters": 1,
+      "unitDetails": "1 l Deutschland, Weißwein, trocken · 1,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
     {
       "id": "op-266719",
       "country": "DE",
@@ -238,7 +262,7 @@
       ]
     },
     {
-      "id": "bonial-de-50d78bab-39b4-4741-8b86-6ef381fb1b3e",
+      "id": "bonial-de-2101408d-abd5-4053-a82d-05d33af6e3db",
       "country": "DE",
       "wineColor": "white",
       "brand": "",
@@ -250,8 +274,8 @@
       "pricePerLiter": 3.053333282470703,
       "bottleVolumeLiters": 0.75,
       "unitDetails": "0,75 l · 3,05 €/l",
-      "validFrom": "2026-12-19T23:00:00.000Z",
-      "validUntil": "2026-12-31T19:00:00.000Z",
+      "validFrom": "2026-12-26T23:00:00.000Z",
+      "validUntil": "2027-12-31T19:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -312,6 +336,40 @@
       ]
     },
     {
+      "id": "bonial-de-2a1ff1b4-f818-4e41-957d-89ecc722e797",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Baden",
+      "title": "Spätburgunder",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 2.490000009536743,
+      "formattedPrice": "2,49 €",
+      "pricePerLiter": 3.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 3,32 €/l",
+      "validFrom": "2026-12-26T23:00:00.000Z",
+      "validUntil": "2027-12-31T19:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
       "id": "bonial-de-60af2d13-ef8a-417c-83f2-387a15ad9d75",
       "country": "DE",
       "wineColor": "red",
@@ -346,7 +404,7 @@
       ]
     },
     {
-      "id": "bonial-de-8c814f78-8c40-45da-a79d-fdd375e05454",
+      "id": "bonial-de-a246c053-e2f4-4824-b626-9a176c9d367d",
       "country": "DE",
       "wineColor": "white",
       "brand": "Mosel",
@@ -358,8 +416,8 @@
       "pricePerLiter": 3.3200000127156577,
       "bottleVolumeLiters": 0.75,
       "unitDetails": "0,75 l · 3,32 €/l",
-      "validFrom": "2026-12-19T23:00:00.000Z",
-      "validUntil": "2026-12-31T19:00:00.000Z",
+      "validFrom": "2026-12-26T23:00:00.000Z",
+      "validUntil": "2027-12-31T19:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -380,41 +438,7 @@
       ]
     },
     {
-      "id": "bonial-de-fcf959fb-670a-43ba-948c-ffe442b357fc",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Baden",
-      "title": "Spätburgunder",
-      "publisherName": "Lidl",
-      "chain": "LIDL",
-      "price": 2.490000009536743,
-      "formattedPrice": "2,49 €",
-      "pricePerLiter": 3.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 3,32 €/l",
-      "validFrom": "2026-12-19T23:00:00.000Z",
-      "validUntil": "2026-12-31T19:00:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ]
-    },
-    {
-      "id": "bonial-de-c55e58fe-11dc-443f-900f-a0bfc1dbeb58",
+      "id": "bonial-de-781b8f4f-761d-4d77-ab5a-f80da6702ca9",
       "country": "DE",
       "wineColor": "white",
       "brand": "",
@@ -426,8 +450,8 @@
       "pricePerLiter": 3.59,
       "bottleVolumeLiters": 0.75,
       "unitDetails": "0,75 l · 3,59 €/l",
-      "validFrom": "2026-12-19T23:00:00.000Z",
-      "validUntil": "2026-12-31T19:00:00.000Z",
+      "validFrom": "2026-12-26T23:00:00.000Z",
+      "validUntil": "2027-12-31T19:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -448,7 +472,7 @@
       ]
     },
     {
-      "id": "bonial-de-2cbab60f-6ea3-49a1-92db-e726b10a346b",
+      "id": "bonial-de-46e7152a-5020-48f0-b6fa-69fec8602593",
       "country": "DE",
       "wineColor": "white",
       "brand": "",
@@ -460,8 +484,8 @@
       "pricePerLiter": 3.7199999491373696,
       "bottleVolumeLiters": 0.75,
       "unitDetails": "0,75 l · 3,72 €/l",
-      "validFrom": "2026-12-19T23:00:00.000Z",
-      "validUntil": "2026-12-31T19:00:00.000Z",
+      "validFrom": "2026-12-26T23:00:00.000Z",
+      "validUntil": "2027-12-31T19:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -501,7 +525,7 @@
       ]
     },
     {
-      "id": "bonial-de-fdffc687-e7de-4ef0-9583-c6a910a7254d",
+      "id": "bonial-de-f1e8895a-6402-4818-886c-563c102a69d2",
       "country": "DE",
       "wineColor": "white",
       "brand": "",
@@ -513,8 +537,8 @@
       "pricePerLiter": 3.7199999491373696,
       "bottleVolumeLiters": 0.75,
       "unitDetails": "0,75 l · 3,72 €/l",
-      "validFrom": "2026-12-19T23:00:00.000Z",
-      "validUntil": "2026-12-31T19:00:00.000Z",
+      "validFrom": "2026-12-26T23:00:00.000Z",
+      "validUntil": "2027-12-31T19:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -1685,6 +1709,40 @@
       ]
     },
     {
+      "id": "bonial-de-0b2d3f48-84c2-440e-be4e-6a7a773bef4c",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Duca di Sasseta",
+      "title": "Appassimento Puglia IGP, Rotwein",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 3.7899999618530273,
+      "formattedPrice": "3,79 €",
+      "pricePerLiter": 5.05,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,05 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
       "id": "bonial-de-9930d0b2-ef1d-4b12-a53b-0e2288f1f045",
       "country": "DE",
       "wineColor": "white",
@@ -1763,6 +1821,44 @@
       ]
     },
     {
+      "id": "mg-de-26225053",
+      "country": "DE",
+      "wineColor": "mixed",
+      "brand": "Winzer Krems Sandgrube 13",
+      "title": "Blauer Zweigelt",
+      "publisherName": "EDEKA",
+      "chain": "EDEKA",
+      "price": 3.99,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 3.99,
+      "bottleVolumeLiters": 1,
+      "unitDetails": "Blaufränkisch oder Grüner Veltliner je 1l Flaschehe · 3,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        2
+      ]
+    },
+    {
+      "id": "mg-de-26307893",
+      "country": "DE",
+      "wineColor": "mixed",
+      "brand": "Winzer Krems Sandgrube 13",
+      "title": "Junge Österreicherin Cuvée",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 3.99,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 3.99,
+      "bottleVolumeLiters": 1,
+      "unitDetails": "1 l · 3,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        2
+      ]
+    },
+    {
       "id": "mg-de-26328763",
       "country": "DE",
       "wineColor": "red",
@@ -1777,6 +1873,54 @@
       "unitDetails": "0,75 l · 5,32 €/l",
       "validFrom": null,
       "validUntil": "2027-01-02T18:00:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "mg-de-26347593",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Maestro de Pigo",
+      "title": "Primitivo di Manduria",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 3.99,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "DOC, Rotwein, trocken Apulien/Italien Je 0,75 l · 5,32 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-09T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "mg-de-26349908",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Winzer",
+      "title": "Krems 13 Grüner Veltliner",
+      "publisherName": "REWE",
+      "chain": "REWE",
+      "price": 3.99,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "Österreich: trocken, je 0,75-l-Fl. · 5,32 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
       "hubs": [
         0,
         1,
@@ -1995,7 +2139,7 @@
       "formattedPrice": "3,99 €",
       "pricePerLiter": 5.32,
       "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,32 €/l",
+      "unitDetails": "Chardonnay und weitere Sorten oder Stemmari je 0,75l Flasche · 5,32 €/l",
       "validFrom": "2026-12-27T23:00:00.000Z",
       "validUntil": "2027-01-02T21:00:00.000Z",
       "hubs": [
@@ -2017,93 +2161,6 @@
       "unitDetails": "0,75 l · 5,32 €/l",
       "validFrom": "2026-12-27T23:00:00.000Z",
       "validUntil": "2027-01-02T18:00:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ]
-    },
-    {
-      "id": "bonial-de-74b60fd6-285a-477d-bf7c-1a0d65734e4b",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Winzer Krems",
-      "title": "Grüner Veltliner",
-      "publisherName": "REWE",
-      "chain": "REWE",
-      "price": 3.990000009536743,
-      "formattedPrice": "3,99 €",
-      "pricePerLiter": 5.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,32 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ]
-    },
-    {
-      "id": "bonial-de-7f41c8e2-bd43-4527-a1b3-4841a1a02d0f",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "",
-      "title": "Bacchus Kabinett",
-      "publisherName": "Markant",
-      "chain": "MARKANT",
-      "price": 3.990000009536743,
-      "formattedPrice": "3,99 €",
-      "pricePerLiter": 5.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,32 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2026-12-26T22:00:00.000Z",
-      "hubs": [
-        14
-      ]
-    },
-    {
-      "id": "bonial-de-86ba37df-2fb5-4903-98ec-263dfb6c0ecb",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Edition Württemberg",
-      "title": "Trollinger mit Lemberger QbA, Rotwein, halbtrocken",
-      "publisherName": "Lidl",
-      "chain": "LIDL",
-      "price": 3.990000009536743,
-      "formattedPrice": "3,99 €",
-      "pricePerLiter": 5.320000012715657,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,32 €/l",
-      "validFrom": "2026-12-19T23:00:00.000Z",
-      "validUntil": "2026-12-31T19:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -2162,6 +2219,74 @@
       ]
     },
     {
+      "id": "bonial-de-a1ffe0ee-c53e-43e7-a1cb-307e489703e1",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "",
+      "title": "Primitivo di Manduria DOC",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "bonial-de-ac8a6112-0be6-4e85-ad4b-2f3441642982",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Winzer Krems",
+      "title": "Grüner Veltliner",
+      "publisherName": "REWE",
+      "chain": "REWE",
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
       "id": "bonial-de-aceb35dc-63c6-456f-b70c-237eb071451b",
       "country": "DE",
       "wineColor": "white",
@@ -2192,11 +2317,14 @@
       "formattedPrice": "3,99 €",
       "pricePerLiter": 5.32,
       "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,32 €/l",
+      "unitDetails": "Österreich: trocken, je 0,75-l-Fl. · 5,32 €/l",
       "validFrom": "2026-12-27T23:00:00.000Z",
       "validUntil": "2027-01-02T22:00:00.000Z",
       "hubs": [
+        0,
         1,
+        2,
+        4,
         6,
         7,
         9,
@@ -2232,6 +2360,40 @@
         11,
         13,
         14
+      ]
+    },
+    {
+      "id": "bonial-de-ef7c3739-d8f0-43b3-9264-890c27683101",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Edition Württemberg",
+      "title": "Trollinger mit Lemberger QbA, Rotwein, halbtrocken",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.320000012715657,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2026-12-26T23:00:00.000Z",
+      "validUntil": "2027-12-31T19:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
       ]
     },
     {
@@ -2277,7 +2439,7 @@
       ]
     },
     {
-      "id": "bonial-de-dcc037b6-5f9b-43b6-b41c-046f0b71b2ef",
+      "id": "bonial-de-84fe9be1-3dfd-43d9-9ec2-e5cf16f0a977",
       "country": "DE",
       "wineColor": "white",
       "brand": "",
@@ -2289,8 +2451,8 @@
       "pricePerLiter": 5.99,
       "bottleVolumeLiters": 0.75,
       "unitDetails": "0,75 l · 5,99 €/l",
-      "validFrom": "2026-12-19T23:00:00.000Z",
-      "validUntil": "2026-12-31T19:00:00.000Z",
+      "validFrom": "2026-12-26T23:00:00.000Z",
+      "validUntil": "2027-12-31T19:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -2308,6 +2470,30 @@
         13,
         14,
         15
+      ]
+    },
+    {
+      "id": "mg-de-26355678",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Duca di Sasseta",
+      "title": "Appassimento Puglia",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 4.49,
+      "formattedPrice": "4,49 €",
+      "pricePerLiter": 5.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-09T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
       ]
     },
     {
@@ -2468,25 +2654,6 @@
       ]
     },
     {
-      "id": "bonial-de-0a8bc11c-4bf6-4e8b-bd3a-366112d98c15",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Schneekloth",
-      "title": "Chardonnay",
-      "publisherName": "Markant",
-      "chain": "MARKANT",
-      "price": 4.989999771118164,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,65 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2026-12-26T22:00:00.000Z",
-      "hubs": [
-        14
-      ]
-    },
-    {
       "id": "bonial-de-1b315971-fa19-4243-bf7b-921d03710878",
       "country": "DE",
       "wineColor": "red",
@@ -2544,25 +2711,6 @@
       ]
     },
     {
-      "id": "bonial-de-4bff0f90-d913-4328-aabe-d3eb3cd66fc6",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Villa San Giorgio",
-      "title": "Montepulciano d’Abruzzo",
-      "publisherName": "Markant",
-      "chain": "MARKANT",
-      "price": 4.989999771118164,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,65 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2026-12-26T22:00:00.000Z",
-      "hubs": [
-        14
-      ]
-    },
-    {
       "id": "bonial-de-4cf6febf-1ad4-4a96-b004-f8923897cf99",
       "country": "DE",
       "wineColor": "white",
@@ -2599,25 +2747,6 @@
       "validUntil": "2027-01-02T21:00:00.000Z",
       "hubs": [
         0
-      ]
-    },
-    {
-      "id": "bonial-de-67f59ac8-aaea-4bf5-a5e9-648994396b3f",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Cielo",
-      "title": "Primasole Primitivo Puglia",
-      "publisherName": "Markant",
-      "chain": "MARKANT",
-      "price": 4.989999771118164,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,65 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2026-12-26T22:00:00.000Z",
-      "hubs": [
-        14
       ]
     },
     {
@@ -2746,6 +2875,44 @@
       ]
     },
     {
+      "id": "mg-de-26225003",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Weingut Contessa Marina",
+      "title": "14 Primitivo di Marina",
+      "publisherName": "EDEKA",
+      "chain": "EDEKA",
+      "price": 4.99,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "und weitere Sorten je 0,75 l Flasche · 6,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        2
+      ]
+    },
+    {
+      "id": "mg-de-26307868",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Weingut Contessa Marina",
+      "title": "Primitivo Di Marina 14 Contessa Marina",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 4.99,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "und weitere Sorten je 0,75l Flasche · 6,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        2
+      ]
+    },
+    {
       "id": "mg-de-26328758",
       "country": "DE",
       "wineColor": "red",
@@ -2766,6 +2933,49 @@
         2,
         3,
         4,
+        5
+      ]
+    },
+    {
+      "id": "mg-de-26354278",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Nozeco",
+      "title": "Blanc",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 4.99,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "HINWEIS: NUR ONLINE VERFÜGBAR Spanien Je 0,75 l · 6,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-09T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "mg-de-26373963",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Young Poets Wine",
+      "title": "Primitivo Puglia",
+      "publisherName": "EDEKA",
+      "chain": "EDEKA",
+      "price": 4.99,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "IGT trocken 0,75 L · 6,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
         5
       ]
     },
@@ -2882,6 +3092,25 @@
       ]
     },
     {
+      "id": "mg-de-26373993",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Frescobaldi",
+      "title": "Rèmole Bianco",
+      "publisherName": "EDEKA",
+      "chain": "EDEKA",
+      "price": 5.55,
+      "formattedPrice": "5,55 €",
+      "pricePerLiter": 7.4,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 L · 7,40 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        5
+      ]
+    },
+    {
       "id": "bonial-de-c165be11-78c3-4029-80f4-b0271ad53bd7",
       "country": "DE",
       "wineColor": "white",
@@ -2898,44 +3127,6 @@
       "validUntil": "2026-12-31T22:00:00.000Z",
       "hubs": [
         3
-      ]
-    },
-    {
-      "id": "bonial-de-10b9bd14-8e69-4ba1-b79e-07206e767557",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Oberbergener Baßgeige",
-      "title": "Grauer Burgunder",
-      "publisherName": "Markant",
-      "chain": "MARKANT",
-      "price": 5.989999771118164,
-      "formattedPrice": "5,99 €",
-      "pricePerLiter": 7.99,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,99 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2026-12-26T22:00:00.000Z",
-      "hubs": [
-        14
-      ]
-    },
-    {
-      "id": "bonial-de-66b76637-4db3-45ed-8fae-6e6019ff4ed6",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "SJ Montigny",
-      "title": "Weißer Burgunder",
-      "publisherName": "Markant",
-      "chain": "MARKANT",
-      "price": 5.989999771118164,
-      "formattedPrice": "5,99 €",
-      "pricePerLiter": 7.99,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,99 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2026-12-26T22:00:00.000Z",
-      "hubs": [
-        14
       ]
     },
     {
@@ -2997,25 +3188,6 @@
       ]
     },
     {
-      "id": "bonial-de-bad40917-8124-413e-92ff-debca2626ae6",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "",
-      "title": "Chianti",
-      "publisherName": "Markant",
-      "chain": "MARKANT",
-      "price": 5.989999771118164,
-      "formattedPrice": "5,99 €",
-      "pricePerLiter": 7.99,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,99 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2026-12-26T22:00:00.000Z",
-      "hubs": [
-        14
-      ]
-    },
-    {
       "id": "bonial-de-c62a5605-a3a7-459c-91f6-17de49ac3090",
       "country": "DE",
       "wineColor": "white",
@@ -3036,7 +3208,27 @@
       ]
     },
     {
-      "id": "bonial-de-7adc571b-1ec7-4d1f-ab1b-3cee92088b82",
+      "id": "mg-de-26222378",
+      "country": "DE",
+      "wineColor": "mixed",
+      "brand": "Weingut Neumer",
+      "title": "Bio-Weine",
+      "publisherName": "budni",
+      "chain": "BUDNI",
+      "price": 5.99,
+      "formattedPrice": "5,99 €",
+      "pricePerLiter": 7.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "12% Vol. versch. Sorten 750 ml · 7,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bonial-de-acd21d5b-a573-4933-923c-5df12fe282b0",
       "country": "DE",
       "wineColor": "white",
       "brand": "GIULIO PASOTTI",
@@ -3048,8 +3240,8 @@
       "pricePerLiter": 8.65,
       "bottleVolumeLiters": 0.75,
       "unitDetails": "0,75 l · 8,65 €/l",
-      "validFrom": "2026-12-19T23:00:00.000Z",
-      "validUntil": "2026-12-31T19:00:00.000Z",
+      "validFrom": "2026-12-26T23:00:00.000Z",
+      "validUntil": "2027-12-31T19:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -3144,6 +3336,25 @@
       "validUntil": "2027-01-02T21:00:00.000Z",
       "hubs": [
         4
+      ]
+    },
+    {
+      "id": "mg-de-26371468",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Bodegas Torres",
+      "title": "Santa Digna Reserva Sauvignon Blanc",
+      "publisherName": "EDEKA",
+      "chain": "EDEKA",
+      "price": 6.99,
+      "formattedPrice": "6,99 €",
+      "pricePerLiter": 9.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 L · 9,32 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        5
       ]
     },
     {
@@ -3571,6 +3782,45 @@
       ]
     },
     {
+      "id": "mg-de-26361843",
+      "country": "DE",
+      "wineColor": "mixed",
+      "brand": "Doppio Passo",
+      "title": "Bio-Primitivo",
+      "publisherName": "trinkgut",
+      "chain": "TRINKGUT",
+      "price": 7.99,
+      "formattedPrice": "7,99 €",
+      "pricePerLiter": 10.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "Italien: IGT oder Grillo Sicilia DOC 0,75 L · 10,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        4
+      ]
+    },
+    {
+      "id": "mg-de-26362993",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Doppio Passo",
+      "title": "Bio-Primitivo",
+      "publisherName": "EDEKA",
+      "chain": "EDEKA",
+      "price": 7.99,
+      "formattedPrice": "7,99 €",
+      "pricePerLiter": 10.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "Italien IGT 0,75 L · 10,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        4,
+        5
+      ]
+    },
+    {
       "id": "op-322851",
       "country": "DE",
       "wineColor": "red",
@@ -3668,6 +3918,74 @@
       ]
     },
     {
+      "id": "bonial-de-27f7bdcb-f60f-4fe2-b9a4-13b211d6a86a",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Stellenbosch",
+      "title": "Handcrafted Cabernet Sauvignon Merlot",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 8.989999771118164,
+      "formattedPrice": "8,99 €",
+      "pricePerLiter": 11.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 11,99 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "bonial-de-3bb90ec9-3dab-45bc-99a7-36a4a642daef",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Buitenverwachting",
+      "title": "Sauvignon Blanc",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 8.989999771118164,
+      "formattedPrice": "8,99 €",
+      "pricePerLiter": 11.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 11,99 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
       "id": "bonial-de-e9e2c1a9-3b97-44d5-b1ce-7e2c875928c0",
       "country": "DE",
       "wineColor": "red",
@@ -3716,6 +4034,30 @@
       "unitDetails": "0,75 l · 11,99 €/l",
       "validFrom": null,
       "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "mg-de-26354228",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "W.O. Stellenbosch",
+      "title": "Handcrafted Cabernet Sauvignon Merlot",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 8.99,
+      "formattedPrice": "8,99 €",
+      "pricePerLiter": 11.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 11,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-09T22:59:59.000Z",
       "hubs": [
         0,
         1,
@@ -3785,25 +4127,6 @@
       ]
     },
     {
-      "id": "bonial-de-86392cc7-4c43-4658-9c17-6793678cc85d",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Kloster Eberbach",
-      "title": "Rauenthaler Riesling",
-      "publisherName": "Markant",
-      "chain": "MARKANT",
-      "price": 9.989999771118164,
-      "formattedPrice": "9,99 €",
-      "pricePerLiter": 13.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 13,32 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2026-12-26T22:00:00.000Z",
-      "hubs": [
-        14
-      ]
-    },
-    {
       "id": "bonial-de-e38ad094-6281-402b-ab1b-196f37e9db6b",
       "country": "DE",
       "wineColor": "white",
@@ -3818,6 +4141,40 @@
       "unitDetails": "0,75 l · 13,32 €/l",
       "validFrom": "2026-12-27T23:00:00.000Z",
       "validUntil": "2027-01-02T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "bonial-de-eb8c6ebb-14da-4286-b039-86b4c3587e19",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Villa Maria",
+      "title": "Private Bin Sauvignon Blanc Marlborough",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 9.989999771118164,
+      "formattedPrice": "9,99 €",
+      "pricePerLiter": 13.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 13,32 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -3862,22 +4219,27 @@
       ]
     },
     {
-      "id": "bonial-de-12667c3b-f1dd-424d-9264-584b1a8847a2",
+      "id": "mg-de-26360058",
       "country": "DE",
-      "wineColor": "red",
-      "brand": "",
-      "title": "Château La Gorce",
-      "publisherName": "Markant",
-      "chain": "MARKANT",
-      "price": 10.989999771118164,
-      "formattedPrice": "10,99 €",
-      "pricePerLiter": 14.65,
+      "wineColor": "white",
+      "brand": "Villa Maria",
+      "title": "Sauvignon Blanc Private Bin",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 9.99,
+      "formattedPrice": "9,99 €",
+      "pricePerLiter": 13.32,
       "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 14,65 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2026-12-26T22:00:00.000Z",
+      "unitDetails": "0,75 l · 13,32 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-09T22:59:59.000Z",
       "hubs": [
-        14
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
       ]
     },
     {
@@ -3897,6 +4259,40 @@
       "validUntil": "2027-01-02T21:00:00.000Z",
       "hubs": [
         4
+      ]
+    },
+    {
+      "id": "bonial-de-4b09e534-33b3-4609-bad6-d932c1d721c4",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "DELICATO FAMILY WINES",
+      "title": "1924 Double Black Bourbon Barrel Aged Cabernet Sauvignon",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 12.989999771118164,
+      "formattedPrice": "12,99 €",
+      "pricePerLiter": 17.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 17,32 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
       ]
     },
     {
@@ -3977,6 +4373,64 @@
       ]
     },
     {
+      "id": "mg-de-26360153",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Delicato Family Wines",
+      "title": "Double Black Bourbon Barrel Aged Cabernet Sauvignon",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 12.99,
+      "formattedPrice": "12,99 €",
+      "pricePerLiter": 17.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "HINWEIS: NUR ONLINE VERFÜGBAR Kalifornien/USA Je 0,75 l · 17,32 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-09T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "bonial-de-6572041d-22e6-4a10-8009-2b5207cb70e8",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "MARCHESI ANTINORI",
+      "title": "Villa Antinori Toskana IGT, Rotwein, trocken",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 14.989999771118164,
+      "formattedPrice": "14,99 €",
+      "pricePerLiter": 19.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 19,99 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
       "id": "bonial-de-99bff7ea-5f35-4b04-81a7-727cf9b1dbb0",
       "country": "DE",
       "wineColor": "red",
@@ -3996,6 +4450,88 @@
       ]
     },
     {
+      "id": "mg-de-26354213",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Marchesi Antinori",
+      "title": "Villa Antinori Toscana",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 14.99,
+      "formattedPrice": "14,99 €",
+      "pricePerLiter": 19.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 19,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-09T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "bonial-de-919eb904-9edf-4f52-8644-6a87342f34bc",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "SAN MARZANO",
+      "title": "Sessantanni Primitivo di Manduria DOP",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 17.899999618530273,
+      "formattedPrice": "17,90 €",
+      "pricePerLiter": 23.87,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 23,87 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "mg-de-26354198",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "San Marzano",
+      "title": "Sessantanni Primitivo di Manduria",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 17.9,
+      "formattedPrice": "17,90 €",
+      "pricePerLiter": 23.87,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 23,87 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-09T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
       "id": "mg-de-26277268",
       "country": "DE",
       "wineColor": "red",
@@ -4010,6 +4546,122 @@
       "unitDetails": "2022 IGT je 0.75 l · 23,93 €/l",
       "validFrom": null,
       "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "bonial-de-a6b442b0-4746-4d97-9dd4-12c627ae4c36",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "BOEKEN-HOUTSKLOOF",
+      "title": "The Chocolate Block WO",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 20.899999618530273,
+      "formattedPrice": "20,90 €",
+      "pricePerLiter": 27.87,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 27,87 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "mg-de-26341883",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Boekenhoutskloof",
+      "title": "The Chocolate Block Swartland",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 20.9,
+      "formattedPrice": "20,90 €",
+      "pricePerLiter": 27.87,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "WO, Rotwein, trocken, vegan Swartland/Südafrika Je 0,75 l · 27,87 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-09T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "bonial-de-c17f2e23-e51d-4f3e-9de8-8d983760c691",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "",
+      "title": "Primitivo Puglia IGT",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 26.989999771118164,
+      "formattedPrice": "26,99 €",
+      "pricePerLiter": 6,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 6,00 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "mg-de-26360308",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "thisisnobrand123",
+      "title": "Primitivo Puglia",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 26.99,
+      "formattedPrice": "26,99 €",
+      "pricePerLiter": 6,
+      "bottleVolumeLiters": 4.5,
+      "unitDetails": "4,5 l · 6,00 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-09T22:59:59.000Z",
       "hubs": [
         0,
         1,

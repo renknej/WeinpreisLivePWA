@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "AT",
-  "generatedAt": "2026-12-26T18:50:18.956Z",
+  "generatedAt": "2026-12-27T06:59:57.401Z",
   "hubs": [
     {
       "name": "Wien",
@@ -597,6 +597,85 @@
       ]
     },
     {
+      "id": "mg-at-3581195",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "Weingut Rabl",
+      "title": "Riesling Urgestein",
+      "publisherName": "SPAR",
+      "chain": "SPAR",
+      "price": 4.99,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "Niederösterreich frisch & blumig 0,75 Liter · 6,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "mg-at-3581975",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "Terre di Monteforte",
+      "title": "Soave Classico Ponsara",
+      "publisherName": "INTERSPAR",
+      "chain": "INTERSPAR",
+      "price": 4.99,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "Italien/Venetien; frisch & blumig, 0,75-Liter-Flasche · 6,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "mg-at-3581978",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "Winzer Krems",
+      "title": "Gelber Muskateller",
+      "publisherName": "INTERSPAR",
+      "chain": "INTERSPAR",
+      "price": 4.99,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "Niederösterreich; frisch & blumig, 0,75-Liter-Flasche · 6,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
       "id": "mg-at-3560570",
       "country": "AT",
       "wineColor": "white",
@@ -899,6 +978,33 @@
       ]
     },
     {
+      "id": "mg-at-3581192",
+      "country": "AT",
+      "wineColor": "red",
+      "brand": "Weingut Keringer",
+      "title": "Zweigelt Neusiedlersee",
+      "publisherName": "SPAR",
+      "chain": "SPAR",
+      "price": 5.99,
+      "formattedPrice": "5,99 €",
+      "pricePerLiter": 7.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "DAC Neusiedlersee füllig & fruchtig 0,75 Liter · 7,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
       "id": "mg-at-3574100",
       "country": "AT",
       "wineColor": "red",
@@ -934,6 +1040,33 @@
       "validUntil": "2026-12-27T22:59:59.000Z",
       "hubs": [
         6
+      ]
+    },
+    {
+      "id": "mg-at-3581177",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "Weinmanufaktur Krems",
+      "title": "Chardonnay",
+      "publisherName": "SPAR",
+      "chain": "SPAR",
+      "price": 6.49,
+      "formattedPrice": "6,49 €",
+      "pricePerLiter": 8.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "Niederösterreich saftig & füllig 0,75 Liter · 8,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
       ]
     },
     {
@@ -1118,6 +1251,33 @@
         3,
         4,
         5,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "mg-at-3581183",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "Jurtschitsch Sonnhof",
+      "title": "Grüner Veltliner Terrassen",
+      "publisherName": "SPAR",
+      "chain": "SPAR",
+      "price": 7.99,
+      "formattedPrice": "7,99 €",
+      "pricePerLiter": 10.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "Niederösterreich frisch & würzig 0,75 Liter · 10,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
         7,
         8
       ]
@@ -1355,6 +1515,32 @@
         0,
         1,
         2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "mg-at-3581981",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "Weingut Rabl",
+      "title": "Grüner Veltliner Kamptal Ried Panzaun",
+      "publisherName": "INTERSPAR",
+      "chain": "INTERSPAR",
+      "price": 10.99,
+      "formattedPrice": "10,99 €",
+      "pricePerLiter": 14.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "DAC Kamptal; saftig & füllig, 0,75-Liter-Flasche · 14,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
         3,
         4,
         5,
