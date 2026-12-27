@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "DE",
-  "generatedAt": "2026-12-27T07:00:05.464Z",
+  "generatedAt": "2026-12-27T18:50:45.723Z",
   "hubs": [
     {
       "name": "Berlin",
@@ -596,6 +596,26 @@
         13,
         14,
         15
+      ]
+    },
+    {
+      "id": "mg-de-26381323",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Kōei",
+      "title": "Riesling Mosel",
+      "publisherName": "ALDI",
+      "chain": "ALDI",
+      "price": 2.99,
+      "formattedPrice": "2,99 €",
+      "pricePerLiter": 3.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "QbA Feinherber deutscher Weißwein; 0,75-L-Flasche · 3,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-09T22:59:59.000Z",
+      "hubs": [
+        0,
+        1
       ]
     },
     {
@@ -2654,6 +2674,25 @@
       ]
     },
     {
+      "id": "bonial-de-1ab10e1b-a0d2-4564-8e56-3727a28f4e72",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Baron Philippe de Rothschild",
+      "title": "Bordeaux",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 4.989999771118164,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 6,65 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        0
+      ]
+    },
+    {
       "id": "bonial-de-1b315971-fa19-4243-bf7b-921d03710878",
       "country": "DE",
       "wineColor": "red",
@@ -2728,25 +2767,6 @@
       "hubs": [
         8,
         10
-      ]
-    },
-    {
-      "id": "bonial-de-5a2fca90-4551-4545-ba4c-c24c4a622fb9",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Baron Philippe de Rothschild",
-      "title": "Bordeaux",
-      "publisherName": "EDEKA",
-      "chain": "EDEKA",
-      "price": 4.989999771118164,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,65 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T21:00:00.000Z",
-      "hubs": [
-        0
       ]
     },
     {
