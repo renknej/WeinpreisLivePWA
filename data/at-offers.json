@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "AT",
-  "generatedAt": "2026-12-28T07:35:27.625Z",
+  "generatedAt": "2026-12-28T18:57:36.296Z",
   "hubs": [
     {
       "name": "Wien",
@@ -65,6 +65,33 @@
       "unitDetails": "0,75 l · 2,65 €/l",
       "validFrom": null,
       "validUntil": "2026-12-30T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "mg-at-3582614",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "thisisnobrand123",
+      "title": "Grüner Veltliner",
+      "publisherName": "HOFER",
+      "chain": "HOFER",
+      "price": 1.99,
+      "formattedPrice": "1,99 €",
+      "pricePerLiter": 1.99,
+      "bottleVolumeLiters": 1,
+      "unitDetails": "11,5 % Vol. 1 l · 1,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-07T22:59:59.000Z",
       "hubs": [
         0,
         1,
@@ -260,6 +287,33 @@
       ]
     },
     {
+      "id": "mg-at-3582506",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "thisisnobrand123",
+      "title": "Bio Grüner Veltliner",
+      "publisherName": "HOFER",
+      "chain": "HOFER",
+      "price": 3.99,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "12% Vol. 0,75 l · 5,32 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-07T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
       "id": "op-153848",
       "country": "AT",
       "wineColor": "white",
@@ -288,6 +342,54 @@
         4,
         5,
         6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "mg-at-3582503",
+      "country": "AT",
+      "wineColor": "red",
+      "brand": "Flat Lake",
+      "title": "Bio Zweigelt",
+      "publisherName": "HOFER",
+      "chain": "HOFER",
+      "price": 4.29,
+      "formattedPrice": "4,29 €",
+      "pricePerLiter": 5.72,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "12,5 % Vol. 0,75 l · 5,72 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-07T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "mg-at-3559979",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "Landhaus Mayer",
+      "title": "Grüner Veltliner",
+      "publisherName": "SPAR-Gourmet",
+      "chain": "SPAR_GOURMET",
+      "price": 4.49,
+      "formattedPrice": "4,49 €",
+      "pricePerLiter": 5.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "Niederösterreich, frisch & fruchtig, 0,75-lt.-Flasche · 5,99 €/l",
+      "validFrom": null,
+      "validUntil": "2026-12-31T22:59:59.000Z",
+      "hubs": [
+        0,
         7,
         8
       ]
@@ -342,27 +444,6 @@
         4,
         5,
         6,
-        7,
-        8
-      ]
-    },
-    {
-      "id": "mg-at-3570194",
-      "country": "AT",
-      "wineColor": "white",
-      "brand": "Landhaus Mayer",
-      "title": "Grüner Veltliner",
-      "publisherName": "SPAR-Gourmet",
-      "chain": "SPAR_GOURMET",
-      "price": 4.49,
-      "formattedPrice": "4,49 €",
-      "pricePerLiter": 5.99,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "Niederösterreich, frisch & fruchtig, 0,75-lt.-Flasche · 5,99 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-31T22:59:59.000Z",
-      "hubs": [
-        0,
         7,
         8
       ]

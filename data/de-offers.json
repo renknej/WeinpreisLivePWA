@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "DE",
-  "generatedAt": "2026-12-28T07:35:35.662Z",
+  "generatedAt": "2026-12-28T18:57:45.158Z",
   "hubs": [
     {
       "name": "Berlin",
@@ -1052,6 +1052,28 @@
       ]
     },
     {
+      "id": "bonial-de-ce64a193-9a10-41ff-a855-988a65e31b56",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "",
+      "title": "Maybach",
+      "publisherName": "trinkgut",
+      "chain": "TRINKGUT",
+      "price": 2.990000009536743,
+      "formattedPrice": "2,99 €",
+      "pricePerLiter": 3.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 3,99 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        3,
+        7,
+        9,
+        13
+      ]
+    },
+    {
       "id": "bonial-de-74eb2210-fae8-428f-82cd-bfdf2ab5b431",
       "country": "DE",
       "wineColor": "red",
@@ -1951,6 +1973,25 @@
       ]
     },
     {
+      "id": "mg-de-26389173",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Réserve de Grandeur",
+      "title": "Corbieres",
+      "publisherName": "trinkgut",
+      "chain": "TRINKGUT",
+      "price": 3.99,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "versch. Sorten trocken 0,75 I Flasche · 5,32 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        3
+      ]
+    },
+    {
       "id": "op-129655",
       "country": "DE",
       "wineColor": "white",
@@ -2071,6 +2112,28 @@
       ]
     },
     {
+      "id": "bonial-de-042e2a1d-294c-41d2-9b89-a7c7a22e7ed6",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "",
+      "title": "Grand Corbier",
+      "publisherName": "trinkgut",
+      "chain": "TRINKGUT",
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        3,
+        7,
+        9,
+        13
+      ]
+    },
+    {
       "id": "bonial-de-08ad7ae8-677b-464f-83e4-1d21e5b35c8c",
       "country": "DE",
       "wineColor": "red",
@@ -2148,6 +2211,27 @@
       ]
     },
     {
+      "id": "bonial-de-5131af2b-334e-4bb8-bb11-f7360c034222",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "",
+      "title": "Vier Jahreszeiten",
+      "publisherName": "Marktkauf",
+      "chain": "MARKTKAUF",
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        3,
+        7,
+        13
+      ]
+    },
+    {
       "id": "bonial-de-57ff5b85-2395-4a89-8cde-46d163a7fcdf",
       "country": "DE",
       "wineColor": "red",
@@ -2198,6 +2282,61 @@
         13,
         14,
         15
+      ]
+    },
+    {
+      "id": "bonial-de-74b60fd6-285a-477d-bf7c-1a0d65734e4b",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Winzer Krems",
+      "title": "Grüner Veltliner",
+      "publisherName": "REWE",
+      "chain": "REWE",
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "bonial-de-987dc2c3-845d-442d-94a4-096d8eec706b",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Vier Jahreszeiten",
+      "title": "Jahreszeiten",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        3,
+        7,
+        13
       ]
     },
     {
@@ -2253,40 +2392,6 @@
       "unitDetails": "0,75 l · 5,32 €/l",
       "validFrom": "2027-01-03T23:00:00.000Z",
       "validUntil": "2027-01-09T22:00:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ]
-    },
-    {
-      "id": "bonial-de-ac8a6112-0be6-4e85-ad4b-2f3441642982",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Winzer Krems",
-      "title": "Grüner Veltliner",
-      "publisherName": "REWE",
-      "chain": "REWE",
-      "price": 3.990000009536743,
-      "formattedPrice": "3,99 €",
-      "pricePerLiter": 5.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,32 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -2597,7 +2702,41 @@
       ]
     },
     {
-      "id": "bonial-de-c9cb4225-b7b3-4bf1-b3a1-2ea6e6234044",
+      "id": "bonial-de-6d83816f-deca-4ced-9e29-b49f124b0a12",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "",
+      "title": "Primitivo Puglia IGT Rotwein",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 4.5,
+      "formattedPrice": "4,50 €",
+      "pricePerLiter": 6,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 6,00 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "bonial-de-ba0e26f2-b7e4-466b-ac3e-04cefada3c89",
       "country": "DE",
       "wineColor": "red",
       "brand": "",
@@ -2712,6 +2851,25 @@
       ]
     },
     {
+      "id": "bonial-de-2569a86b-0c61-4310-8bed-e5088a9bb9de",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Corte Olivi",
+      "title": "Pinot Grigio",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 4.989999771118164,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 6,65 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        4
+      ]
+    },
+    {
       "id": "bonial-de-2d27aa25-c894-4d35-a572-7ec57b0ed5f2",
       "country": "DE",
       "wineColor": "red",
@@ -2728,25 +2886,6 @@
       "validUntil": "2027-01-02T21:00:00.000Z",
       "hubs": [
         0
-      ]
-    },
-    {
-      "id": "bonial-de-345f7bfa-f0f5-4353-9b47-e5202daf5d5a",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Corte Olivi",
-      "title": "Pinot Grigio",
-      "publisherName": "E center",
-      "chain": "EDEKA",
-      "price": 4.989999771118164,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,65 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T21:00:00.000Z",
-      "hubs": [
-        4
       ]
     },
     {
@@ -3000,7 +3139,7 @@
       ]
     },
     {
-      "id": "bonial-de-ea737367-aa9e-4f79-8353-4efdde72a732",
+      "id": "bonial-de-d9d938b9-3457-4b78-9906-46d3c71ce4c6",
       "country": "DE",
       "wineColor": "red",
       "brand": "TORRE DE FERRO",
@@ -3150,6 +3289,28 @@
       ]
     },
     {
+      "id": "bonial-de-44871f48-b2cb-474c-874e-a0d6e72d35c8",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Masso Antico",
+      "title": "Primitivo",
+      "publisherName": "trinkgut",
+      "chain": "TRINKGUT",
+      "price": 5.989999771118164,
+      "formattedPrice": "5,99 €",
+      "pricePerLiter": 7.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "oder Negroamaro o. Menzatia Primitivo Negroamaro 0,75 l Flasche · 7,99 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        3,
+        7,
+        9,
+        13
+      ]
+    },
+    {
       "id": "bonial-de-7789148a-6284-4511-8139-8e8dd18e24d3",
       "country": "DE",
       "wineColor": "white",
@@ -3186,6 +3347,27 @@
       "hubs": [
         0,
         1
+      ]
+    },
+    {
+      "id": "bonial-de-b64e2ff3-b42b-4206-b9e4-55ab553ea93b",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "",
+      "title": "Masso Antico",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 5.989999771118164,
+      "formattedPrice": "5,99 €",
+      "pricePerLiter": 7.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 7,99 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        3,
+        7,
+        13
       ]
     },
     {
@@ -3282,6 +3464,25 @@
       ]
     },
     {
+      "id": "bonial-de-0abcac98-d5c1-4e80-ae0f-514e396660cd",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Torre Rosazza",
+      "title": "Chardonnay",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 6.989999771118164,
+      "formattedPrice": "6,99 €",
+      "pricePerLiter": 9.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 9,32 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        4
+      ]
+    },
+    {
       "id": "bonial-de-0eba3482-6934-4d6b-af23-64a6d732b70d",
       "country": "DE",
       "wineColor": "white",
@@ -3301,7 +3502,7 @@
       ]
     },
     {
-      "id": "bonial-de-43aee3f1-b9a6-404b-8f0f-9eede590235b",
+      "id": "bonial-de-84769245-6327-41c6-8be5-4cb3d411c79b",
       "country": "DE",
       "wineColor": "red",
       "brand": "Marques de Montemor",
@@ -3321,26 +3522,7 @@
       ]
     },
     {
-      "id": "bonial-de-4fff1144-35fd-4b1e-969c-b89b078e46ad",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Torre Rosazza",
-      "title": "Chardonnay",
-      "publisherName": "E center",
-      "chain": "EDEKA",
-      "price": 6.989999771118164,
-      "formattedPrice": "6,99 €",
-      "pricePerLiter": 9.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 9,32 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T21:00:00.000Z",
-      "hubs": [
-        4
-      ]
-    },
-    {
-      "id": "bonial-de-7506df74-e775-4961-9f11-b2fa460f8b4f",
+      "id": "bonial-de-e2c7fe81-5e1d-4c7d-839b-c71bbba9bc01",
       "country": "DE",
       "wineColor": "red",
       "brand": "Château Tour de Naujan",
@@ -3356,6 +3538,25 @@
       "validUntil": "2027-01-02T21:00:00.000Z",
       "hubs": [
         4
+      ]
+    },
+    {
+      "id": "bonial-de-f1a788ba-e979-4e37-a7b9-763463af33d5",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Hofgut Geil",
+      "title": "Grauburgunder",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 6.989999771118164,
+      "formattedPrice": "6,99 €",
+      "pricePerLiter": 9.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 9,32 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        7
       ]
     },
     {
@@ -3378,7 +3579,26 @@
       ]
     },
     {
-      "id": "bonial-de-5803f3ee-78e9-4a61-9255-a66f2b76b280",
+      "id": "bonial-de-406a6726-99d8-41a4-bbfd-d4dc6b54dbc7",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Wilhelm Walch",
+      "title": "Prendo Pinot Grigio",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 7.489999771118164,
+      "formattedPrice": "7,49 €",
+      "pricePerLiter": 9.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 9,99 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        4
+      ]
+    },
+    {
+      "id": "bonial-de-57d545b8-ad32-43b1-b74d-f26b2f0cdb00",
       "country": "DE",
       "wineColor": "white",
       "brand": "GIULIO PASOTTI",
@@ -3400,7 +3620,7 @@
       ]
     },
     {
-      "id": "bonial-de-7aa4bfb9-57df-4a39-b440-300afe207953",
+      "id": "bonial-de-c513120e-e588-4182-b037-d5c6dee75d80",
       "country": "DE",
       "wineColor": "white",
       "brand": "CA’ DEL LAGO",
@@ -3430,30 +3650,11 @@
       ]
     },
     {
-      "id": "bonial-de-d6ea0266-1330-4f00-90dd-ec1615a7aeee",
+      "id": "bonial-de-e83b04fb-6f46-459e-baa9-5f052127258e",
       "country": "DE",
       "wineColor": "white",
       "brand": "Domaine Reyser",
       "title": "Pinot Blanc",
-      "publisherName": "E center",
-      "chain": "EDEKA",
-      "price": 7.489999771118164,
-      "formattedPrice": "7,49 €",
-      "pricePerLiter": 9.99,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 9,99 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T21:00:00.000Z",
-      "hubs": [
-        4
-      ]
-    },
-    {
-      "id": "bonial-de-e51b4052-8d54-49a4-b679-7963a4944bf3",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Wilhelm Walch",
-      "title": "Prendo Pinot Grigio",
       "publisherName": "E center",
       "chain": "EDEKA",
       "price": 7.489999771118164,
@@ -3569,40 +3770,6 @@
       ]
     },
     {
-      "id": "bonial-de-1242731b-672c-42c2-add8-9a00b6cb1f13",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Bonot Père et Fils",
-      "title": "Chardonnay AOP",
-      "publisherName": "Lidl",
-      "chain": "LIDL",
-      "price": 7.989999771118164,
-      "formattedPrice": "7,99 €",
-      "pricePerLiter": 10.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 10,65 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ]
-    },
-    {
       "id": "bonial-de-2500c3b8-8235-424b-b2a5-d314ffc77530",
       "country": "DE",
       "wineColor": "red",
@@ -3680,7 +3847,7 @@
       ]
     },
     {
-      "id": "bonial-de-a5421665-68b5-418f-9a15-e60803f01f5a",
+      "id": "bonial-de-7090ea33-b8b1-4e82-bd13-b6c9aed56df6",
       "country": "DE",
       "wineColor": "red",
       "brand": "Doppio Passo",
@@ -3698,6 +3865,40 @@
         4,
         5,
         6
+      ]
+    },
+    {
+      "id": "bonial-de-ae4750fb-e95b-44ca-8e5c-6b68360b8fe7",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Bonot Père et Fils",
+      "title": "Chardonnay AOP",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 7.989999771118164,
+      "formattedPrice": "7,99 €",
+      "pricePerLiter": 10.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 10,65 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
       ]
     },
     {
@@ -3755,6 +3956,25 @@
       "validUntil": "2027-01-02T22:00:00.000Z",
       "hubs": [
         12
+      ]
+    },
+    {
+      "id": "bonial-de-e819ba86-1287-4456-9973-042b0833a2b4",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Bickensohler",
+      "title": "Steinfelsen Grauer Burgunder Kabinett SK-Selektion",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 7.989999771118164,
+      "formattedPrice": "7,99 €",
+      "pricePerLiter": 10.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 10,65 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        7
       ]
     },
     {
@@ -3860,6 +4080,25 @@
       ]
     },
     {
+      "id": "mg-de-26389348",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Saint-Emilion",
+      "title": "Château Le Vieux Pressoir Saint-Emilion Grand Cru",
+      "publisherName": "trinkgut",
+      "chain": "TRINKGUT",
+      "price": 7.99,
+      "formattedPrice": "7,99 €",
+      "pricePerLiter": 10.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l Flasche · 10,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        3
+      ]
+    },
+    {
       "id": "op-322851",
       "country": "DE",
       "wineColor": "red",
@@ -3919,11 +4158,11 @@
       ]
     },
     {
-      "id": "bonial-de-d355d14d-cc4c-4832-9599-9bb0b654e04b",
+      "id": "bonial-de-fdc386fd-555f-4260-820a-434416babf93",
       "country": "DE",
-      "wineColor": "white",
-      "brand": "Rawson's Retreat",
-      "title": "Chardonnay",
+      "wineColor": "red",
+      "brand": "Gérard Bertrand",
+      "title": "Heritage Merlot",
       "publisherName": "alldrink",
       "chain": "ALLDRINK",
       "price": 8.489999771118164,
@@ -3938,11 +4177,11 @@
       ]
     },
     {
-      "id": "bonial-de-fdc386fd-555f-4260-820a-434416babf93",
+      "id": "bonial-de-ff8a7efe-3eac-4e5b-a0b1-723877d223df",
       "country": "DE",
-      "wineColor": "red",
-      "brand": "Gérard Bertrand",
-      "title": "Heritage Merlot",
+      "wineColor": "white",
+      "brand": "Rawson's Retreat",
+      "title": "Chardonnay",
       "publisherName": "alldrink",
       "chain": "ALLDRINK",
       "price": 8.489999771118164,
@@ -3991,7 +4230,26 @@
       ]
     },
     {
-      "id": "bonial-de-3bb90ec9-3dab-45bc-99a7-36a4a642daef",
+      "id": "bonial-de-58b8a8ee-3160-4ff9-886f-017d2889a2fc",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "BARÓN DE LEY",
+      "title": "RESERVA RIOJA DOC",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 8.989999771118164,
+      "formattedPrice": "8,99 €",
+      "pricePerLiter": 11.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 11,99 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        7
+      ]
+    },
+    {
+      "id": "bonial-de-aea10822-f95c-444e-973f-d2426a2dcf9e",
       "country": "DE",
       "wineColor": "white",
       "brand": "Buitenverwachting",
@@ -4025,7 +4283,7 @@
       ]
     },
     {
-      "id": "bonial-de-e9e2c1a9-3b97-44d5-b1ce-7e2c875928c0",
+      "id": "bonial-de-ede76535-c6f0-449e-93db-25886a9cf483",
       "country": "DE",
       "wineColor": "red",
       "brand": "Poggio Maru",
@@ -4166,7 +4424,7 @@
       ]
     },
     {
-      "id": "bonial-de-e38ad094-6281-402b-ab1b-196f37e9db6b",
+      "id": "bonial-de-a34dece1-b524-4f2a-9f86-1f02ded40f0d",
       "country": "DE",
       "wineColor": "white",
       "brand": "SILENI",
@@ -4205,6 +4463,40 @@
       "wineColor": "white",
       "brand": "Villa Maria",
       "title": "Private Bin Sauvignon Blanc Marlborough",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 9.989999771118164,
+      "formattedPrice": "9,99 €",
+      "pricePerLiter": 13.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 13,32 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "bonial-de-ecee80f4-3de9-46d8-ab4b-dd6ce019dfef",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Villa Maria Private Bin Sauvigno",
+      "title": "Blanc Marlborough",
       "publisherName": "Lidl",
       "chain": "LIDL",
       "price": 9.989999771118164,
@@ -4282,7 +4574,7 @@
       ]
     },
     {
-      "id": "bonial-de-c6632f84-2612-4419-984e-2d8855107ac8",
+      "id": "bonial-de-65eaeec1-6336-47db-b859-3a09331df068",
       "country": "DE",
       "wineColor": "red",
       "brand": "Ugarte",
@@ -4301,11 +4593,11 @@
       ]
     },
     {
-      "id": "bonial-de-4b09e534-33b3-4609-bad6-d932c1d721c4",
+      "id": "bonial-de-2f25bd45-2518-4b8c-b673-fe212adec1d1",
       "country": "DE",
-      "wineColor": "red",
-      "brand": "DELICATO FAMILY WINES",
-      "title": "1924 Double Black Bourbon Barrel Aged Cabernet Sauvignon",
+      "wineColor": "white",
+      "brand": "Cà Maiol",
+      "title": "Prestige Lugana DOP",
       "publisherName": "Lidl",
       "chain": "LIDL",
       "price": 12.989999771118164,
@@ -4313,8 +4605,8 @@
       "pricePerLiter": 17.32,
       "bottleVolumeLiters": 0.75,
       "unitDetails": "0,75 l · 17,32 €/l",
-      "validFrom": "2027-01-03T23:00:00.000Z",
-      "validUntil": "2027-01-09T22:00:00.000Z",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T22:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -4354,11 +4646,11 @@
       ]
     },
     {
-      "id": "bonial-de-ca459a6b-f488-46b2-85e4-5c785bd31fbc",
+      "id": "bonial-de-c7b4e640-34be-42a4-bfb9-adc6317b8cf2",
       "country": "DE",
-      "wineColor": "white",
-      "brand": "Cà Maiol",
-      "title": "Prestige Lugana DOP",
+      "wineColor": "red",
+      "brand": "DELICATO FAMILY WINES 1924",
+      "title": "Double Black Bourbon Barrel Aged Cabernet Sauvignon",
       "publisherName": "Lidl",
       "chain": "LIDL",
       "price": 12.989999771118164,
@@ -4366,8 +4658,8 @@
       "pricePerLiter": 17.32,
       "bottleVolumeLiters": 0.75,
       "unitDetails": "0,75 l · 17,32 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -4470,6 +4762,25 @@
       ]
     },
     {
+      "id": "bonial-de-8a652711-a403-4351-bbbe-500c9d3b8a43",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "CHARTRON ET TRÉBUCHET",
+      "title": "Chablis",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 14.989999771118164,
+      "formattedPrice": "14,99 €",
+      "pricePerLiter": 19.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 19,99 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        7
+      ]
+    },
+    {
       "id": "bonial-de-99bff7ea-5f35-4b04-81a7-727cf9b1dbb0",
       "country": "DE",
       "wineColor": "red",
@@ -4486,6 +4797,40 @@
       "validUntil": "2027-01-02T21:00:00.000Z",
       "hubs": [
         5
+      ]
+    },
+    {
+      "id": "bonial-de-ed8f8bb3-0b60-4231-9274-f3267c463a9a",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "MARCHESI ANTINORI",
+      "title": "Villa Antinori",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 14.989999771118164,
+      "formattedPrice": "14,99 €",
+      "pricePerLiter": 19.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 19,99 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
       ]
     },
     {
@@ -4513,6 +4858,25 @@
       ]
     },
     {
+      "id": "bonial-de-29a6b47c-a044-49aa-92ca-acec5c466a87",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Château Lestage Simon",
+      "title": "Haut-Médoc Cru Bourgeois Supérieur",
+      "publisherName": "E center",
+      "chain": "EDEKA",
+      "price": 15.989999771118164,
+      "formattedPrice": "15,99 €",
+      "pricePerLiter": 21.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 21,32 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        7
+      ]
+    },
+    {
       "id": "bonial-de-9506fee3-911f-4311-b029-63bc1939fe24",
       "country": "DE",
       "wineColor": "red",
@@ -4532,7 +4896,7 @@
       ]
     },
     {
-      "id": "bonial-de-919eb904-9edf-4f52-8644-6a87342f34bc",
+      "id": "bonial-de-d633c078-e0be-452f-add2-64a92742cb52",
       "country": "DE",
       "wineColor": "red",
       "brand": "SAN MARZANO",
@@ -4633,7 +4997,7 @@
       ]
     },
     {
-      "id": "bonial-de-a6b442b0-4746-4d97-9dd4-12c627ae4c36",
+      "id": "bonial-de-88dd43ae-3ec4-4740-8ab9-bd5afebdff0f",
       "country": "DE",
       "wineColor": "red",
       "brand": "BOEKEN-HOUTSKLOOF",
@@ -4749,7 +5113,7 @@
       ]
     },
     {
-      "id": "bonial-de-67eedf70-6cfb-41dd-bb17-cf42df6fbba4",
+      "id": "bonial-de-0df28e44-8852-47ff-b8a7-8a75cd200699",
       "country": "DE",
       "wineColor": "red",
       "brand": "MEZQUIRIZ",
@@ -4855,7 +5219,7 @@
       ]
     },
     {
-      "id": "bonial-de-4e342a44-91f2-4462-88db-7cfbb180e8c0",
+      "id": "bonial-de-7a7a721c-9869-407e-b2f6-ec94d1a2b6a9",
       "country": "DE",
       "wineColor": "white",
       "brand": "",
