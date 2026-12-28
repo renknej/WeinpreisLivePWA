@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "FR",
-  "generatedAt": "2026-12-27T18:50:50.635Z",
+  "generatedAt": "2026-12-28T07:35:40.319Z",
   "hubs": [
     {
       "name": "Paris",
@@ -312,6 +312,32 @@
         6,
         7,
         8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "bonial-fr-b5f694b9-7644-4a6a-99ae-487e140fd800",
+      "country": "FR",
+      "wineColor": "white",
+      "brand": "",
+      "title": "Bordeaux blanc moelleux AOP",
+      "publisherName": "Lidl",
+      "chain": "LIDL",
+      "price": 2.0899999141693115,
+      "formattedPrice": "2,09 €",
+      "pricePerLiter": 3.72,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 3,72 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-06T22:55:00.000Z",
+      "hubs": [
+        1,
+        2,
+        3,
+        6,
+        7,
         9,
         10,
         11
@@ -819,25 +845,6 @@
         9,
         10,
         11
-      ]
-    },
-    {
-      "id": "bonial-fr-fe263bab-c29c-4acc-ad13-97877c56dec9",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "CHATEAU LA MOTTE",
-      "title": "Blaye Côtes de Bordeaux AOP Rouge",
-      "publisherName": "Super U",
-      "chain": "SUPER_U",
-      "price": 3.130000114440918,
-      "formattedPrice": "3,13 €",
-      "pricePerLiter": 4.173333485921224,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 4,17 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
-      "hubs": [
-        2
       ]
     },
     {
@@ -1354,26 +1361,6 @@
       ]
     },
     {
-      "id": "bonial-fr-e4cf4377-996d-4de7-a866-cd86ed4aca55",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "U",
-      "title": "Graves aop rouge chevalier de landerac",
-      "publisherName": "Super U",
-      "chain": "SUPER_U",
-      "price": 3.880000114440918,
-      "formattedPrice": "3,88 €",
-      "pricePerLiter": 5.173333485921224,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,17 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
-      "hubs": [
-        2,
-        10
-      ]
-    },
-    {
       "id": "op-133518",
       "country": "FR",
       "wineColor": "red",
@@ -1540,20 +1527,20 @@
       ]
     },
     {
-      "id": "bonial-fr-8670470d-f029-4592-a612-97401a08299e",
+      "id": "bonial-fr-298dbc78-1543-49d4-8132-3d8f7af2e502",
       "country": "FR",
       "wineColor": "white",
-      "brand": "DOMAINE GUILLEMARINE",
-      "title": "Picpoul de Pinet AOP Blanc",
+      "brand": "",
+      "title": "Vin de france blanc spécial fondue et raclette",
       "publisherName": "U Express",
       "chain": "SUPER_U",
-      "price": 3.950000047683716,
-      "formattedPrice": "3,95 €",
-      "pricePerLiter": 5.266666730244954,
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.320000012715657,
       "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,27 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2026-12-28T23:00:00.000Z",
+      "validUntil": "2027-01-10T22:55:00.000Z",
       "hubs": [
         0,
         1,
@@ -2064,6 +2051,25 @@
       ]
     },
     {
+      "id": "bonial-fr-9aac1ea0-6885-4b71-bd4c-ae1cf8db469e",
+      "country": "FR",
+      "wineColor": "red",
+      "brand": "BARON DE HOEN",
+      "title": "Alsace AOP Rouge Pinot Noir",
+      "publisherName": "Super U",
+      "chain": "SUPER_U",
+      "price": 4.670000076293945,
+      "formattedPrice": "4,67 €",
+      "pricePerLiter": 6.226666768391927,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 6,23 €/l",
+      "validFrom": "2026-12-28T23:00:00.000Z",
+      "validUntil": "2027-01-10T22:55:00.000Z",
+      "hubs": [
+        2
+      ]
+    },
+    {
       "id": "op-266300",
       "country": "FR",
       "wineColor": "white",
@@ -2211,35 +2217,6 @@
         8,
         9,
         10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-7bb400f4-65b9-4801-a5e4-1e97f81ce12d",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "LES CAIRONS",
-      "title": "Rasteau AOP Rouge",
-      "publisherName": "U Express",
-      "chain": "SUPER_U",
-      "price": 4.949999809265137,
-      "formattedPrice": "4,95 €",
-      "pricePerLiter": 6.599999745686849,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,60 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
         11
       ]
     },
@@ -2434,6 +2411,25 @@
         9,
         10,
         11
+      ]
+    },
+    {
+      "id": "bonial-fr-09c33695-304c-4cb8-bbf1-2ba63bf901f7",
+      "country": "FR",
+      "wineColor": "red",
+      "brand": "Baron de Hoen",
+      "title": "Alsace AOP Rouge Pinot Noir",
+      "publisherName": "Super U",
+      "chain": "SUPER_U",
+      "price": 5.519999980926514,
+      "formattedPrice": "5,52 €",
+      "pricePerLiter": 7.359999974568685,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 7,36 €/l",
+      "validFrom": "2026-12-28T23:00:00.000Z",
+      "validUntil": "2027-01-10T22:55:00.000Z",
+      "hubs": [
+        10
       ]
     },
     {
@@ -2811,26 +2807,6 @@
       ]
     },
     {
-      "id": "bonial-fr-7aca3c41-76bb-4b8c-a1e2-be4f19b3356a",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "CHATEAU LAROSE TRINTAUDON",
-      "title": "Haut Medoc AOP Rouge Bourgeois La bouteille de 75 cl",
-      "publisherName": "Super U",
-      "chain": "SUPER_U",
-      "price": 5.900000095367432,
-      "formattedPrice": "5,90 €",
-      "pricePerLiter": 7.866666793823242,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,87 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
-      "hubs": [
-        2,
-        10
-      ]
-    },
-    {
       "id": "bonial-fr-0974b424-f6d5-4f3b-aeab-372fdbda98c8",
       "country": "FR",
       "wineColor": "red",
@@ -3116,34 +3092,6 @@
       ]
     },
     {
-      "id": "bonial-fr-d505e1fd-cbad-44a2-af98-f0f6f11ec914",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "MARTINE ROLLI",
-      "title": "Alsace AOP Blanc Sec Riesling Windholtz",
-      "publisherName": "U Express",
-      "chain": "SUPER_U",
-      "price": 6.349999904632568,
-      "formattedPrice": "6,35 €",
-      "pricePerLiter": 8.466666539510092,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 8,47 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        7,
-        9,
-        10,
-        11
-      ]
-    },
-    {
       "id": "op-299932",
       "country": "FR",
       "wineColor": "white",
@@ -3256,6 +3204,36 @@
       "storeAddressHint": "Carrefour City, Rue de Cîteaux, Quartier des Quinze-Vingts, Paris 12e Arrondissement, Paris, France métropolitaine, 75012, France",
       "isDiscounted": false,
       "observedDate": "2025-04-18",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "bonial-fr-082a2f02-dc40-4f03-a36c-b513467da8aa",
+      "country": "FR",
+      "wineColor": "red",
+      "brand": "BESSONS DUPRE",
+      "title": "Vacqueyras AOP Rouge Réserve",
+      "publisherName": "U Express",
+      "chain": "SUPER_U",
+      "price": 6.75,
+      "formattedPrice": "6,75 €",
+      "pricePerLiter": 9,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 9,00 €/l",
+      "validFrom": "2026-12-28T23:00:00.000Z",
+      "validUntil": "2027-01-10T22:55:00.000Z",
       "hubs": [
         0,
         1,
@@ -4050,6 +4028,36 @@
       ]
     },
     {
+      "id": "bonial-fr-2bc5d725-cf28-4e31-8b79-89f5b5af4889",
+      "country": "FR",
+      "wineColor": "red",
+      "brand": "CHATEAU HAUT MAURAC",
+      "title": "Médoc Cru Bourgeois AOP Rouge",
+      "publisherName": "U Express",
+      "chain": "SUPER_U",
+      "price": 7.460000038146973,
+      "formattedPrice": "7,46 €",
+      "pricePerLiter": 9.946666717529297,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 9,95 €/l",
+      "validFrom": "2026-12-28T23:00:00.000Z",
+      "validUntil": "2027-01-10T22:55:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
       "id": "bonial-fr-24f22375-41f1-4259-a2f1-bc31dd525395",
       "country": "FR",
       "wineColor": "red",
@@ -4224,67 +4232,7 @@
       ]
     },
     {
-      "id": "bonial-fr-18c2036c-e316-48e2-af2f-407701b5afa4",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "CHATEAU LADESVIGNES",
-      "title": "Monbazillac AOP blanc moelleux Grand Chemin",
-      "publisherName": "U Express",
-      "chain": "SUPER_U",
-      "price": 7.599999904632568,
-      "formattedPrice": "7,60 €",
-      "pricePerLiter": 10.133333206176758,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 10,13 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-9b7863cf-4071-4358-a6de-fbaea6a84f42",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "LUNAR APOGE",
-      "title": "Cote du Rhone AOP Rouge",
-      "publisherName": "U Express",
-      "chain": "SUPER_U",
-      "price": 7.599999904632568,
-      "formattedPrice": "7,60 €",
-      "pricePerLiter": 10.133333206176758,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 10,13 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "op-220569",
+      "id": "op-219730",
       "country": "FR",
       "wineColor": "red",
       "brand": "",
@@ -5072,6 +5020,26 @@
       ]
     },
     {
+      "id": "bonial-fr-120fe7a3-d559-48bc-af70-49f7f30518c1",
+      "country": "FR",
+      "wineColor": "white",
+      "brand": "Felix Laquebrou",
+      "title": "Pouilly-Fumé AOP Blanc",
+      "publisherName": "Super U",
+      "chain": "SUPER_U",
+      "price": 8.920000076293945,
+      "formattedPrice": "8,92 €",
+      "pricePerLiter": 11.893333435058594,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 11,89 €/l",
+      "validFrom": "2026-12-28T23:00:00.000Z",
+      "validUntil": "2027-01-10T22:55:00.000Z",
+      "hubs": [
+        2,
+        10
+      ]
+    },
+    {
       "id": "bonial-fr-e8165d40-79a0-4174-a031-2bfa525dd15d",
       "country": "FR",
       "wineColor": "red",
@@ -5179,7 +5147,7 @@
       ]
     },
     {
-      "id": "op-219733",
+      "id": "op-220567",
       "country": "FR",
       "wineColor": "red",
       "brand": "Miraval",
@@ -5287,7 +5255,7 @@
       ]
     },
     {
-      "id": "op-219731",
+      "id": "op-220647",
       "country": "FR",
       "wineColor": "red",
       "brand": "Berne",
@@ -5344,7 +5312,7 @@
       ]
     },
     {
-      "id": "op-220401",
+      "id": "op-224081",
       "country": "FR",
       "wineColor": "red",
       "brand": "Hospitalet",
@@ -5407,25 +5375,6 @@
         9,
         10,
         11
-      ]
-    },
-    {
-      "id": "bonial-fr-3b514d0a-a02e-4cbc-a4b5-ea5ed80af160",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "Maison Cisneros",
-      "title": "Pessac Leognan AOP Rouge",
-      "publisherName": "Super U",
-      "chain": "SUPER_U",
-      "price": 9.949999809265137,
-      "formattedPrice": "9,95 €",
-      "pricePerLiter": 13.266666412353516,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 13,27 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
-      "hubs": [
-        2
       ]
     },
     {
@@ -5712,53 +5661,6 @@
       ]
     },
     {
-      "id": "bonial-fr-9ab44735-470b-42f0-96eb-a007d3929123",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "Maison Huguette",
-      "title": "BOURGOGNE AOP BLANC",
-      "publisherName": "U Express",
-      "chain": "SUPER_U",
-      "price": 10.800000190734863,
-      "formattedPrice": "10,80 €",
-      "pricePerLiter": 14.40000025431315,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 14,40 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        3,
-        4,
-        5,
-        7,
-        9,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-c89b90f0-6abe-4175-bf66-fda8cf8af76e",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "Martine Rolli Windholtz",
-      "title": "Alsace AOP blanc sec Riesling",
-      "publisherName": "U Express",
-      "chain": "SUPER_U",
-      "price": 10.800000190734863,
-      "formattedPrice": "10,80 €",
-      "pricePerLiter": 14.40000025431315,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 14,40 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
-      "hubs": [
-        6,
-        8,
-        10
-      ]
-    },
-    {
       "id": "bonial-fr-21e45821-14ff-4f21-a333-3af4066677f5",
       "country": "FR",
       "wineColor": "red",
@@ -6001,35 +5903,6 @@
         8,
         9,
         10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-6347dba9-2a0a-479b-8229-2e3f3bfe0069",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "U",
-      "title": "Pays d'Oc IGP Chardonnay Blanc",
-      "publisherName": "U Express",
-      "chain": "SUPER_U",
-      "price": 11.720000267028809,
-      "formattedPrice": "11,72 €",
-      "pricePerLiter": 15.626667022705078,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 15,63 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-27T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
         11
       ]
     },
@@ -6863,6 +6736,26 @@
         9,
         10,
         11
+      ]
+    },
+    {
+      "id": "bonial-fr-e2e47020-c58c-4bd7-8f6c-cddcb851f065",
+      "country": "FR",
+      "wineColor": "red",
+      "brand": "CHATEAU DE SANTENAY",
+      "title": "Mercurey AOP Rouge Vieilles Vignes",
+      "publisherName": "Super U",
+      "chain": "SUPER_U",
+      "price": 17.670000076293945,
+      "formattedPrice": "17,67 €",
+      "pricePerLiter": 23.56000010172526,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 23,56 €/l",
+      "validFrom": "2026-12-28T23:00:00.000Z",
+      "validUntil": "2027-01-10T22:55:00.000Z",
+      "hubs": [
+        2,
+        10
       ]
     },
     {

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "AT",
-  "generatedAt": "2026-12-27T18:50:37.155Z",
+  "generatedAt": "2026-12-28T07:35:27.625Z",
   "hubs": [
     {
       "name": "Wien",
@@ -368,7 +368,7 @@
       ]
     },
     {
-      "id": "mg-at-3565874",
+      "id": "mg-at-3565922",
       "country": "AT",
       "wineColor": "red",
       "brand": "Leo Hillinger",
@@ -750,7 +750,7 @@
       ]
     },
     {
-      "id": "mg-at-3565718",
+      "id": "mg-at-3565901",
       "country": "AT",
       "wineColor": "mixed",
       "brand": "Weingut Keringer",
@@ -1065,44 +1065,6 @@
       ]
     },
     {
-      "id": "mg-at-3574100",
-      "country": "AT",
-      "wineColor": "red",
-      "brand": "Rotweine Lang",
-      "title": "Blaufränkisch Classic",
-      "publisherName": "Sutterlüty",
-      "chain": "SUTTERLUETY",
-      "price": 6.49,
-      "formattedPrice": "6,49 €",
-      "pricePerLiter": 8.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 Liter Angebote nicht gültig im Markt Dornbirn Bahnhof. · 8,65 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-27T22:59:59.000Z",
-      "hubs": [
-        6
-      ]
-    },
-    {
-      "id": "mg-at-3574112",
-      "country": "AT",
-      "wineColor": "red",
-      "brand": "Cecchi",
-      "title": "Chianti Classico",
-      "publisherName": "Sutterlüty",
-      "chain": "SUTTERLUETY",
-      "price": 6.49,
-      "formattedPrice": "6,49 €",
-      "pricePerLiter": 8.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "DOCG 0,75 Liter Angebote nicht gültig im Markt Dornbirn Bahnhof. · 8,65 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-27T22:59:59.000Z",
-      "hubs": [
-        6
-      ]
-    },
-    {
       "id": "mg-at-3581177",
       "country": "AT",
       "wineColor": "white",
@@ -1127,26 +1089,6 @@
         6,
         7,
         8
-      ]
-    },
-    {
-      "id": "mg-at-3555938",
-      "country": "AT",
-      "wineColor": "white",
-      "brand": "Weingut Rabl",
-      "title": "Rudolf Gemischter Satz",
-      "publisherName": "MPREIS",
-      "chain": "MPREIS",
-      "price": 6.99,
-      "formattedPrice": "6,99 €",
-      "pricePerLiter": 9.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "HINWEIS: MIT MPREIS APP oder Grüner Veltliner 0.75 l, Einweg · 9,32 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-27T22:59:59.000Z",
-      "hubs": [
-        3,
-        4
       ]
     },
     {
@@ -1664,25 +1606,6 @@
       ]
     },
     {
-      "id": "mg-at-3574097",
-      "country": "AT",
-      "wineColor": "red",
-      "brand": "Cantina Terre del Barolo",
-      "title": "Le Terre",
-      "publisherName": "Sutterlüty",
-      "chain": "SUTTERLUETY",
-      "price": 12.99,
-      "formattedPrice": "12,99 €",
-      "pricePerLiter": 17.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "DOCG 0,75 Liter Angebote nicht gültig im Markt Dornbirn Bahnhof. · 17,32 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-27T22:59:59.000Z",
-      "hubs": [
-        6
-      ]
-    },
-    {
       "id": "mg-at-3495611",
       "country": "AT",
       "wineColor": "white",
@@ -1701,26 +1624,6 @@
         0,
         7,
         8
-      ]
-    },
-    {
-      "id": "mg-at-3556076",
-      "country": "AT",
-      "wineColor": "red",
-      "brand": "Villa Annaberta",
-      "title": "Amarone della Valpolicella",
-      "publisherName": "MPREIS",
-      "chain": "MPREIS",
-      "price": 15.99,
-      "formattedPrice": "15,99 €",
-      "pricePerLiter": 21.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "2022, DOCG, 0.75 l, Einweg · 21,32 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-27T22:59:59.000Z",
-      "hubs": [
-        3,
-        4
       ]
     },
     {
@@ -1763,26 +1666,6 @@
         0,
         7,
         8
-      ]
-    },
-    {
-      "id": "mg-at-3555950",
-      "country": "AT",
-      "wineColor": "red",
-      "brand": "Kellerei Bozen",
-      "title": "Lagrein Riserva Prestige",
-      "publisherName": "MPREIS",
-      "chain": "MPREIS",
-      "price": 19.99,
-      "formattedPrice": "19,99 €",
-      "pricePerLiter": 26.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "HINWEIS: MIT MPREIS APP DOC 0.75 l, Einweg, · 26,65 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-27T22:59:59.000Z",
-      "hubs": [
-        3,
-        4
       ]
     },
     {
