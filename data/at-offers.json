@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "AT",
-  "generatedAt": "2026-12-28T18:57:36.296Z",
+  "generatedAt": "2026-12-29T07:27:30.442Z",
   "hubs": [
     {
       "name": "Wien",
@@ -374,27 +374,6 @@
       ]
     },
     {
-      "id": "mg-at-3559979",
-      "country": "AT",
-      "wineColor": "white",
-      "brand": "Landhaus Mayer",
-      "title": "Grüner Veltliner",
-      "publisherName": "SPAR-Gourmet",
-      "chain": "SPAR_GOURMET",
-      "price": 4.49,
-      "formattedPrice": "4,49 €",
-      "pricePerLiter": 5.99,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "Niederösterreich, frisch & fruchtig, 0,75-lt.-Flasche · 5,99 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-31T22:59:59.000Z",
-      "hubs": [
-        0,
-        7,
-        8
-      ]
-    },
-    {
       "id": "mg-at-3560588",
       "country": "AT",
       "wineColor": "white",
@@ -444,6 +423,27 @@
         4,
         5,
         6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "mg-at-3570194",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "Landhaus Mayer",
+      "title": "Grüner Veltliner",
+      "publisherName": "SPAR-Gourmet",
+      "chain": "SPAR_GOURMET",
+      "price": 4.49,
+      "formattedPrice": "4,49 €",
+      "pricePerLiter": 5.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "Niederösterreich, frisch & fruchtig, 0,75-lt.-Flasche · 5,99 €/l",
+      "validFrom": null,
+      "validUntil": "2026-12-31T22:59:59.000Z",
+      "hubs": [
+        0,
         7,
         8
       ]
