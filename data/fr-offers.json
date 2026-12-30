@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "FR",
-  "generatedAt": "2026-12-29T18:59:22.493Z",
+  "generatedAt": "2026-12-30T07:14:26.887Z",
   "hubs": [
     {
       "name": "Paris",
@@ -5303,7 +5303,7 @@
       ]
     },
     {
-      "id": "op-219733",
+      "id": "op-220567",
       "country": "FR",
       "wineColor": "red",
       "brand": "Miraval",
@@ -7023,7 +7023,7 @@
       ]
     },
     {
-      "id": "op-254943",
+      "id": "op-254834",
       "country": "FR",
       "wineColor": "white",
       "brand": "Gamla",

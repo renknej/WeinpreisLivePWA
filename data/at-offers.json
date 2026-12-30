@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "AT",
-  "generatedAt": "2026-12-29T18:59:09.971Z",
+  "generatedAt": "2026-12-30T07:14:12.585Z",
   "hubs": [
     {
       "name": "Wien",
@@ -1173,18 +1173,18 @@
       ]
     },
     {
-      "id": "mg-at-3561374",
+      "id": "mg-at-3561344",
       "country": "AT",
-      "wineColor": "red",
-      "brand": "Weingut Scheiblhofer",
-      "title": "Heideboden Zweigelt Selection",
+      "wineColor": "white",
+      "brand": "Weingut Steininger",
+      "title": "Grüner Veltliner Kamptal",
       "publisherName": "ADEG",
       "chain": "ADEG",
       "price": 6.99,
       "formattedPrice": "6,99 €",
       "pricePerLiter": 9.32,
       "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 9,32 €/l",
+      "unitDetails": "DAC 0,75 Liter Angebot in deinem Adeg Aktiv-Markt erhältlich. · 9,32 €/l",
       "validFrom": null,
       "validUntil": "2027-01-02T22:59:59.000Z",
       "hubs": [
@@ -1200,18 +1200,18 @@
       ]
     },
     {
-      "id": "mg-at-3565763",
+      "id": "mg-at-3561374",
       "country": "AT",
-      "wineColor": "white",
-      "brand": "Weingut Steininger",
-      "title": "Grüner Veltliner Kamptal",
+      "wineColor": "red",
+      "brand": "Weingut Scheiblhofer",
+      "title": "Heideboden Zweigelt Selection",
       "publisherName": "ADEG",
       "chain": "ADEG",
       "price": 6.99,
       "formattedPrice": "6,99 €",
       "pricePerLiter": 9.32,
       "bottleVolumeLiters": 0.75,
-      "unitDetails": "DAC 0,75 Liter Angebot in deinem Adeg Aktiv-Markt erhältlich. · 9,32 €/l",
+      "unitDetails": "0,75 l · 9,32 €/l",
       "validFrom": null,
       "validUntil": "2027-01-02T22:59:59.000Z",
       "hubs": [

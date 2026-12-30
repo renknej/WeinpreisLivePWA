@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "DE",
-  "generatedAt": "2026-12-29T18:59:18.057Z",
+  "generatedAt": "2026-12-30T07:14:20.465Z",
   "hubs": [
     {
       "name": "Berlin",
@@ -293,6 +293,30 @@
         13,
         14,
         15
+      ]
+    },
+    {
+      "id": "mg-de-26409623",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "thisisnobrand123",
+      "title": "Dornfelder Spätburgunder",
+      "publisherName": "Netto",
+      "chain": "NETTO",
+      "price": 2.49,
+      "formattedPrice": "2,49 €",
+      "pricePerLiter": 2.49,
+      "bottleVolumeLiters": 1,
+      "unitDetails": "1 Liter · 2,49 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-02T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
       ]
     },
     {
@@ -2319,6 +2343,40 @@
       ]
     },
     {
+      "id": "bonial-de-74b60fd6-285a-477d-bf7c-1a0d65734e4b",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Winzer Krems",
+      "title": "Grüner Veltliner",
+      "publisherName": "REWE",
+      "chain": "REWE",
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
       "id": "bonial-de-91d6ec4a-d429-4527-8485-ced340b46c89",
       "country": "DE",
       "wineColor": "white",
@@ -2422,40 +2480,6 @@
       "unitDetails": "0,75 l · 5,32 €/l",
       "validFrom": "2027-01-03T23:00:00.000Z",
       "validUntil": "2027-01-09T22:00:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ]
-    },
-    {
-      "id": "bonial-de-ac8a6112-0be6-4e85-ad4b-2f3441642982",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Winzer Krems",
-      "title": "Grüner Veltliner",
-      "publisherName": "REWE",
-      "chain": "REWE",
-      "price": 3.990000009536743,
-      "formattedPrice": "3,99 €",
-      "pricePerLiter": 5.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,32 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -2911,39 +2935,6 @@
       "validUntil": "2027-01-02T21:00:00.000Z",
       "hubs": [
         2
-      ]
-    },
-    {
-      "id": "bonial-de-bdfeb2d9-5c2a-43aa-90fe-ebc40b5f9c46",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "",
-      "title": "Domaines Auriol",
-      "publisherName": "Denns BioMarkt",
-      "chain": "DENNS",
-      "price": 4.989999771118164,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,65 €/l",
-      "validFrom": "2026-12-15T23:00:00.000Z",
-      "validUntil": "2027-01-05T22:00:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        12,
-        13,
-        14,
-        15
       ]
     },
     {
@@ -3736,25 +3727,6 @@
       ]
     },
     {
-      "id": "bonial-de-0f5da2f5-a878-46b3-be4d-5515251f67bb",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Rawson's Retreat",
-      "title": "Shiraz Cabernet",
-      "publisherName": "alldrink",
-      "chain": "ALLDRINK",
-      "price": 7.989999771118164,
-      "formattedPrice": "7,99 €",
-      "pricePerLiter": 10.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 10,65 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        4
-      ]
-    },
-    {
       "id": "bonial-de-2500c3b8-8235-424b-b2a5-d314ffc77530",
       "country": "DE",
       "wineColor": "red",
@@ -3810,6 +3782,25 @@
       "hubs": [
         8,
         12
+      ]
+    },
+    {
+      "id": "bonial-de-650a1fa5-a938-4e96-8f60-c2d73ef430c3",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Rawson's Retreat",
+      "title": "Shiraz Cabernet",
+      "publisherName": "alldrink",
+      "chain": "ALLDRINK",
+      "price": 7.989999771118164,
+      "formattedPrice": "7,99 €",
+      "pricePerLiter": 10.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 10,65 €/l",
+      "validFrom": "2026-12-20T23:00:00.000Z",
+      "validUntil": "2027-01-02T22:00:00.000Z",
+      "hubs": [
+        4
       ]
     },
     {
