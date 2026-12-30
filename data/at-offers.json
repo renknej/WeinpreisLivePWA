@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "AT",
-  "generatedAt": "2026-12-30T07:14:12.585Z",
+  "generatedAt": "2026-12-30T18:58:05.845Z",
   "hubs": [
     {
       "name": "Wien",
@@ -449,7 +449,7 @@
       ]
     },
     {
-      "id": "mg-at-3565922",
+      "id": "mg-at-3565874",
       "country": "AT",
       "wineColor": "red",
       "brand": "Leo Hillinger",
@@ -831,7 +831,7 @@
       ]
     },
     {
-      "id": "mg-at-3565901",
+      "id": "mg-at-3565718",
       "country": "AT",
       "wineColor": "mixed",
       "brand": "Weingut Keringer",
