@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "FR",
-  "generatedAt": "2026-12-30T18:58:17.426Z",
+  "generatedAt": "2026-12-31T07:17:27.954Z",
   "hubs": [
     {
       "name": "Paris",
@@ -2171,36 +2171,6 @@
       ]
     },
     {
-      "id": "bonial-fr-27628003-5b92-4e23-ac3c-658ff399e431",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "LÉO BY LÉO - BIO",
-      "title": "A.O.P. Bordeaux Supérieur",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 4.860000133514404,
-      "formattedPrice": "4,86 €",
-      "pricePerLiter": 6.480000178019206,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,48 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-30T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
       "id": "bonial-fr-fafb2715-7ec1-41c0-a08e-687c78f79dd1",
       "country": "FR",
       "wineColor": "red",
@@ -2355,36 +2325,6 @@
       "storeAddressHint": "Auchan, 122, Rue Lieutenant André Argenton, La Poisate, Croix de Tournod, Belley, Ain, Auvergne-Rhône-Alpes, France métropolitaine, 01300, France",
       "isDiscounted": false,
       "observedDate": "2023-07-26",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-52beac1b-666b-4ad6-a854-2506d50b8864",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "DAUVERGNE RANVIER \"VIN GOURMAND\" BIO",
-      "title": "A.O.P. Côtes du Rhône",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 5.059999942779541,
-      "formattedPrice": "5,06 €",
-      "pricePerLiter": 6.746666590372722,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,75 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-30T22:55:00.000Z",
       "hubs": [
         0,
         1,
@@ -4011,35 +3951,6 @@
       ]
     },
     {
-      "id": "bonial-fr-770e42c8-f667-4a53-bcdd-871f7b8e05fb",
-      "country": "FR",
-      "wineColor": "mixed",
-      "brand": "Château Auris",
-      "title": "AOP Corbières Blanc",
-      "publisherName": "Naturalia",
-      "chain": "NATURALIA",
-      "price": 7.449999809265137,
-      "formattedPrice": "7,45 €",
-      "pricePerLiter": 9.933333079020182,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 9,93 €/l",
-      "validFrom": "2026-11-30T23:00:00.000Z",
-      "validUntil": "2026-12-30T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ]
-    },
-    {
       "id": "bonial-fr-2bc5d725-cf28-4e31-8b79-89f5b5af4889",
       "country": "FR",
       "wineColor": "red",
@@ -4280,7 +4191,7 @@
       ]
     },
     {
-      "id": "op-219730",
+      "id": "op-220569",
       "country": "FR",
       "wineColor": "red",
       "brand": "",
@@ -5411,7 +5322,7 @@
       ]
     },
     {
-      "id": "op-219731",
+      "id": "op-220647",
       "country": "FR",
       "wineColor": "red",
       "brand": "Berne",
