@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "FR",
-  "generatedAt": "2026-12-31T18:53:43.608Z",
+  "generatedAt": "2027-01-01T07:19:13.960Z",
   "hubs": [
     {
       "name": "Paris",
@@ -1301,36 +1301,6 @@
       ]
     },
     {
-      "id": "bonial-fr-d2f3ce3f-e025-4cd4-aef3-00757e399b6a",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "POIRON DABIN PINOT GRIS",
-      "title": "I.G.P. Val de Loire",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 3.799999952316284,
-      "formattedPrice": "3,80 €",
-      "pricePerLiter": 5.066666603088379,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,07 €/l",
-      "validFrom": "2026-12-17T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
       "id": "op-96148",
       "country": "FR",
       "wineColor": "red",
@@ -1560,6 +1530,26 @@
         9,
         10,
         11
+      ]
+    },
+    {
+      "id": "bonial-fr-a819a116-1eeb-4c55-b5ff-ac649fd8f085",
+      "country": "FR",
+      "wineColor": "red",
+      "brand": "Domaine des Fouquettes",
+      "title": "Côtes du Rhône AOP",
+      "publisherName": "Supermarchés Match",
+      "chain": "MATCH",
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.320000012715657,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2027-01-04T23:00:00.000Z",
+      "validUntil": "2027-01-17T22:55:00.000Z",
+      "hubs": [
+        6,
+        7
       ]
     },
     {
@@ -1812,6 +1802,26 @@
         9,
         10,
         11
+      ]
+    },
+    {
+      "id": "bonial-fr-c587a6a7-1420-45a6-abd7-e2242c634201",
+      "country": "FR",
+      "wineColor": "white",
+      "brand": "Cave Augustin Florent",
+      "title": "Alsace AOP Riesling",
+      "publisherName": "Supermarchés Match",
+      "chain": "MATCH",
+      "price": 4.389999866485596,
+      "formattedPrice": "4,39 €",
+      "pricePerLiter": 5.853333155314128,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,85 €/l",
+      "validFrom": "2027-01-04T23:00:00.000Z",
+      "validUntil": "2027-01-17T22:55:00.000Z",
+      "hubs": [
+        6,
+        7
       ]
     },
     {
@@ -2148,29 +2158,6 @@
       ]
     },
     {
-      "id": "bonial-fr-a49a486b-9992-4d21-af93-969f6baafadc",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "LEO BY LEO \nL'ÉTOILE NOIRE",
-      "title": "A.O.P. Bordeaux Supérieur",
-      "publisherName": "Carrefour Market",
-      "chain": "CARREFOUR",
-      "price": 4.829999923706055,
-      "formattedPrice": "4,83 €",
-      "pricePerLiter": 6.439999898274739,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,44 €/l",
-      "validFrom": "2026-12-21T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        3,
-        7,
-        8,
-        10,
-        11
-      ]
-    },
-    {
       "id": "bonial-fr-fafb2715-7ec1-41c0-a08e-687c78f79dd1",
       "country": "FR",
       "wineColor": "red",
@@ -2471,36 +2458,6 @@
       "storeAddressHint": "Auchan Supermarché, Rue de Stalingrad, Capuche, Secteur 4, Grenoble, Isère, Auvergne-Rhône-Alpes, France métropolitaine, 38100, France",
       "isDiscounted": false,
       "observedDate": "2026-09-11",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-08640f40-319d-466a-af5f-95ab31b4736a",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "FRAGMENTS LOIRE",
-      "title": "A.O.P. Chinon",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 5.690000057220459,
-      "formattedPrice": "5,69 €",
-      "pricePerLiter": 7.586666742960612,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,59 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
       "hubs": [
         0,
         1,
@@ -2826,56 +2783,6 @@
         0,
         1,
         2
-      ]
-    },
-    {
-      "id": "bonial-fr-5fee8960-c50c-4194-a0ba-cc8578f4a1f9",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "DOMAINE GRANGE VIEILLE, BIO",
-      "title": "A.O.P. Côtes du Rhône Villages Séguret",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 5.949999809265137,
-      "formattedPrice": "5,95 €",
-      "pricePerLiter": 7.933333079020183,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,93 €/l",
-      "validFrom": "2026-12-17T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-6de9bd21-3072-4202-9339-2cb7e344ee39",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "Jean Bouchard",
-      "title": "Bourgogne Aligoté",
-      "publisherName": "Supermarchés Match",
-      "chain": "MATCH",
-      "price": 5.949999809265137,
-      "formattedPrice": "5,95 €",
-      "pricePerLiter": 7.933333079020183,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,93 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        6,
-        7
       ]
     },
     {
@@ -3538,29 +3445,6 @@
       ]
     },
     {
-      "id": "bonial-fr-679b8ae7-c922-4b4b-a857-5483521dce26",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "LA CAVE D'AUGUSTIN FLORENT",
-      "title": "A.O.P. Jurançon",
-      "publisherName": "Carrefour Market",
-      "chain": "CARREFOUR",
-      "price": 6.989999771118164,
-      "formattedPrice": "6,99 €",
-      "pricePerLiter": 9.319999694824219,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 9,32 €/l",
-      "validFrom": "2026-12-17T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        3,
-        7,
-        8,
-        10,
-        11
-      ]
-    },
-    {
       "id": "op-276401",
       "country": "FR",
       "wineColor": "white",
@@ -3981,36 +3865,6 @@
       ]
     },
     {
-      "id": "bonial-fr-24f22375-41f1-4259-a2f1-bc31dd525395",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "CHÂTEAU TOURELLE",
-      "title": "A.O.P. Médoc",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 7.489999771118164,
-      "formattedPrice": "7,49 €",
-      "pricePerLiter": 9.986666361490885,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 9,99 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
       "id": "op-134284",
       "country": "FR",
       "wineColor": "red",
@@ -4391,36 +4245,6 @@
       ]
     },
     {
-      "id": "bonial-fr-5c399037-6c3e-4e9b-a529-fef72e20d2b7",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "CHÂTEAU ROC DE RAMON",
-      "title": "A.O.P. Monbazillac",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 7.900000095367432,
-      "formattedPrice": "7,90 €",
-      "pricePerLiter": 10.533333460489908,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 10,53 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
       "id": "op-359925",
       "country": "FR",
       "wineColor": "red",
@@ -4729,36 +4553,6 @@
       "storeAddressHint": "U Express Lyon Université, Rue de Marseille, Les Girondins, Chevreul, Lyon 7e Arrondissement, Lyon, Métropole de Lyon, Rhône, Auvergne-Rhône-Alpes, France métropolitaine, 69007, France",
       "isDiscounted": false,
       "observedDate": "2024-11-26",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-20241234-5c1e-4c55-a949-9616667d8fce",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "CHÂTEAU VERNOUS",
-      "title": "A.O.P. Médoc",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 8.460000038146973,
-      "formattedPrice": "8,46 €",
-      "pricePerLiter": 11.28000005086263,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 11,28 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
       "hubs": [
         0,
         1,
@@ -5184,37 +4978,7 @@
       ]
     },
     {
-      "id": "bonial-fr-3d633706-0681-45b4-a1da-6aecc0ff2ce7",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "GRANDE ARCHE",
-      "title": "A.O.P. Saint-Émilion Grand Cru",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 9.430000305175781,
-      "formattedPrice": "9,43 €",
-      "pricePerLiter": 12.573333740234375,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 12,57 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "op-220567",
+      "id": "op-219733",
       "country": "FR",
       "wineColor": "red",
       "brand": "Miraval",
@@ -5358,27 +5122,6 @@
       ]
     },
     {
-      "id": "bonial-fr-63027ea4-a680-44d3-a5f9-434d0398c28c",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "DOMAINES EDMOND DE ROTHSCHILD",
-      "title": "A.O.P. Haut-Médoc - \"Les Granges\"",
-      "publisherName": "Carrefour Market",
-      "chain": "CARREFOUR",
-      "price": 9.869999885559082,
-      "formattedPrice": "9,87 €",
-      "pricePerLiter": 13.15999984741211,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 13,16 €/l",
-      "validFrom": "2026-12-21T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        3,
-        7,
-        10
-      ]
-    },
-    {
       "id": "op-220401",
       "country": "FR",
       "wineColor": "red",
@@ -5440,59 +5183,6 @@
         7,
         8,
         9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-c552a1c4-ecb0-4670-aa1d-e29e52878917",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "CHÂTEAU CROIX MOUTON",
-      "title": "A.O.P. Bordeaux Supérieur",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 9.949999809265137,
-      "formattedPrice": "9,95 €",
-      "pricePerLiter": 13.266666412353516,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 13,27 €/l",
-      "validFrom": "2026-12-17T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-d1fcbb05-063c-4d67-a1e2-cc9bb5157530",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "CHÂTEAU LAROSE-TRINTAUDON 2021",
-      "title": "A.O.P. Haut-Médoc - Cru Bourgeois Supérieur",
-      "publisherName": "Carrefour Market",
-      "chain": "CARREFOUR",
-      "price": 9.949999809265137,
-      "formattedPrice": "9,95 €",
-      "pricePerLiter": 13.266666412353516,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 13,27 €/l",
-      "validFrom": "2026-12-17T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        3,
-        7,
-        8,
         10,
         11
       ]
@@ -5698,36 +5388,6 @@
       ]
     },
     {
-      "id": "bonial-fr-bdd6877c-b5b9-48d7-a0d8-7375f95dc971",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "LA CAVE D'AUGUSTIN FLORENT",
-      "title": "A.O.P. Sauternes",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 10.75,
-      "formattedPrice": "10,75 €",
-      "pricePerLiter": 14.333333333333334,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 14,33 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
       "id": "op-384156",
       "country": "FR",
       "wineColor": "red",
@@ -5748,36 +5408,6 @@
       "storeAddressHint": "Intermarché Contact, Route de Lyon, Le Minier, Lamure-sur-Azergues, Villefranche-sur-Saône, Rhône, Auvergne-Rhône-Alpes, France métropolitaine, 69870, France",
       "isDiscounted": false,
       "observedDate": "2026-12-24",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-21e45821-14ff-4f21-a333-3af4066677f5",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "CHÂTEAU BEL AIR",
-      "title": "A.O.P. Médoc",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 10.949999809265137,
-      "formattedPrice": "10,95 €",
-      "pricePerLiter": 14.59999974568685,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 14,60 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
       "hubs": [
         0,
         1,
@@ -6378,29 +6008,6 @@
       ]
     },
     {
-      "id": "bonial-fr-153b84ef-fd85-4422-a43b-d6e588ca7d66",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "CHÂTEAU LES EYQUEM - HAUTES GRAVES",
-      "title": "A.O.P. Margaux",
-      "publisherName": "Carrefour Market",
-      "chain": "CARREFOUR",
-      "price": 13.359999656677246,
-      "formattedPrice": "13,36 €",
-      "pricePerLiter": 17.81333287556966,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 17,81 €/l",
-      "validFrom": "2026-12-17T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        3,
-        7,
-        8,
-        10,
-        11
-      ]
-    },
-    {
       "id": "op-330058",
       "country": "FR",
       "wineColor": "white",
@@ -6421,36 +6028,6 @@
       "storeAddressHint": "Auchan, 127, Boulevard Lobau, Saint-Pierre, René II, Bonsecours, Nancy, Meurthe-et-Moselle, Grand Est, France métropolitaine, 54100, France",
       "isDiscounted": false,
       "observedDate": "2026-07-31",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-823ffc7c-0102-428c-a8e4-6de4b797d5eb",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "CHÂTEAU DE L'ABBAYE DE SAINT-LAURENT",
-      "title": "A.O.P. Pouilly-Fumé REFLETS DE FRANCE",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 13.930000305175781,
-      "formattedPrice": "13,93 €",
-      "pricePerLiter": 18.573333740234375,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 18,57 €/l",
-      "validFrom": "2026-12-17T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
       "hubs": [
         0,
         1,
@@ -6500,60 +6077,6 @@
         9,
         10,
         11
-      ]
-    },
-    {
-      "id": "bonial-fr-51c3ae35-0bc3-4a87-a2b5-4b9cd55bb70a",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "CHÂTEAU TUYTTENS",
-      "title": "A.O.P. Sauternes",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 14.949999809265137,
-      "formattedPrice": "14,95 €",
-      "pricePerLiter": 19.933333079020183,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 19,93 €/l",
-      "validFrom": "2026-12-17T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-dd883f58-cabe-4b32-a97a-646b85018676",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "LA CAVE D'AUGUSTIN FLORENT",
-      "title": "A.O.P. Sancerre",
-      "publisherName": "Carrefour Market",
-      "chain": "CARREFOUR",
-      "price": 14.949999809265137,
-      "formattedPrice": "14,95 €",
-      "pricePerLiter": 19.933333079020183,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 19,93 €/l",
-      "validFrom": "2026-12-17T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        4,
-        5,
-        9
       ]
     },
     {
@@ -6737,35 +6260,6 @@
       ]
     },
     {
-      "id": "bonial-fr-0254acb7-e530-4851-aaea-bf3e228c9372",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "GRAND MOMENT \"CUVÉE D'EXCEPTION\"",
-      "title": "A.O.P. Pauillac",
-      "publisherName": "Carrefour Market",
-      "chain": "CARREFOUR",
-      "price": 15.949999809265137,
-      "formattedPrice": "15,95 €",
-      "pricePerLiter": 21.266666412353516,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 21,27 €/l",
-      "validFrom": "2026-12-17T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
       "id": "bonial-fr-c6c53029-7471-48c8-a223-2553eee5e1ee",
       "country": "FR",
       "wineColor": "red",
@@ -6783,36 +6277,6 @@
       "hubs": [
         6,
         7
-      ]
-    },
-    {
-      "id": "bonial-fr-38b267cb-b9d9-4a48-a313-28e72271b275",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "CHÂTEAU PLANTEY",
-      "title": "A.O.P. Pauillac Cru Bourgeois",
-      "publisherName": "Carrefour",
-      "chain": "CARREFOUR",
-      "price": 16.399999618530273,
-      "formattedPrice": "16,40 €",
-      "pricePerLiter": 21.866666158040363,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 21,87 €/l",
-      "validFrom": "2026-12-14T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
       ]
     },
     {
@@ -6934,7 +6398,7 @@
       ]
     },
     {
-      "id": "op-254943",
+      "id": "op-254834",
       "country": "FR",
       "wineColor": "white",
       "brand": "Gamla",
@@ -6995,29 +6459,6 @@
         7,
         8,
         9,
-        10,
-        11
-      ]
-    },
-    {
-      "id": "bonial-fr-b001a5d3-6ac4-4ae0-a868-0fb44b014b84",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "CLOS LA GAFFELIÈRE",
-      "title": "A.O.P. Saint-Émilion Grand Cru",
-      "publisherName": "Carrefour Market",
-      "chain": "CARREFOUR",
-      "price": 19.770000457763672,
-      "formattedPrice": "19,77 €",
-      "pricePerLiter": 26.360000610351562,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 26,36 €/l",
-      "validFrom": "2026-12-17T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:55:00.000Z",
-      "hubs": [
-        3,
-        7,
-        8,
         10,
         11
       ]

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "DE",
-  "generatedAt": "2026-12-31T18:53:38.288Z",
+  "generatedAt": "2027-01-01T07:19:07.689Z",
   "hubs": [
     {
       "name": "Berlin",
@@ -187,6 +187,40 @@
       "unitDetails": "0,75 l · 2,65 €/l",
       "validFrom": "2026-12-29T23:00:00.000Z",
       "validUntil": "2027-01-02T19:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "bonial-de-7fc42d16-55d5-4265-832f-d74f50b731e7",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "NATURGUT",
+      "title": "Bio Wein",
+      "publisherName": "PENNY",
+      "chain": "PENNY",
+      "price": 1.9900000095367432,
+      "formattedPrice": "1,99 €",
+      "pricePerLiter": 2.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 2,65 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -2379,6 +2413,25 @@
       ]
     },
     {
+      "id": "bonial-de-126d0437-8de3-403b-9612-15a1235c2022",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Lauffener",
+      "title": "Qualitätswein",
+      "publisherName": "PENNY",
+      "chain": "PENNY",
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2027-01-03T23:00:00.000Z",
+      "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        5
+      ]
+    },
+    {
       "id": "bonial-de-5131af2b-334e-4bb8-bb11-f7360c034222",
       "country": "DE",
       "wineColor": "white",
@@ -3402,25 +3455,6 @@
       "validUntil": "2027-01-02T22:59:59.000Z",
       "hubs": [
         5
-      ]
-    },
-    {
-      "id": "bonial-de-c165be11-78c3-4029-80f4-b0271ad53bd7",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Fünfklang",
-      "title": "Riesling weiß HT",
-      "publisherName": "Getränkewelt",
-      "chain": "GETRAENKEWELT",
-      "price": 5.900000095367432,
-      "formattedPrice": "5,90 €",
-      "pricePerLiter": 7.87,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,87 €/l",
-      "validFrom": "2026-12-20T23:00:00.000Z",
-      "validUntil": "2026-12-31T22:00:00.000Z",
-      "hubs": [
-        3
       ]
     },
     {

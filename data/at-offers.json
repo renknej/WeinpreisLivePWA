@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "AT",
-  "generatedAt": "2026-12-31T18:53:28.881Z",
+  "generatedAt": "2027-01-01T07:19:00.848Z",
   "hubs": [
     {
       "name": "Wien",
@@ -152,6 +152,39 @@
       ]
     },
     {
+      "id": "op-153848",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "Villa Ilona",
+      "title": "Grüner Veltliner",
+      "publisherName": "SPAR",
+      "chain": "SPAR",
+      "price": 3.99,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75l · 5,32 €/l",
+      "validFrom": null,
+      "validUntil": null,
+      "storeLatitude": 47.7300401,
+      "storeLongitude": 16.2142322,
+      "storeNameHint": "SPAR",
+      "storeAddressHint": "Eurospar, 14, Wiener Neustädter Straße, Ziegelofen, Katastralgemeinde Bad Erlach, Bad Erlach, Bezirk Wiener Neustadt, Niederösterreich, 2822, Österreich",
+      "isDiscounted": false,
+      "observedDate": "2025-10-24",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
       "id": "mg-at-3582503",
       "country": "AT",
       "wineColor": "red",
@@ -233,28 +266,7 @@
       ]
     },
     {
-      "id": "mg-at-3570194",
-      "country": "AT",
-      "wineColor": "white",
-      "brand": "Landhaus Mayer",
-      "title": "Grüner Veltliner",
-      "publisherName": "SPAR-Gourmet",
-      "chain": "SPAR_GOURMET",
-      "price": 4.49,
-      "formattedPrice": "4,49 €",
-      "pricePerLiter": 5.99,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "Niederösterreich, frisch & fruchtig, 0,75-lt.-Flasche · 5,99 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-31T22:59:59.000Z",
-      "hubs": [
-        0,
-        7,
-        8
-      ]
-    },
-    {
-      "id": "mg-at-3565922",
+      "id": "mg-at-3565874",
       "country": "AT",
       "wineColor": "red",
       "brand": "Leo Hillinger",
@@ -276,27 +288,6 @@
         4,
         5,
         6,
-        7,
-        8
-      ]
-    },
-    {
-      "id": "mg-at-3570218",
-      "country": "AT",
-      "wineColor": "red",
-      "brand": "Masso Antico",
-      "title": "Primitivo Salento",
-      "publisherName": "SPAR-Gourmet",
-      "chain": "SPAR_GOURMET",
-      "price": 4.99,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "IGT Italien, Apulien, füllig & fruchtig, 0,75-lt.-Flasche · 6,65 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-31T22:59:59.000Z",
-      "hubs": [
-        0,
         7,
         8
       ]
@@ -944,27 +935,6 @@
       ]
     },
     {
-      "id": "mg-at-3495620",
-      "country": "AT",
-      "wineColor": "white",
-      "brand": "Weingut Steininger",
-      "title": "Grüner Veltliner Kamptal",
-      "publisherName": "SPAR-Gourmet",
-      "chain": "SPAR_GOURMET",
-      "price": 7.99,
-      "formattedPrice": "7,99 €",
-      "pricePerLiter": 10.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 10,65 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-31T22:59:00.000Z",
-      "hubs": [
-        0,
-        7,
-        8
-      ]
-    },
-    {
       "id": "mg-at-3560339",
       "country": "AT",
       "wineColor": "white",
@@ -1223,33 +1193,6 @@
       ]
     },
     {
-      "id": "mg-at-3475346",
-      "country": "AT",
-      "wineColor": "white",
-      "brand": "Domäne Wachau",
-      "title": "Grüner Veltliner Smaragd",
-      "publisherName": "HOFER",
-      "chain": "HOFER",
-      "price": 10.99,
-      "formattedPrice": "10,99 €",
-      "pricePerLiter": 14.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "13,5% Vol. 0,75 l · 14,65 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-31T22:59:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8
-      ]
-    },
-    {
       "id": "mg-at-3565934",
       "country": "AT",
       "wineColor": "red",
@@ -1384,69 +1327,6 @@
       ]
     },
     {
-      "id": "mg-at-3495611",
-      "country": "AT",
-      "wineColor": "white",
-      "brand": "Weingut Hagn",
-      "title": "Grüner Veltliner Ried Antlasbergen",
-      "publisherName": "SPAR-Gourmet",
-      "chain": "SPAR_GOURMET",
-      "price": 13.98,
-      "formattedPrice": "13,98 €",
-      "pricePerLiter": 9.32,
-      "bottleVolumeLiters": 1.5,
-      "unitDetails": "1,5 l · 9,32 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-31T22:59:00.000Z",
-      "hubs": [
-        0,
-        7,
-        8
-      ]
-    },
-    {
-      "id": "mg-at-3495629",
-      "country": "AT",
-      "wineColor": "red",
-      "brand": "Marqués de Riscal",
-      "title": "Rioja Reserva",
-      "publisherName": "SPAR-Gourmet",
-      "chain": "SPAR_GOURMET",
-      "price": 16.99,
-      "formattedPrice": "16,99 €",
-      "pricePerLiter": 22.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 22,65 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-31T22:59:00.000Z",
-      "hubs": [
-        0,
-        7,
-        8
-      ]
-    },
-    {
-      "id": "mg-at-3495623",
-      "country": "AT",
-      "wineColor": "red",
-      "brand": "Weingut Hannes Reeh",
-      "title": "Unplugged Zweigelt",
-      "publisherName": "SPAR-Gourmet",
-      "chain": "SPAR_GOURMET",
-      "price": 19.99,
-      "formattedPrice": "19,99 €",
-      "pricePerLiter": 26.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "2023 Burgenland, füllig & würzig, 0,75-lt.-Flasche · 26,65 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-31T22:59:00.000Z",
-      "hubs": [
-        0,
-        7,
-        8
-      ]
-    },
-    {
       "id": "mg-at-3560537",
       "country": "AT",
       "wineColor": "red",
@@ -1469,27 +1349,6 @@
         4,
         5,
         6,
-        7,
-        8
-      ]
-    },
-    {
-      "id": "mg-at-3495605",
-      "country": "AT",
-      "wineColor": "white",
-      "brand": "Bründlmayer",
-      "title": "Bio-Chardonnay Reserve",
-      "publisherName": "SPAR-Gourmet",
-      "chain": "SPAR_GOURMET",
-      "price": 24.99,
-      "formattedPrice": "24,99 €",
-      "pricePerLiter": 33.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 33,32 €/l",
-      "validFrom": null,
-      "validUntil": "2026-12-31T22:59:00.000Z",
-      "hubs": [
-        0,
         7,
         8
       ]
