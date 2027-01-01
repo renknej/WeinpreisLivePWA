@@ -76,6 +76,7 @@ const state = {
 };
 
 let wineBgController = { setWineColor() {} };
+let refreshSeq = 0;
 
 // MARK: - Helpers & storage
 
@@ -180,7 +181,7 @@ function recomputeDeals() {
     state.country
   );
   if (state.deals.length === 0 && !state.isLoading) {
-    state.errorMessage = new NoOffersFoundError(state.country, state.wineColor).message;
+    state.errorMessage = new NoOffersFoundError(state.country, state.wineColor, state.favoriteQuery).message;
   } else if (state.deals.length > 0) {
     state.errorMessage = null;
   }
@@ -250,18 +251,8 @@ function renderWineToggle() {
 function renderStaleNotice() {
   const notice = document.getElementById("stale-notice");
   if (!notice) return;
-  const parts = [];
-  if (state.staleNotice) parts.push(state.staleNotice);
-  if (
-    !state.isLoading &&
-    state.favoriteQuery &&
-    state.deals.length > 0 &&
-    !state.deals.some((d) => dealMatchesQuery(d, state.favoriteQuery))
-  ) {
-    parts.push(`Kein Treffer für „${state.favoriteQuery}“ – günstigster Wein wird angezeigt`);
-  }
-  if (parts.length > 0) {
-    notice.textContent = parts.join(" · ");
+  if (state.staleNotice) {
+    notice.textContent = state.staleNotice;
     notice.hidden = false;
   } else {
     notice.textContent = "";
@@ -287,17 +278,27 @@ function renderHero() {
         <span class="hero-route-cta">${ICONS.directions}<span>Route zum Shop</span></span>
       </button>`;
   } else if (state.isLoading) {
+    const searchLabel = state.favoriteQuery
+      ? `Suche ${state.favoriteQuery}-Angebote…`
+      : `Suche ${colorLabel}-Angebote…`;
     hero.innerHTML = `
       <div class="hero-loading">
         <span class="spinner" role="progressbar" aria-label="Angebote werden geladen"></span>
-        <span class="hero-loading-text">${escapeHtml(`Suche ${colorLabel}-Angebote…`)}</span>
+        <span class="hero-loading-text">${escapeHtml(searchLabel)}</span>
       </div>`;
   } else if (state.errorMessage) {
     hero.innerHTML = `
       <p class="hero-error">${escapeHtml(state.errorMessage)}</p>
-      <button type="button" class="retry-button" data-action="retry">
-        ${ICONS.refresh}<span>Erneut suchen</span>
-      </button>`;
+      <div class="hero-error-actions">
+        ${
+          state.favoriteQuery
+            ? `<button type="button" class="retry-button" data-action="clear-variety">${ICONS.close}<span>Alle Sorten anzeigen</span></button>`
+            : ""
+        }
+        <button type="button" class="retry-button" data-action="retry">
+          ${ICONS.refresh}<span>Erneut suchen</span>
+        </button>
+      </div>`;
   } else {
     hero.innerHTML = "";
   }
@@ -521,7 +522,7 @@ function closeVarietyDialog() {
 // MARK: - Actions & Refresh
 
 async function refresh() {
-  if (state.isLoading) return;
+  const seq = ++refreshSeq;
   const isOnline = typeof navigator === "undefined" || navigator.onLine !== false;
   const cached = loadCache();
 
@@ -534,6 +535,7 @@ async function refresh() {
     state.postalCode = cached.location?.postalCode ?? state.postalCode;
     state.country = cached.location?.country ?? state.country;
     state.staleNotice = `Offline – Angebote von ${formatTime(cached.savedAt)}`;
+    state.isLoading = false;
     recomputeDeals();
     render();
     return;
@@ -546,6 +548,7 @@ async function refresh() {
 
   try {
     const loc = await resolveLocation({ manualLocation: state.manualLocation });
+    if (seq !== refreshSeq) return;
     state.latitude = loc.latitude;
     state.longitude = loc.longitude;
     state.cityName = loc.city;
@@ -565,6 +568,7 @@ async function refresh() {
       }),
       findNearbyStoresViaOverpass(loc.latitude, loc.longitude, loc.city, fetch, 6000, loc.country).catch(() => [])
     ]);
+    if (seq !== refreshSeq) return;
 
     let stores = overpassStores;
     if (stores.length === 0 && offers.length > 0) {
@@ -573,6 +577,7 @@ async function refresh() {
         chainHints,
         country: loc.country
       }).catch(() => []);
+      if (seq !== refreshSeq) return;
     }
 
     state.rawOffers = offers;
@@ -580,7 +585,7 @@ async function refresh() {
     state.lastUpdated = Date.now();
     state.isLoading = false;
     recomputeDeals();
-    if (state.rawOffers.length > 0) saveCache();
+    if (state.rawOffers.length > 0 && !state.favoriteQuery) saveCache();
     render();
 
     if (state.deals[0]) {
@@ -589,6 +594,7 @@ async function refresh() {
       );
     }
   } catch (error) {
+    if (seq !== refreshSeq) return;
     state.isLoading = false;
     if (cached && cached.rawOffers.length > 0) {
       state.rawOffers = cached.rawOffers;
@@ -611,8 +617,17 @@ function switchWineColor(nextColor) {
   state.wineColor = normalized;
   savePref(WINE_COLOR_KEY, normalized);
   applyWineTheme(normalized);
-  recomputeDeals();
-  render();
+  const hadVariety = Boolean(state.favoriteQuery);
+  if (hadVariety) {
+    state.favoriteQuery = "";
+    savePref(FAVORITE_QUERY_KEY, "");
+    state.deals = [];
+    state.errorMessage = null;
+    refresh();
+  } else {
+    recomputeDeals();
+    render();
+  }
   announce(`${normalized === "white" ? "Weißwein" : "Rotwein"}-Angebote angezeigt.`);
 }
 
@@ -625,11 +640,19 @@ function switchSortMode(mode) {
 }
 
 function selectFavoriteVariety(raw) {
-  state.favoriteQuery = String(raw ?? "").trim();
-  savePref(FAVORITE_QUERY_KEY, state.favoriteQuery);
+  const next = String(raw ?? "").trim();
+  const changed = next !== state.favoriteQuery;
+  state.favoriteQuery = next;
+  savePref(FAVORITE_QUERY_KEY, next);
   closeVarietyDialog();
-  recomputeDeals();
-  render();
+  if (changed) {
+    state.deals = [];
+    state.errorMessage = null;
+    refresh();
+  } else {
+    recomputeDeals();
+    render();
+  }
 }
 
 // MARK: - Events & Startup
@@ -642,6 +665,10 @@ function bindEvents() {
   });
 
   document.getElementById("hero")?.addEventListener("click", (event) => {
+    if (event.target.closest('[data-action="clear-variety"]')) {
+      selectFavoriteVariety("");
+      return;
+    }
     if (event.target.closest('[data-action="retry"]')) {
       refresh();
       return;

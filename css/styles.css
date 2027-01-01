@@ -500,6 +500,13 @@ html[data-wine="white"] button:focus-visible {
   line-height: 1.35;
 }
 
+.hero-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
 .retry-button {
   display: inline-flex;
   align-items: center;

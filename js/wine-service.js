@@ -68,9 +68,13 @@ export function countryFlag(country) {
 }
 
 export class NoOffersFoundError extends Error {
-  constructor(country = "AT", wineColor = "red") {
+  constructor(country = "AT", wineColor = "red", favoriteQuery = "") {
     const label = normalizeWineColor(wineColor) === "white" ? "Weißwein" : "Rotwein";
-    super(`Keine aktuellen ${label}-Angebote für deine Region in ${countryDisplayName(country)} gefunden.`);
+    const trimmedQuery = String(favoriteQuery ?? "").trim();
+    const message = trimmedQuery
+      ? `Keine aktuellen ${label}-Angebote für „${trimmedQuery}“ in deiner Region (${countryDisplayName(country)}) gefunden.`
+      : `Keine aktuellen ${label}-Angebote für deine Region in ${countryDisplayName(country)} gefunden.`;
+    super(message);
     this.name = "NoOffersFoundError";
   }
 }
@@ -1561,7 +1565,8 @@ async function fetchOpenPricesLive(fetchImpl, country, latitude, longitude) {
 
 async function fetchKaufdaViaLocalProxy(fetchImpl, lat, lon, favoriteQuery = "") {
   if (typeof document === "undefined" || kaufdaProxyStatus === "unavailable") return [];
-  const terms = favoriteQuery ? [favoriteQuery, ...DE_KAUFDA_WINE_TERMS] : DE_KAUFDA_WINE_TERMS;
+  const trimmedQuery = String(favoriteQuery ?? "").trim();
+  const terms = trimmedQuery ? [trimmedQuery] : DE_KAUFDA_WINE_TERMS;
   try {
     const buildUrl = (term) => {
       const url = new URL("api/kaufda", document.baseURI);
@@ -1650,6 +1655,7 @@ export async function fetchLiveOffers({
   const lat = Number.isFinite(latitude) ? latitude : meta.defaultLat;
   const lon = Number.isFinite(longitude) ? longitude : meta.defaultLon;
   const zip = resolvedPostalCode(postalCode, city, cc);
+  const trimmedQuery = String(favoriteQuery ?? "").trim();
 
   const tasks = [
     fetchStaticSnapshot(fetchImpl, cc, lat, lon).catch(() => []),
@@ -1657,9 +1663,7 @@ export async function fetchLiveOffers({
   ];
 
   if (cc === "AT" || cc === "DE") {
-    const terms = favoriteQuery
-      ? [favoriteQuery, ...MARKTGURU_WINE_TERMS]
-      : [...MARKTGURU_WINE_TERMS];
+    const terms = trimmedQuery ? [trimmedQuery] : [...MARKTGURU_WINE_TERMS];
     tasks.push(
       (async () => {
         const creds = await getMarktguruCredentials(fetchImpl, cc);
@@ -1673,11 +1677,14 @@ export async function fetchLiveOffers({
   }
 
   if (cc === "DE") {
-    tasks.push(fetchKaufdaViaLocalProxy(fetchImpl, lat, lon, favoriteQuery).catch(() => []));
+    tasks.push(fetchKaufdaViaLocalProxy(fetchImpl, lat, lon, trimmedQuery).catch(() => []));
   }
 
   const results = await Promise.all(tasks);
-  return deduplicateOffers(results.flat());
+  const deduplicated = deduplicateOffers(results.flat());
+  return trimmedQuery
+    ? deduplicated.filter((offer) => dealMatchesQuery(offer, trimmedQuery))
+    : deduplicated;
 }
 
 // MARK: - Curated varieties & favorites
@@ -1700,7 +1707,7 @@ export function dealMatchesQuery(deal, query) {
   const needle = normalizeQuery(query);
   if (!needle) return false;
   const haystack = normalizeQuery(`${deal?.brand ?? ""} ${deal?.wineName ?? ""} ${deal?.title ?? ""}`);
-  return haystack.includes(needle);
+  return new RegExp(`(^|[^a-z0-9])${escapeRegex(needle)}`).test(haystack);
 }
 
 export function collectAvailableVarieties(deals = [], wineColor = "red") {
@@ -1746,7 +1753,9 @@ export function isCheaperThan(deal, reference, sortMode = "unit") {
 }
 
 export function sortDeals(deals, sortMode = "unit", favoriteQuery = "") {
-  const sorted = [...deals].sort((a, b) => {
+  const trimmedFav = String(favoriteQuery ?? "").trim();
+  const filtered = trimmedFav ? deals.filter((deal) => dealMatchesQuery(deal, trimmedFav)) : deals;
+  return [...filtered].sort((a, b) => {
     if (sortMode === "liter") {
       const aL = a.pricePerLiter ?? Number.POSITIVE_INFINITY;
       const bL = b.pricePerLiter ?? Number.POSITIVE_INFINITY;
@@ -1759,13 +1768,6 @@ export function sortDeals(deals, sortMode = "unit", favoriteQuery = "") {
     const bDist = b.distanceMeters ?? Number.POSITIVE_INFINITY;
     return aDist - bDist;
   });
-
-  const trimmedFav = String(favoriteQuery ?? "").trim();
-  if (!trimmedFav) return sorted;
-  const favIndex = sorted.findIndex((deal) => dealMatchesQuery(deal, trimmedFav));
-  if (favIndex <= 0) return sorted;
-  const [favoriteHero] = sorted.splice(favIndex, 1);
-  return [favoriteHero, ...sorted];
 }
 
 export function fallbackAddress(chain, cityName = "") {

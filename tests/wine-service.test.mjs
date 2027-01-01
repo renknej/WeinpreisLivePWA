@@ -4,18 +4,23 @@ import assert from "node:assert/strict";
 import {
   classifyChain,
   classifyWineColor,
+  dealMatchesQuery,
   estimatePricePerLiter,
+  fetchLiveOffers,
   filterOffersByWineColor,
   formatStoreName,
   isChainAllowedInCountry,
   matchOffers,
+  NoOffersFoundError,
   offerDisplayName,
   parseBottleVolumeLiters,
   parseJsonLdOffers,
   parseKaufdaSearchJSON,
   parseMarktguruSearchJSON,
   parseOpenPricesJSON,
-  selectStaticHubOffers
+  resetCredentialCache,
+  selectStaticHubOffers,
+  sortDeals
 } from "../js/wine-service.js";
 
 test("word-boundary wine filter rejects Sekt, sparkling, spritzer, rosé, and non-wine items", () => {
@@ -367,4 +372,132 @@ test("offerDisplayName avoids duplicating brand names for cleaner mobile titles"
     "Pfalz Müller-Thurgau Weißwein"
   );
   assert.equal(offerDisplayName({ brand: "Domäne Wachau", title: "Zweigelt" }), "Domäne Wachau Zweigelt");
+});
+
+test("matchOffers and sortDeals exclusively return offers matching favoriteQuery and omit cheaper alternatives", () => {
+  const offers = [
+    {
+      id: "o1",
+      country: "AT",
+      wineColor: "red",
+      brand: "Weingut A",
+      title: "Blaufränkisch Klassik",
+      publisherName: "HOFER",
+      chain: "HOFER",
+      price: 2.99,
+      formattedPrice: "2,99 €",
+      pricePerLiter: 3.99
+    },
+    {
+      id: "o2",
+      country: "AT",
+      wineColor: "red",
+      brand: "Domäne Wachau",
+      title: "Zweigelt Reserve",
+      publisherName: "BILLA",
+      chain: "BILLA",
+      price: 6.99,
+      formattedPrice: "6,99 €",
+      pricePerLiter: 9.32
+    },
+    {
+      id: "o3",
+      country: "AT",
+      wineColor: "red",
+      brand: "Lenz Moser",
+      title: "Zweigelt Prestige",
+      publisherName: "SPAR",
+      chain: "SPAR",
+      price: 5.49,
+      formattedPrice: "5,49 €",
+      pricePerLiter: 7.32
+    }
+  ];
+
+  const byUnit = matchOffers(offers, [], "unit", "Wien", "Zweigelt");
+  assert.deepEqual(
+    byUnit.map((d) => d.wineName),
+    ["Lenz Moser Zweigelt Prestige", "Domäne Wachau Zweigelt Reserve"]
+  );
+
+  const byLiter = sortDeals(byUnit, "liter", "Zweigelt");
+  assert.deepEqual(
+    byLiter.map((d) => d.wineName),
+    ["Lenz Moser Zweigelt Prestige", "Domäne Wachau Zweigelt Reserve"]
+  );
+
+  const noMatch = matchOffers(offers, [], "unit", "Wien", "Primitivo");
+  assert.deepEqual(noMatch, []);
+});
+
+test("fetchLiveOffers with favoriteQuery queries only the selected variety and filters out other varieties", async () => {
+  resetCredentialCache();
+  const requestedUrls = [];
+  const mockFetch = async (url) => {
+    const urlStr = String(url);
+    requestedUrls.push(urlStr);
+    if (urlStr.includes("/api/v1/configurations/web")) {
+      return { ok: true, headers: { get: () => "mock-client-key" } };
+    }
+    if (urlStr.includes("/api/v1/offers/search")) {
+      return {
+        ok: true,
+        json: async () => ({
+          totalResults: 2,
+          results: [
+            {
+              id: 201,
+              price: 2.99,
+              brand: { name: "Weingut" },
+              product: { name: "Merlot" },
+              description: "0,75 l",
+              advertisers: [{ name: "HOFER" }],
+              categories: [{ name: "Rotwein" }]
+            },
+            {
+              id: 202,
+              price: 5.99,
+              brand: { name: "Lenz Moser" },
+              product: { name: "Zweigelt" },
+              description: "0,75 l",
+              advertisers: [{ name: "BILLA" }],
+              categories: [{ name: "Rotwein" }]
+            }
+          ]
+        })
+      };
+    }
+    return { ok: true, json: async () => ({ items: [] }) };
+  };
+
+  const offers = await fetchLiveOffers({
+    country: "AT",
+    city: "Wien",
+    postalCode: "1010",
+    favoriteQuery: "Zweigelt",
+    fetchImpl: mockFetch
+  });
+
+  const mgSearchUrls = requestedUrls.filter((u) => u.includes("/api/v1/offers/search"));
+  assert.equal(mgSearchUrls.length, 1);
+  assert.equal(new URL(mgSearchUrls[0]).searchParams.get("q"), "Zweigelt");
+  assert.deepEqual(
+    offers.map((o) => o.title),
+    ["Zweigelt"]
+  );
+  resetCredentialCache();
+});
+
+test("NoOffersFoundError includes the selected grape variety when provided", () => {
+  const err = new NoOffersFoundError("AT", "red", "Zweigelt");
+  assert.match(err.message, /Zweigelt/);
+  assert.match(err.message, /Rotwein/);
+});
+
+test("dealMatchesQuery avoids cross-variety substring matches like Welschriesling for Riesling", () => {
+  assert.equal(dealMatchesQuery({ wineName: "Welschriesling 0,75 l" }, "Riesling"), false);
+  assert.equal(dealMatchesQuery({ wineName: "Schwarzriesling trocken" }, "Riesling"), false);
+  assert.equal(dealMatchesQuery({ wineName: "Jurtschitsch Bio-Riesling Urgestein" }, "Riesling"), true);
+  assert.equal(dealMatchesQuery({ wineName: "Mosel Riesling trocken" }, "Riesling"), true);
+  assert.equal(dealMatchesQuery({ wineName: "Grüner Veltliner" }, "Veltlin"), true);
 });
