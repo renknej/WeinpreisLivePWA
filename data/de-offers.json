@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "DE",
-  "generatedAt": "2027-01-01T07:19:07.689Z",
+  "generatedAt": "2027-01-01T18:55:03.272Z",
   "hubs": [
     {
       "name": "Berlin",
@@ -2540,40 +2540,6 @@
       ]
     },
     {
-      "id": "bonial-de-74b60fd6-285a-477d-bf7c-1a0d65734e4b",
-      "country": "DE",
-      "wineColor": "white",
-      "brand": "Winzer Krems",
-      "title": "Grüner Veltliner",
-      "publisherName": "REWE",
-      "chain": "REWE",
-      "price": 3.990000009536743,
-      "formattedPrice": "3,99 €",
-      "pricePerLiter": 5.32,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 5,32 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T22:00:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ]
-    },
-    {
       "id": "bonial-de-91d6ec4a-d429-4527-8485-ced340b46c89",
       "country": "DE",
       "wineColor": "white",
@@ -2711,6 +2677,40 @@
       "unitDetails": "0,75 l · 5,32 €/l",
       "validFrom": "2027-01-03T23:00:00.000Z",
       "validUntil": "2027-01-09T22:00:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "bonial-de-ac8a6112-0be6-4e85-ad4b-2f3441642982",
+      "country": "DE",
+      "wineColor": "white",
+      "brand": "Winzer Krems",
+      "title": "Grüner Veltliner",
+      "publisherName": "REWE",
+      "chain": "REWE",
+      "price": 3.990000009536743,
+      "formattedPrice": "3,99 €",
+      "pricePerLiter": 5.32,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 5,32 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T22:00:00.000Z",
       "hubs": [
         0,
         1,
@@ -3034,25 +3034,6 @@
       ]
     },
     {
-      "id": "bonial-de-1ab10e1b-a0d2-4564-8e56-3727a28f4e72",
-      "country": "DE",
-      "wineColor": "red",
-      "brand": "Baron Philippe de Rothschild",
-      "title": "Bordeaux",
-      "publisherName": "E center",
-      "chain": "EDEKA",
-      "price": 4.989999771118164,
-      "formattedPrice": "4,99 €",
-      "pricePerLiter": 6.65,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 6,65 €/l",
-      "validFrom": "2026-12-27T23:00:00.000Z",
-      "validUntil": "2027-01-02T21:00:00.000Z",
-      "hubs": [
-        0
-      ]
-    },
-    {
       "id": "bonial-de-1b315971-fa19-4243-bf7b-921d03710878",
       "country": "DE",
       "wineColor": "red",
@@ -3127,6 +3108,25 @@
       "hubs": [
         8,
         10
+      ]
+    },
+    {
+      "id": "bonial-de-5a2fca90-4551-4545-ba4c-c24c4a622fb9",
+      "country": "DE",
+      "wineColor": "red",
+      "brand": "Baron Philippe de Rothschild",
+      "title": "Bordeaux",
+      "publisherName": "EDEKA",
+      "chain": "EDEKA",
+      "price": 4.989999771118164,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 6,65 €/l",
+      "validFrom": "2026-12-27T23:00:00.000Z",
+      "validUntil": "2027-01-02T21:00:00.000Z",
+      "hubs": [
+        0
       ]
     },
     {

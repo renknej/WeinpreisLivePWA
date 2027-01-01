@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "FR",
-  "generatedAt": "2027-01-01T07:19:13.960Z",
+  "generatedAt": "2027-01-01T18:55:07.835Z",
   "hubs": [
     {
       "name": "Paris",
@@ -6398,7 +6398,7 @@
       ]
     },
     {
-      "id": "op-254834",
+      "id": "op-254943",
       "country": "FR",
       "wineColor": "white",
       "brand": "Gamla",

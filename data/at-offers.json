@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "AT",
-  "generatedAt": "2027-01-01T07:19:00.848Z",
+  "generatedAt": "2027-01-01T18:54:57.154Z",
   "hubs": [
     {
       "name": "Wien",
@@ -546,7 +546,7 @@
       ]
     },
     {
-      "id": "mg-at-3565901",
+      "id": "mg-at-3565718",
       "country": "AT",
       "wineColor": "mixed",
       "brand": "Weingut Keringer",
