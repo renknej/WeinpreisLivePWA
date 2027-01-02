@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "FR",
-  "generatedAt": "2027-01-01T18:55:07.835Z",
+  "generatedAt": "2027-01-02T07:00:35.637Z",
   "hubs": [
     {
       "name": "Paris",
@@ -704,7 +704,7 @@
       ]
     },
     {
-      "id": "op-384153",
+      "id": "op-385888",
       "country": "FR",
       "wineColor": "red",
       "brand": "Expert club",
@@ -723,7 +723,7 @@
       "storeNameHint": "Intermarché Contact",
       "storeAddressHint": "Intermarché Contact, Route de Lyon, Le Minier, Lamure-sur-Azergues, Villefranche-sur-Saône, Rhône, Auvergne-Rhône-Alpes, France métropolitaine, 69870, France",
       "isDiscounted": false,
-      "observedDate": "2026-12-24",
+      "observedDate": "2026-12-31",
       "hubs": [
         0,
         1,
@@ -1100,6 +1100,33 @@
       ]
     },
     {
+      "id": "bonial-fr-79aa221a-3e42-46df-a78b-9f7aa823a9e1",
+      "country": "FR",
+      "wineColor": "red",
+      "brand": "PIERRE CHANAU",
+      "title": "CÔTES DU RHÔNE AOP 2025",
+      "publisherName": "Auchan",
+      "chain": "AUCHAN",
+      "price": 3.490000009536743,
+      "formattedPrice": "3,49 €",
+      "pricePerLiter": 4.653333346048991,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 4,65 €/l",
+      "validFrom": "2027-01-01T23:00:00.000Z",
+      "validUntil": "2027-01-17T22:59:00.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
       "id": "op-318750",
       "country": "FR",
       "wineColor": "white",
@@ -1205,27 +1232,6 @@
         9,
         10,
         11
-      ]
-    },
-    {
-      "id": "bonial-fr-48aaeeea-ab96-4b15-ac67-f7955e07e028",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "SANS MARQUE",
-      "title": "ENTRE-DEUX-MERS AOP",
-      "publisherName": "Auchan Supermarché",
-      "chain": "AUCHAN",
-      "price": 3.740000009536743,
-      "formattedPrice": "3,74 €",
-      "pricePerLiter": 4.986666679382324,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 4,99 €/l",
-      "validFrom": "2026-12-25T23:00:00.000Z",
-      "validUntil": "2027-01-09T22:59:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2
       ]
     },
     {
@@ -2328,22 +2334,31 @@
       ]
     },
     {
-      "id": "bonial-fr-21126084-dcde-4c34-a6be-070382039290",
+      "id": "bonial-fr-e9673827-e3b6-4e5a-a09e-f58874ec0dd0",
       "country": "FR",
-      "wineColor": "red",
-      "brand": "PIERRE CHANAU",
-      "title": "BEAUJOLAIS AOP 2025",
-      "publisherName": "Auchan Supermarché",
+      "wineColor": "white",
+      "brand": "SANS MARQUE",
+      "title": "TOURAINE SAUVIGNON AOP",
+      "publisherName": "Auchan",
       "chain": "AUCHAN",
-      "price": 5.449999809265137,
-      "formattedPrice": "5,45 €",
-      "pricePerLiter": 7.266666412353516,
+      "price": 5.300000190734863,
+      "formattedPrice": "5,30 €",
+      "pricePerLiter": 7.066666920979817,
       "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,27 €/l",
-      "validFrom": "2026-12-25T23:00:00.000Z",
-      "validUntil": "2027-01-09T22:59:00.000Z",
+      "unitDetails": "0,75 l · 7,07 €/l",
+      "validFrom": "2027-01-01T23:00:00.000Z",
+      "validUntil": "2027-01-17T22:59:00.000Z",
       "hubs": [
-        0
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
       ]
     },
     {
@@ -2746,46 +2761,6 @@
       ]
     },
     {
-      "id": "bonial-fr-0974b424-f6d5-4f3b-aeab-372fdbda98c8",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "SANS MARQUE",
-      "title": "BORDEAUX SUPÉRIEUR AOP 2022",
-      "publisherName": "Auchan Supermarché",
-      "chain": "AUCHAN",
-      "price": 5.949999809265137,
-      "formattedPrice": "5,95 €",
-      "pricePerLiter": 7.933333079020183,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,93 €/l",
-      "validFrom": "2026-12-25T23:00:00.000Z",
-      "validUntil": "2027-01-09T22:59:00.000Z",
-      "hubs": [
-        0
-      ]
-    },
-    {
-      "id": "bonial-fr-1ae33708-4ee6-428f-a875-71360be088d3",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "SANS MARQUE",
-      "title": "CÔTES DU RHÔNE VILLAGES SEGURET AOP 2024",
-      "publisherName": "Auchan Supermarché",
-      "chain": "AUCHAN",
-      "price": 5.949999809265137,
-      "formattedPrice": "5,95 €",
-      "pricePerLiter": 7.933333079020183,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,93 €/l",
-      "validFrom": "2026-12-25T23:00:00.000Z",
-      "validUntil": "2027-01-09T22:59:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
       "id": "op-172263",
       "country": "FR",
       "wineColor": "red",
@@ -2819,27 +2794,6 @@
         9,
         10,
         11
-      ]
-    },
-    {
-      "id": "bonial-fr-20f60659-adc3-41ab-a204-a34eba265ebc",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "SANS MARQUE",
-      "title": "MÉDOC AOP 2021",
-      "publisherName": "Auchan Supermarché",
-      "chain": "AUCHAN",
-      "price": 5.989999771118164,
-      "formattedPrice": "5,99 €",
-      "pricePerLiter": 7.986666361490886,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 7,99 €/l",
-      "validFrom": "2026-12-25T23:00:00.000Z",
-      "validUntil": "2027-01-09T22:59:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2
       ]
     },
     {
@@ -3283,30 +3237,6 @@
       ]
     },
     {
-      "id": "bonial-fr-e9cf97d6-a647-4121-aacd-86b2223d9fc2",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "SANS MARQUE",
-      "title": "PUISSEGUIN SAINT-ÉMILION AOP 2023",
-      "publisherName": "Auchan",
-      "chain": "AUCHAN",
-      "price": 6.900000095367432,
-      "formattedPrice": "6,90 €",
-      "pricePerLiter": 9.200000127156576,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 9,20 €/l",
-      "validFrom": "2026-12-25T23:00:00.000Z",
-      "validUntil": "2027-01-10T22:59:00.000Z",
-      "hubs": [
-        3,
-        4,
-        5,
-        7,
-        8,
-        10
-      ]
-    },
-    {
       "id": "op-267731",
       "country": "FR",
       "wineColor": "red",
@@ -3442,6 +3372,32 @@
         9,
         10,
         11
+      ]
+    },
+    {
+      "id": "bonial-fr-b84350ed-4c04-4546-af88-b0ea8da38e45",
+      "country": "FR",
+      "wineColor": "red",
+      "brand": "PIERRE CHANAU",
+      "title": "BROUILLY AOP 2025",
+      "publisherName": "Auchan",
+      "chain": "AUCHAN",
+      "price": 6.989999771118164,
+      "formattedPrice": "6,99 €",
+      "pricePerLiter": 9.319999694824219,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 l · 9,32 €/l",
+      "validFrom": "2027-01-01T23:00:00.000Z",
+      "validUntil": "2027-01-17T22:59:00.000Z",
+      "hubs": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
       ]
     },
     {
@@ -4045,7 +4001,7 @@
       ]
     },
     {
-      "id": "op-220569",
+      "id": "op-219730",
       "country": "FR",
       "wineColor": "red",
       "brand": "",
@@ -4605,30 +4561,6 @@
       ]
     },
     {
-      "id": "bonial-fr-7ac31343-c1a6-4455-a8c4-dcad2a837fcf",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "SANS MARQUE",
-      "title": "BOURGOGNE CHARDONNAY AOP 2024",
-      "publisherName": "Auchan",
-      "chain": "AUCHAN",
-      "price": 8.649999618530273,
-      "formattedPrice": "8,65 €",
-      "pricePerLiter": 11.533332824707031,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 11,53 €/l",
-      "validFrom": "2026-12-25T23:00:00.000Z",
-      "validUntil": "2027-01-10T22:59:00.000Z",
-      "hubs": [
-        3,
-        4,
-        5,
-        7,
-        8,
-        10
-      ]
-    },
-    {
       "id": "op-384256",
       "country": "FR",
       "wineColor": "red",
@@ -4849,27 +4781,6 @@
       ]
     },
     {
-      "id": "bonial-fr-3c124386-c5e6-403d-a392-738d941038a8",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "SANS MARQUE",
-      "title": "CÔTES DU RHÔNE VILLAGES AOP 2025",
-      "publisherName": "Auchan",
-      "chain": "AUCHAN",
-      "price": 8.989999771118164,
-      "formattedPrice": "8,99 €",
-      "pricePerLiter": 11.986666361490885,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 11,99 €/l",
-      "validFrom": "2026-12-25T23:00:00.000Z",
-      "validUntil": "2027-01-10T22:59:00.000Z",
-      "hubs": [
-        4,
-        7,
-        8
-      ]
-    },
-    {
       "id": "op-384257",
       "country": "FR",
       "wineColor": "red",
@@ -4978,7 +4889,7 @@
       ]
     },
     {
-      "id": "op-219733",
+      "id": "op-220567",
       "country": "FR",
       "wineColor": "red",
       "brand": "Miraval",
@@ -5086,7 +4997,7 @@
       ]
     },
     {
-      "id": "op-219731",
+      "id": "op-220647",
       "country": "FR",
       "wineColor": "red",
       "brand": "Berne",
@@ -5122,7 +5033,7 @@
       ]
     },
     {
-      "id": "op-220401",
+      "id": "op-224081",
       "country": "FR",
       "wineColor": "red",
       "brand": "Hospitalet",
@@ -5820,27 +5731,6 @@
       ]
     },
     {
-      "id": "bonial-fr-d8436617-fd32-46bf-a2a4-2bd94491a9a4",
-      "country": "FR",
-      "wineColor": "white",
-      "brand": "SANS MARQUE",
-      "title": "PETIT CHABLIS AOP 2023",
-      "publisherName": "Auchan Supermarché",
-      "chain": "AUCHAN",
-      "price": 12.800000190734863,
-      "formattedPrice": "12,80 €",
-      "pricePerLiter": 17.066666920979817,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 17,07 €/l",
-      "validFrom": "2026-12-25T23:00:00.000Z",
-      "validUntil": "2027-01-09T22:59:00.000Z",
-      "hubs": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
       "id": "op-315637",
       "country": "FR",
       "wineColor": "red",
@@ -5874,29 +5764,6 @@
         9,
         10,
         11
-      ]
-    },
-    {
-      "id": "bonial-fr-ae6fc9ad-10ab-424e-a46a-0b835defb5cb",
-      "country": "FR",
-      "wineColor": "red",
-      "brand": "SANS MARQUE",
-      "title": "BOURGOGNE PINOT NOIR AOP",
-      "publisherName": "Auchan",
-      "chain": "AUCHAN",
-      "price": 12.989999771118164,
-      "formattedPrice": "12,99 €",
-      "pricePerLiter": 17.31999969482422,
-      "bottleVolumeLiters": 0.75,
-      "unitDetails": "0,75 l · 17,32 €/l",
-      "validFrom": "2026-12-25T23:00:00.000Z",
-      "validUntil": "2027-01-10T22:59:00.000Z",
-      "hubs": [
-        3,
-        4,
-        5,
-        7,
-        8
       ]
     },
     {
@@ -6398,7 +6265,7 @@
       ]
     },
     {
-      "id": "op-254943",
+      "id": "op-254834",
       "country": "FR",
       "wineColor": "white",
       "brand": "Gamla",

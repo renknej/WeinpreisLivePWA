@@ -1,7 +1,7 @@
 {
   "version": 1,
   "country": "AT",
-  "generatedAt": "2027-01-01T18:54:57.154Z",
+  "generatedAt": "2027-01-02T07:00:23.505Z",
   "hubs": [
     {
       "name": "Wien",
@@ -266,7 +266,33 @@
       ]
     },
     {
-      "id": "mg-at-3565874",
+      "id": "mg-at-3588371",
+      "country": "AT",
+      "wineColor": "red",
+      "brand": "Weingut Reservado",
+      "title": "Rioja Reserva",
+      "publisherName": "BILLA PLUS",
+      "chain": "BILLA_PLUS",
+      "price": 4.49,
+      "formattedPrice": "4,49 €",
+      "pricePerLiter": 5.99,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 Liter · 5,99 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-13T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "mg-at-3565922",
       "country": "AT",
       "wineColor": "red",
       "brand": "Leo Hillinger",
@@ -519,6 +545,58 @@
       ]
     },
     {
+      "id": "mg-at-3588128",
+      "country": "AT",
+      "wineColor": "red",
+      "brand": "Domaine Pöttelsdorf",
+      "title": "Schilfschneider Blaufränkisch",
+      "publisherName": "BILLA",
+      "chain": "BILLA",
+      "price": 4.99,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 Liter · 6,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-13T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "mg-at-3588374",
+      "country": "AT",
+      "wineColor": "white",
+      "brand": "Weingut Rabl",
+      "title": "Grüner Veltliner Erde + Stein",
+      "publisherName": "BILLA PLUS",
+      "chain": "BILLA_PLUS",
+      "price": 4.99,
+      "formattedPrice": "4,99 €",
+      "pricePerLiter": 6.65,
+      "bottleVolumeLiters": 0.75,
+      "unitDetails": "0,75 Liter · 6,65 €/l",
+      "validFrom": null,
+      "validUntil": "2027-01-13T22:59:59.000Z",
+      "hubs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ]
+    },
+    {
       "id": "mg-at-3560570",
       "country": "AT",
       "wineColor": "white",
@@ -546,7 +624,7 @@
       ]
     },
     {
-      "id": "mg-at-3565718",
+      "id": "mg-at-3565901",
       "country": "AT",
       "wineColor": "mixed",
       "brand": "Weingut Keringer",
